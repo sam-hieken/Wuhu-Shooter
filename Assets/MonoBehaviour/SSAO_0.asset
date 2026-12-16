@@ -34,4 +34,4 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 5c5154a79b0955b458207904a5652651, type: 3}
   - {fileID: 2800000, guid: ddd11ce7350f87945abea985d7a10a48, type: 3}
   - {fileID: 2800000, guid: 37493a4b7d9b02c41bb034b82bc8268d, type: 3}
-  m_Shader: {fileID: 4800000, guid: a18480984795208428d1061c1a3a9016, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0849e84e3d62649e8882e9d6f056a017, type: 3}
