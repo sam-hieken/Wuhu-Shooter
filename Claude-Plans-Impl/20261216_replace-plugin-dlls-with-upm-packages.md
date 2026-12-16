@@ -25,6 +25,16 @@ Branch: `chore/replace-plugin-dlls-with-upm`, off `develop` (after the upgrade b
 - **AssetRipper trimmed every sprite's `m_Rect` to its opaque bounds**, which stretched UI images (reported by the user on the Mii select screen), and wrote invalid borders (e.g. `w: -98`).
 - In Unity 6 the TMP shaders ship in "TMP Essential Resources". The user clicked the import prompt; only its `Shaders/` folder was kept, since the project already has its own `TMP Settings` and fonts.
 
+## Follow-up fixes
+
+### Solid white foam around docks (branch `fix/water-foam-alpha`)
+- **Symptom** (reported by the user with side-by-side screenshots): the foam around the marina docks rendered as wide, solid white bands. The v1.2.1 build shows thin translucent streaks.
+- **Root cause:** the hand-written port of `Shader Graphs/WaterFoam` had the wrong alpha, `saturate(Fader.r * Alpha)`. The foam texture (`jog_w_hamon`) is solid white in RGB and keeps its whole pattern in alpha, and the fader (`grad2`) is solid white in RGB and keeps its gradient in alpha, so the port drew opaque white.
+- **Fix:** `saturate((Texture.a - (1 - Fader.a)) * Alpha)`, read from the D3D11 pixel shader of the `Universal Forward` pass in the original build. Affects `mt_zd_w_kiwa`, `mt_zd_w_kiwa_off` and `mt_zd_w_kiwa_cave`.
+- **Also checked:** the UV wobble reads offset 304 in `$Globals`, which the build's shader metadata names `_TimeParameters`, so the existing `_TimeParameters.z` is correct and was not changed.
+- **Tooling:** UnityPy (in a throwaway venv) + `d3dcompiler_47!D3DDisassemble`. unity-mcp's tools failed to load; the Unity CLI was used against the user's open Editor for the import/compile check.
+- **Untested by the agent:** visual result in Play Mode, including the cave and `_off` variants and a standalone build. The user chose to do the visual test.
+
 ## Tooling / workarounds
 - Work was done in a separate clone outside OneDrive with its own Editor, because the user's Editor had the main checkout open.
 - `manifest.json` was edited by hand for the initial install: the project couldn't compile without the packages, so the Pipeline `package add` command was unreachable.

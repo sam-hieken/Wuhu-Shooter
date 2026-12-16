@@ -86,8 +86,9 @@ void Surface(float2 uv0, float2 uv1, float3 positionWS, inout SurfaceData s)
 
     float2 wobble = sin(_TimeParameters.z * float2(P_SpeedX, P_SpeedY));
     float2 scale = float2(P_TilingX, P_TilingY) + wobble * float2(P_SineX, P_SineY);
-    s.albedo = SAMPLE_Texture(uv0 * scale + float2(P_OffsetX, P_OffsetY)).rgb * P_Color.rgb;
-    s.alpha = saturate(SAMPLE_Fader(uv0).r * P_Alpha);
+    float4 tex = SAMPLE_Texture(uv0 * scale + float2(P_OffsetX, P_OffsetY));
+    s.albedo = tex.rgb * P_Color.rgb;
+    s.alpha = saturate((tex.a - (1 - SAMPLE_Fader(uv0).a)) * P_Alpha);
 }
 
 struct Attributes
@@ -219,8 +220,9 @@ void Surface(float2 uv0, float2 uv1, float3 positionWS, inout SurfaceData s)
 
     float2 wobble = sin(_TimeParameters.z * float2(P_SpeedX, P_SpeedY));
     float2 scale = float2(P_TilingX, P_TilingY) + wobble * float2(P_SineX, P_SineY);
-    s.albedo = SAMPLE_Texture(uv0 * scale + float2(P_OffsetX, P_OffsetY)).rgb * P_Color.rgb;
-    s.alpha = saturate(SAMPLE_Fader(uv0).r * P_Alpha);
+    float4 tex = SAMPLE_Texture(uv0 * scale + float2(P_OffsetX, P_OffsetY));
+    s.albedo = tex.rgb * P_Color.rgb;
+    s.alpha = saturate((tex.a - (1 - SAMPLE_Fader(uv0).a)) * P_Alpha);
 }
 
 struct Attributes
