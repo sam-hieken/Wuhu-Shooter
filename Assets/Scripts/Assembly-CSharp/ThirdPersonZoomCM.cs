@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class ThirdPersonZoomCM : MonoBehaviour
 {
-	private CinemachineFreeLook freeLookCam;
+	private CinemachineOrbitalFollow orbitalFollow;
 
 	private void Start()
 	{
-		freeLookCam = GetComponent<CinemachineFreeLook>();
+		orbitalFollow = GetComponent<CinemachineOrbitalFollow>();
 	}
 
 	public void ChangeOrbits(float distance)
 	{
-		freeLookCam.m_Orbits[0].m_Height = distance;
-		freeLookCam.m_Orbits[1].m_Radius = distance;
-		freeLookCam.m_Orbits[2].m_Height = 0f - distance;
+		orbitalFollow.Orbits.Top.Height = distance;
+		orbitalFollow.Orbits.Center.Radius = distance;
+		orbitalFollow.Orbits.Bottom.Height = 0f - distance;
 	}
 }

@@ -7,26 +7,28 @@ public class CinemachineZoom : MonoBehaviour
 
 	public float zoom2;
 
-	private CinemachineVirtualCamera vcam;
+	private CinemachineCamera vcam;
+
+	private CinemachineInputAxisController input;
 
 	private void Start()
 	{
-		vcam = GetComponent<CinemachineVirtualCamera>();
+		vcam = GetComponent<CinemachineCamera>();
+		input = GetComponent<CinemachineInputAxisController>();
 	}
 
 	private void FixedUpdate()
 	{
-		if (Input.GetButton("Fire3"))
+		bool zoomed = Input.GetButton("Fire3");
+		vcam.Lens.FieldOfView = zoomed ? zoom2 : zoom1;
+		float speed = zoomed ? 45f : 300f;
+		foreach (var controller in input.Controllers)
 		{
-			vcam.m_Lens.FieldOfView = zoom2;
-			vcam.GetCinemachineComponent<CinemachinePOV>().m_HorizontalAxis.m_MaxSpeed = 45f;
-			vcam.GetCinemachineComponent<CinemachinePOV>().m_VerticalAxis.m_MaxSpeed = 45f;
-		}
-		else
-		{
-			vcam.m_Lens.FieldOfView = zoom1;
-			vcam.GetCinemachineComponent<CinemachinePOV>().m_HorizontalAxis.m_MaxSpeed = 300f;
-			vcam.GetCinemachineComponent<CinemachinePOV>().m_VerticalAxis.m_MaxSpeed = 300f;
+			if (controller.Owner is CinemachinePanTilt)
+			{
+				// Keep the sign: the tilt axis is inverted with a negative gain.
+				controller.Input.LegacyGain = Mathf.Sign(controller.Input.LegacyGain) * speed;
+			}
 		}
 	}
 }
