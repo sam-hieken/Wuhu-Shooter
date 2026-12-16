@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1594600529, guid: c902693b3886520723f8a307bc2d1c7c, type: 3}
+  m_Name: AutoDelete
+  m_EditorClassIdentifier:
+  _data:
+    _json: '{"graph":{"variables":{"Kind":"Flow","collection":{"$content":[],"$version":"A"},"$version":"A"},"controlInputDefinitions":[],"controlOutputDefinitions":[],"valueInputDefinitions":[],"valueOutputDefinitions":[],"title":null,"summary":null,"pan":{"x":239.0,"y":-18.0},"zoom":1.0,"elements":[{"coroutine":false,"defaultValues":{},"position":{"x":-204.0,"y":-144.0},"guid":"c1050499-81aa-4cdb-ade8-d5c8274b1af3","$version":"A","$type":"Unity.VisualScripting.Start","$id":"9"},{"defaultValues":{"duration":{"$content":1.0,"$type":"System.Single"},"unscaledTime":{"$content":false,"$type":"System.Boolean"}},"position":{"x":4.0,"y":-116.0},"guid":"a7670ca5-f210-4d91-bb36-a239f42720ed","$version":"A","$type":"Unity.VisualScripting.Cooldown","$id":"11"},{"specifyFallback":false,"kind":"Object","defaultValues":{"name":{"$content":"Countdown","$type":"System.String"},"object":null},"position":{"x":-251.0,"y":-30.0},"guid":"4b55473f-8a41-4db1-912d-ad097819ca1f","$version":"A","$type":"Unity.VisualScripting.GetVariable","$id":"13"},{"chainable":false,"parameterNames":["obj"],"member":{"name":"Destroy","parameterTypes":["UnityEngine.Object"],"targetType":"UnityEngine.GameObject","targetTypeName":"UnityEngine.GameObject","$version":"A"},"defaultValues":{"%obj":null},"position":{"x":511.0,"y":-73.0},"guid":"cd2e2b6b-a403-43b6-861f-6540c7a8418b","$version":"A","$type":"Unity.VisualScripting.InvokeMember","$id":"15"},{"defaultValues":{},"position":{"x":325.0,"y":34.0},"guid":"99964bde-ad82-4b8e-ac23-1da19cd764ca","$version":"A","$type":"Unity.VisualScripting.This","$id":"19"},{"sourceUnit":{"$ref":"9"},"sourceKey":"trigger","destinationUnit":{"$ref":"11"},"destinationKey":"enter","guid":"6684faba-64b7-40eb-bedd-0dae0225e700","$type":"Unity.VisualScripting.ControlConnection"},{"sourceUnit":{"$ref":"11"},"sourceKey":"becameReady","destinationUnit":{"$ref":"15"},"destinationKey":"enter","guid":"d8097fea-9854-45e5-a339-433fd1f1cb74","$type":"Unity.VisualScripting.ControlConnection"},{"sourceUnit":{"$ref":"13"},"sourceKey":"value","destinationUnit":{"$ref":"11"},"destinationKey":"duration","guid":"07e9f381-4178-48c6-bd13-ceac43c7c640","$type":"Unity.VisualScripting.ValueConnection"},{"sourceUnit":{"$ref":"19"},"sourceKey":"self","destinationUnit":{"$ref":"15"},"destinationKey":"%obj","guid":"b79f1899-3125-4fa5-9d89-00b96b1e14a2","$type":"Unity.VisualScripting.ValueConnection"}],"$version":"A"}}'
+    _objectReferences: []

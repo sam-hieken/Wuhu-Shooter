@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 2046858975, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Name: SSAO
+  m_EditorClassIdentifier:
+  m_Active: 0
+  m_Settings:
+    AOMethod: 1
+    Downsample: 1
+    AfterOpaque: 0
+    Source: 0
+    NormalSamples: 0
+    Intensity: 0.5
+    DirectLightingStrength: 0.25
+    Radius: 0.25
+    Samples: 2
+    BlurQuality: 0
+    Falloff: 100
+    SampleCount: -1
+  m_BlueNoise256Textures:
+  - {fileID: 2800000, guid: af1d3113d693fe84eabd808ee72cdb92, type: 3}
+  - {fileID: 2800000, guid: 9e7ca165afb48fe42bac3b40c7e69eb6, type: 3}
+  - {fileID: 2800000, guid: 32c0e99ae7eb83d4d90669ff3e5f2105, type: 3}
+  - {fileID: 2800000, guid: 95bed1fa0c914ff4fb79640140f3f9aa, type: 3}
+  - {fileID: 2800000, guid: 5c5154a79b0955b458207904a5652651, type: 3}
+  - {fileID: 2800000, guid: ddd11ce7350f87945abea985d7a10a48, type: 3}
+  - {fileID: 2800000, guid: 37493a4b7d9b02c41bb034b82bc8268d, type: 3}
+  m_Shader: {fileID: 4800000, guid: a18480984795208428d1061c1a3a9016, type: 3}

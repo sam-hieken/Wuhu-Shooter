@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: WuhuUnderwater
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: c7eab545b24c46c4b905cdee3aaa72ce, type: 2}
+  - {fileID: 11400000, guid: 37439bec51486ac4aa8aecbe41109ae4, type: 2}
+  - {fileID: 11400000, guid: 87958639dc7d15741a766199872f426f, type: 2}
+  - {fileID: 11400000, guid: cf170dee87749174d823de77b3a48ec4, type: 2}

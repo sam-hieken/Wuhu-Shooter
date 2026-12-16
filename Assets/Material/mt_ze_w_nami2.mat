@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: mt_ze_w_nami2
+  m_Shader: {fileID: 4800000, guid: c131a9398fc1c0f428bdb8632a48e029, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 4000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      Texture2D_010c64666d4844ea94712d1b5ab056b6:
+        m_Texture: {fileID: 2800000, guid: f313e8aba71d47546a6d6c6a8876bb1f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_158aeb92406a456ab90f2aa4471e13c1:
+        m_Texture: {fileID: 2800000, guid: fc41c50c85ddef6449249eacb7b1cb02, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Vector1_07a5ea1fb53e4a979ca4020a745eb8d5: 10
+      Vector1_1eef9edd832445d39c13687771f28226: 0.6
+      Vector1_33ae06652b34403f9041c50696d78d70: 1
+      Vector1_96f75b8be3864f069cd0d358e7548e2e: 0.3
+      Vector1_9a346416d7a34da490bfbb1a4bdef016: 0.25
+      Vector1_aeb7e840c36f4ccb89b1a248ad2cbe60: -0.3
+      _AlphaClip: 0
+      _Blend: 0
+      _BumpScale: 1
+      _ClearCoatMask: 0
+      _ClearCoatSmoothness: 0
+      _Cull: 2
+      _Cutoff: 0.5
+      _DetailAlbedoMapScale: 1
+      _DetailNormalMapScale: 1
+      _DstBlend: 10
+      _EnvironmentReflections: 1
+      _GlossMapScale: 1
+      _Glossiness: 0
+      _GlossyReflections: 1
+      _Metallic: 0
+      _Mode: 3
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _QueueControl: 1
+      _QueueOffset: 0
+      _ReceiveShadows: 1
+      _Smoothness: 0
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 5
+      _Surface: 1
+      _UVSec: 0
+      _WorkflowMode: 1
+      _ZWrite: 0
+    m_Colors:
+      Color_26928b0a93c84d0dbfbcc26d3fe15bea: {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}
+      Vector2_824f4d4218d64103894a18153c2df4b7: {r: 1, g: -1, b: 0, a: 0}
+      Vector2_d3ca6bd88abb4ba7a488d0aec7555da6: {r: 0, g: 1.5, b: 0, a: 0}
+      Vector2_e064e4f69bbb4a1b847de970b8bee126: {r: 1, g: 1, b: 0, a: 0}
+      _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+      _Color: {r: 0.8, g: 0.8, b: 0.8, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+      _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+  m_BuildTextureStacks: []

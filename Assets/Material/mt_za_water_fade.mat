@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: mt_za_water_fade
+  m_Shader: {fileID: 4800000, guid: 8361501e6cf0446409c260e26eb0161b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      Texture2D_27106a34fd8a43f3b3db57da34ce3114:
+        m_Texture: {fileID: 2800000, guid: 47a10cd14c6e28348b72bc38f6e9c123, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_3edd271e5d2948269981fda6dcf7bb4a:
+        m_Texture: {fileID: 2800000, guid: 7626ffbefa9dcd940a5389afe699ad3f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_4438b8020b2049f7b7862b77b4f1b357:
+        m_Texture: {fileID: 2800000, guid: 8a88f25087640c145a40b6efcaa3aecd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_8209ce269e2144b3b6b51bcfb3238883:
+        m_Texture: {fileID: 2800000, guid: fc41c50c85ddef6449249eacb7b1cb02, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_89af63ef6ac44d33877eb19200509172:
+        m_Texture: {fileID: 2800000, guid: 5aa80a50202515f4fb252192f67c00ff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Vector1_d60e6266674a41fc8fa2003a54727726: 1
+      _AlphaClip: 0
+      _Blend: 0
+      _BumpScale: 1
+      _ClearCoatMask: 0
+      _ClearCoatSmoothness: 0
+      _Cull: 2
+      _Cutoff: 0.5
+      _DetailAlbedoMapScale: 1
+      _DetailNormalMapScale: 1
+      _DstBlend: 0
+      _EnvironmentReflections: 1
+      _GlossMapScale: 1
+      _Glossiness: 0
+      _GlossyReflections: 1
+      _Metallic: 0
+      _Mode: 0
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _QueueControl: 0
+      _QueueOffset: 0
+      _ReceiveShadows: 1
+      _Smoothness: 0.5
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 1
+      _Surface: 0
+      _UVSec: 0
+      _WorkflowMode: 1
+      _ZWrite: 1
+    m_Colors:
+      Color_1597ab482c6e4c449da83882629d3156: {r: 0.0627451, g: 0.4392157, b: 0.4392157, a: 1}
+      Color_25e888d2055a44b3922a4ca968681028: {r: 0.5019608, g: 1, b: 0.9411765, a: 1}
+      Color_3f23095ca2ea40249ab5f196e94b1cc6: {r: 0.627451, g: 0.627451, b: 0.627451, a: 1}
+      Color_4acadd41f6b442dd99a05bc1681d890a: {r: 0.5019608, g: 0.5019608, b: 0.5188679, a: 1}
+      Vector2_0e40c1a572da4b2f8552fe476f8a98cf: {r: 0.5, g: 0.5, b: 0, a: 0}
+      Vector2_e912b78a54264ad0bc4f8a9a41f5d4ff: {r: -1, g: -1, b: 0, a: 0}
+      Vector4_1eebd7bb8be34d81ba08eb5fa715d9d6: {r: 7, g: 6, b: -0.025, a: -0.03}
+      Vector4_75ccfae83ef44f51bb2225199a778f31: {r: -1, g: -1, b: 1, a: 1}
+      Vector4_a42694f8300c44558aa1606f12b9e684: {r: 8, g: 9, b: 0.015, a: 0.02}
+      Vector4_b7ae25240b564507b34e594fb679cf03: {r: 0.1, g: 0.1, b: 0, a: 0}
+      _BaseColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+      _Color: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+      _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+  m_BuildTextureStacks: []
