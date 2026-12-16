@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -1575395517, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
   m_Name: URP-Balanced-Renderer
   m_EditorClassIdentifier:
   debugShaders:
@@ -20,7 +20,7 @@ MonoBehaviour:
   m_RendererFeatureMap: adc0de57c6d2eee5
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: f02ec44b01cd9f740a2e571b969acabe, type: 2}
-  xrSystemData: {fileID: 11400000, guid: ba4ee4fb22536cc4c91e8559fb949df4, type: 2}
+  xrSystemData: {fileID: 0}
   shaders:
     blitPS: {fileID: 4800000, guid: cd5b51a4af394214e8d064339a839b41, type: 3}
     copyDepthPS: {fileID: 4800000, guid: b0337e4641571e541abb73ec39952a54, type: 3}
