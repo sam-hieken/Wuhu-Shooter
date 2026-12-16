@@ -9,14 +9,14 @@ Sprite:
   m_Name: InfoIcon
   m_Rect:
     serializedVersion: 2
-    x: 170.07613
-    y: 16
-    width: 170.88097
-    height: 479.9239
-  m_Offset: {x: 0.4833943, y: 0.03804557}
+    x: 0
+    y: 0
+    width: 512
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.50282884, y: 0.5000793}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 170.07613
+      x: 170.0761
       y: 16
-      width: 170.88097
+      width: 170.881
       height: 479.9239
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 170.0761, y: 16}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 256, z: 100, w: 256}

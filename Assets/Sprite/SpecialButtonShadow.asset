@@ -9,14 +9,14 @@ Sprite:
   m_Name: SpecialButtonShadow
   m_Rect:
     serializedVersion: 2
-    x: 177.02675
-    y: 113.07612
-    width: 685.94653
-    height: 83.89713
-  m_Offset: {x: -8.000004, y: 100.97533}
+    x: 0
+    y: 0
+    width: 1024
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.48833728, y: 1.7035611}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 177.02675
-      y: 113.07612
-      width: 685.94653
+      x: 177.0267
+      y: 113.0761
+      width: 685.9465
       height: 83.89713
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 177.0267, y: 113.0761}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 256}

@@ -10,13 +10,13 @@ Sprite:
   m_Rect:
     serializedVersion: 2
     x: 0
-    y: 1.2928932
+    y: 0
     width: 128
-    height: 126.70711
-  m_Offset: {x: 0, y: -0.64644563}
+    height: 128
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5, y: 0.4948981}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -108,10 +108,10 @@ Sprite:
     textureRect:
       serializedVersion: 2
       x: 0
-      y: 1.2928932
+      y: 1.292893
       width: 128
-      height: 126.70711
-    textureRectOffset: {x: 0, y: 0}
+      height: 126.7071
+    textureRectOffset: {x: 0, y: 1.292893}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 64, z: 100, w: 64}

@@ -9,14 +9,14 @@ Sprite:
   m_Name: OptionBG2
   m_Rect:
     serializedVersion: 2
-    x: 24.07612
-    y: 137.01291
-    width: 975.8478
-    height: 238.91098
-  m_Offset: {x: 0, y: -0.46839592}
+    x: 0
+    y: 0
+    width: 1024
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5, y: 0.49803945}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -108,10 +108,10 @@ Sprite:
     textureRect:
       serializedVersion: 2
       x: 24.07612
-      y: 137.01291
+      y: 137.0129
       width: 975.8478
-      height: 238.91098
-    textureRectOffset: {x: 0, y: 0}
+      height: 238.911
+    textureRectOffset: {x: 24.07612, y: 137.0129}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 256}

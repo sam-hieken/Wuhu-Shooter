@@ -9,14 +9,14 @@ Sprite:
   m_Name: NameBG
   m_Rect:
     serializedVersion: 2
-    x: 17.02675
-    y: 161.07613
-    width: 2013.9713
-    height: 189.84776
-  m_Offset: {x: -0.012364331, y: -5.6579042E-06}
+    x: 0
+    y: 0
+    width: 2048
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.49999386, y: 0.49999997}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -108,10 +108,10 @@ Sprite:
     textureRect:
       serializedVersion: 2
       x: 17.02675
-      y: 161.07613
-      width: 2013.9713
-      height: 189.84776
-    textureRectOffset: {x: 0, y: 0}
+      y: 161.0761
+      width: 2013.971
+      height: 189.8478
+    textureRectOffset: {x: 17.02675, y: 161.0761}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 1024, z: 100, w: 256}

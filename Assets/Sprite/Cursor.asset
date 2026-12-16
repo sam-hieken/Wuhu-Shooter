@@ -9,14 +9,14 @@ Sprite:
   m_Name: Cursor
   m_Rect:
     serializedVersion: 2
-    x: 40.026752
-    y: 2.0761204
-    width: 200.89713
-    height: 245.89713
-  m_Offset: {x: -12.475309, y: 2.9753213}
+    x: 0
+    y: 0
+    width: 256
+    height: 256
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.437902, y: 0.51209986}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 40.026752
-      y: 2.0761204
-      width: 200.89713
-      height: 245.89713
-    textureRectOffset: {x: 0, y: 0}
+      x: 40.02675
+      y: 2.07612
+      width: 200.8971
+      height: 245.8971
+    textureRectOffset: {x: 40.02675, y: 2.07612}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 128, z: 100, w: 128}

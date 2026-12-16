@@ -9,14 +9,14 @@ Sprite:
   m_Name: Slider
   m_Rect:
     serializedVersion: 2
-    x: 14.042908
-    y: 5.0761204
-    width: 99.909386
-    height: 101.84776
-  m_Offset: {x: 0.0023998907, y: 8}
+    x: 0
+    y: 0
+    width: 128
+    height: 128
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.500024, y: 0.5785486}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 14.042908
-      y: 5.0761204
-      width: 99.909386
-      height: 101.84776
-    textureRectOffset: {x: 0, y: 0}
+      x: 14.04291
+      y: 5.07612
+      width: 99.90939
+      height: 101.8478
+    textureRectOffset: {x: 14.04291, y: 5.07612}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 64, z: 100, w: 64}

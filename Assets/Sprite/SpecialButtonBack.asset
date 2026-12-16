@@ -9,14 +9,14 @@ Sprite:
   m_Name: SpecialButtonBack
   m_Rect:
     serializedVersion: 2
-    x: 160.07613
-    y: 142.07613
-    width: 702.89716
-    height: 227.84776
-  m_Offset: {x: 0.47530937, y: -6.7903925E-06}
+    x: 0
+    y: 0
+    width: 1024
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.5006762, y: 0.49999997}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 160.07613
-      y: 142.07613
-      width: 702.89716
-      height: 227.84776
-    textureRectOffset: {x: 0, y: 0}
+      x: 160.0761
+      y: 142.0761
+      width: 702.8972
+      height: 227.8478
+    textureRectOffset: {x: 160.0761, y: 142.0761}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 512, z: 100, w: 256}

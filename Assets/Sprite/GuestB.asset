@@ -9,14 +9,14 @@ Sprite:
   m_Name: GuestB
   m_Rect:
     serializedVersion: 2
-    x: 118.01291
+    x: 0
     y: 0
-    width: 277.91098
-    height: 428.9239
-  m_Offset: {x: -0.9684022, y: 41.538048}
+    width: 512
+    height: 512
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.49651542, y: 0.59684247}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 118.01291
+      x: 118.0129
       y: 0
-      width: 277.91098
+      width: 277.911
       height: 428.9239
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 118.0129, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 256, z: 100, w: 256}

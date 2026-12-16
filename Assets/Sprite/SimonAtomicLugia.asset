@@ -9,14 +9,14 @@ Sprite:
   m_Name: SimonAtomicLugia
   m_Rect:
     serializedVersion: 2
-    x: 225.05412
-    y: 235.02675
-    width: 1604.9192
-    height: 558.89716
-  m_Offset: {x: -3.513711, y: -2.4753125}
+    x: 0
+    y: 0
+    width: 2048
+    height: 1024
+  m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
-  m_Pivot: {x: 0.49781066, y: 0.49557108}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 1
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 225.05412
-      y: 235.02675
-      width: 1604.9192
-      height: 558.89716
-    textureRectOffset: {x: 0, y: 0}
+      x: 225.0541
+      y: 235.0267
+      width: 1604.919
+      height: 558.8972
+    textureRectOffset: {x: 225.0541, y: 235.0267}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 1024, z: 100, w: 512}

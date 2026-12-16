@@ -9,14 +9,14 @@ Sprite:
   m_Name: UIbuttonShadow
   m_Rect:
     serializedVersion: 2
-    x: 6.0761204
+    x: 0
     y: 0
-    width: 245.84775
-    height: 77.98709
-  m_Offset: {x: -0.9999956, y: 89.00645}
-  m_Border: {x: 73.92388, y: 80, z: 75.92387, w: -98.01291}
+    width: 256
+    height: 256
+  m_Offset: {x: 0, y: 0}
+  m_Border: {x: 80, y: 80, z: 80, w: 80}
   m_PixelsToUnits: 12
-  m_Pivot: {x: 0.49593246, y: 1.6412972}
+  m_Pivot: {x: 0.5, y: 0.5}
   m_Extrude: 18
   m_IsPolygon: 0
   m_AtlasName:
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 6.0761204
+      x: 6.07612
       y: 0
-      width: 245.84775
+      width: 245.8477
       height: 77.98709
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 6.07612, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 12, y: 128, z: 12, w: 128}

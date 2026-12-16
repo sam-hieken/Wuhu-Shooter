@@ -9,10 +9,10 @@ Sprite:
   m_Name: PageD1
   m_Rect:
     serializedVersion: 2
-    x: 115.07612
-    y: 17.07612
-    width: 281.84778
-    height: 93.84776
+    x: 0
+    y: 0
+    width: 512
+    height: 128
   m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
@@ -107,11 +107,11 @@ Sprite:
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
-      x: 115.07612
+      x: 115.0761
       y: 17.07612
-      width: 281.84778
+      width: 281.8478
       height: 93.84776
-    textureRectOffset: {x: 0, y: 0}
+    textureRectOffset: {x: 115.0761, y: 17.07612}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 64
     uvTransform: {x: 100, y: 256, z: 100, w: 64}
