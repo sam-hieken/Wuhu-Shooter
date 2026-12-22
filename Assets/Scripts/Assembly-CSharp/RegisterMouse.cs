@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RegisterMouse : MonoBehaviour
 {
@@ -6,6 +7,9 @@ public class RegisterMouse : MonoBehaviour
 
 	private void Update()
 	{
-		mousePos = Input.mousePosition;
+		if (Mouse.current != null)
+		{
+			mousePos = Mouse.current.position.ReadValue();
+		}
 	}
 }

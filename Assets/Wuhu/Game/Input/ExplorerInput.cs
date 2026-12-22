@@ -41,6 +41,20 @@ namespace Wuhu
             }
         }
 
+        public static bool GetKey(KeyCode key) => Control(key)?.isPressed ?? false;
+
+        public static bool GetKeyDown(KeyCode key) => Control(key)?.wasPressedThisFrame ?? false;
+
+        public static bool GetKeyUp(KeyCode key) => Control(key)?.wasReleasedThisFrame ?? false;
+
+        // Only keys that KeyCode and Key name alike (letters, F1-F12, Space...) are supported.
+        static KeyControl Control(KeyCode key)
+        {
+            if (!Enum.TryParse(key.ToString(), out Key result) || result == Key.None)
+                throw new ArgumentException($"Key {key} is not supported");
+            return Keyboard.current?[result];
+        }
+
         public static Vector2 mouseScrollDelta => new Vector2(0, Find("Scroll").ReadValue<float>());
 
         static InputAction Find(string name)

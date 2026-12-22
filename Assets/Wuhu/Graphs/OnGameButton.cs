@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 
 namespace Wuhu.Graphs
 {
-    // Replaces OnButtonInput, OnMouseInput and OnKeyboardInput in the old graphs.
+    // Replaces OnButtonInput and OnMouseInput in the old graphs.
     [UnitCategory("Events/Input")]
     public sealed class OnGameButton : MachineEventUnit<EmptyEventArgs>
     {

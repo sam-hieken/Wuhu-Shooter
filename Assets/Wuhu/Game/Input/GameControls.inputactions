@@ -113,15 +113,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "Space",
-                    "type": "Button",
-                    "id": "95c11457-28a1-5cb9-a4cf-557324f4174e",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -474,17 +465,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "MouseMiddle",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "61fa44d2-c5d5-5739-ba40-7ab50e79aadf",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Space",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

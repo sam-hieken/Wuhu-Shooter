@@ -19,7 +19,6 @@ namespace Wuhu.Tests
         [TestCase("Cancel", "<Keyboard>/escape <Gamepad>/buttonEast")]
         [TestCase("MouseLeft", "<Mouse>/leftButton")]
         [TestCase("MouseMiddle", "<Mouse>/middleButton")]
-        [TestCase("Space", "<Keyboard>/space")]
         public void ActionHasItsBindings(string name, string paths)
         {
             var action = InputSystem.actions.FindAction("Explorer/" + name, true);
@@ -66,6 +65,12 @@ namespace Wuhu.Tests
         public void StickDeadZone(float raw, float expected)
         {
             Assert.That(ExplorerInput.ApplyDeadZone(raw), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void UnsupportedKeyThrows()
+        {
+            Assert.Throws<ArgumentException>(() => ExplorerInput.GetKeyDown(UnityEngine.KeyCode.Mouse0));
         }
 
         [Test]
