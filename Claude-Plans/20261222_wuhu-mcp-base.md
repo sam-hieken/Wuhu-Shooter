@@ -109,7 +109,7 @@ Should the game expose an internal API for the tools? **The boundary, yes. A ded
 - A facade written only for tooling would be a second description of the game that must be kept in step with it, and today it would wrap nothing.
 - Instead, game systems get normal public methods, and commands call the same ones the UI and gameplay use. A tool then tests the real code path: `wuhu.weapon fire` calls `Weapon.TryFire()`, just as the player's input does.
 
-**Rules (go in CLAUDE.md):**
+**Rules** (short version goes in CLAUDE.md, see step 9):
 1. Commands parse arguments, call the game, and format the result. **No game logic in a command.**
 2. If a command needs something the game doesn't expose, add a sensible public method to the game system, not a workaround in the command.
 3. Game code never references command code. Assembly references enforce this.
@@ -192,12 +192,33 @@ Branch: `feature/mcp-base` (this plan is on it). Commit after each step.
 6. **Switch to Input System only.** Second Editor restart, same way. T5-T8. In this mode every leftover old call throws `InvalidOperationException`, so anything missed shows up in the console.
 7. **Command assembly.** Asmdef and `status`. Turn `WUHU_COMMANDS` on (Player Settings > Scripting Define Symbols, Standalone). T9-T10.
 8. **Turn it off.** Remove the define, T11-T12, commit with it off.
-9. **CLAUDE.md** (the user approved the tooling-gap line; the rest is part of this plan):
-   - "Implementing Plans", in the list of what impl notes record: `Tooling gaps: what you needed to do or see, the workaround, and roughly how many calls it cost. These decide which Wuhu commands get built`
-   - "Planning": `Every feature plan says how the agent will test it without the user: what it needs to do, what it needs to see, and which commands cover that. Missing commands are built as part of the feature`
-   - "Implementing Plans": `Don't ask the user to do something manually, except play-testing or a one-off problem you can't fix (such as a crashed Editor). If you had to, record it as a tooling gap with a proposed fix`
-   - A "Game code" section with the four rules from Decision 3, plus: `Read input through the Input System (InputSystem.actions). UnityEngine.Input throws. ExplorerInput is only for the old graphs`
-   - A "Wuhu commands" section: where they live, that `WUHU_COMMANDS` switches them on, one group per domain (`wuhu.player`, `wuhu.weapon`, `wuhu.objective`), return only useful fields, set `Effect`, put a time limit on anything that waits, and use built-in Unity commands before writing a new one
+9. **CLAUDE.md.** Add exactly the lines below and nothing else (the user wants it concise and in the file's existing style: tab-indented bullets, short sentences). Details belong in the package docs or code comments.
+
+	Under `## Planning`:
+	```
+	- Include how you'll test it without the user, and any `wuhu.*` commands that need to be added for that
+	```
+	Under `## Implementing Plans`, below "Test what you can":
+	```
+		- Only ask the user for play testing, or one-off issues you can't fix (e.g. the editor crashing)
+	```
+	Same section, in the list of what to document:
+	```
+		- Tooling gaps (what you needed, the workaround, and a proposed fix)
+	```
+	New section above `# Other Tooling`:
+	```
+	# Game Code
+	- Write new gameplay in C# under `Assets/Wuhu/Game/`, not Visual Scripting
+	- Use the Input System (`InputSystem.actions`), not `UnityEngine.Input`. `ExplorerInput` is only for the old graphs
+	```
+	Under `# Other Tooling`:
+	```
+	- **Wuhu commands**: Custom Unity CLI / MCP commands in `Assets/Wuhu/Commands/` (enabled by the `WUHU_COMMANDS` define)
+		- Check for a built-in Unity command before adding one
+		- No game logic in commands: call the game's public methods, and add one if it's missing
+		- Return only the fields you need
+	```
 10. **Finish.** Write `Claude-Plans-Impl/20261222_wuhu-mcp-base.md`, commit, push.
 
 ## Tests
