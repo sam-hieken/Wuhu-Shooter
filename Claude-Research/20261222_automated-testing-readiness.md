@@ -6,7 +6,7 @@ Based on `feature/mcp-base` at `dccbf90`, while another session was still implem
 
 ## 1. Summary
 - **The C# has almost no static state.** One class holds any (`ExplorerInput`), and it only serves the old graphs. There are no singletons.
-- **The graphs do have global state.** The existing gameplay is in Visual Scripting, and 30 variables are shared through Application, Saved and Scene scope. A few engine globals are changed too, such as `Time.timeScale`.
+- **The graphs do have global state.** The existing gameplay is in Visual Scripting, and 26 variables are shared through Application (3), Saved (8) and Scene (15) scope. A few engine globals are changed too, such as `Time.timeScale`.
 - **New C# code is in a good position.** `Wuhu.Game` has its own assembly, a test assembly, and simulated input.
 - **Existing gameplay has no automated tests.** There are 21 test cases, all Edit Mode and all about input. There are no Play Mode tests and no CI.
 - **The main gap is that no rule prevents static state.** The first shooter feature is where it would creep in, partly because `wuhu.*` commands are static methods that need a way to find game objects.
