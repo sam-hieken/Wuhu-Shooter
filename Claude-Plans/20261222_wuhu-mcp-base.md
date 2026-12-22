@@ -4,10 +4,10 @@
 Lay the groundwork for game-specific AI tooling, and make the game-code decisions it depends on while the project is small.
 
 1. **Tooling:** custom commands in this project, exposed as MCP tools by the Unity MCP we already use. One sample command only, switched **off**.
-2. **Input:** add the Input System, so simulated input can reach new gameplay code.
+2. **Input:** replace the old Input Manager completely with the Input System.
 3. **Structure:** put new game code in its own assembly, with a clear rule for how commands use it.
 
-**Not in scope:** real game tools, shooter gameplay, converting the existing Visual Scripting graphs, a custom Python server or socket bridge.
+**Not in scope:** real game tools, shooter gameplay, replacing the Visual Scripting graphs with C# (only their input nodes change), a custom Python server or socket bridge.
 
 ## Background
 - The game is a singleplayer map explorer. The user wants to turn it into a fast-paced FPS with different objectives. That work hasn't started, so it isn't known yet which tools are worth having.
@@ -48,18 +48,58 @@ The token savings a custom server offers are mostly available here too, by retur
 
 **Revisit if** two or more of these turn up in impl notes: we need multi-step operations across reloads, reply handling costs real tokens despite careful commands, or a package update breaks our commands. The rule in Decision 3 keeps commands thin, so switching later would replace only the thin layer.
 
-## Decision 2: Input System now, alongside the old one
-**Problem:** the project uses the old Input Manager (`activeInputHandler: 0`). The built-in `runtime simulate_key` and `simulate_pointer` commands only drive the Input System, so nobody but a human can play-test controls. An FPS also needs rebindable keys and gamepad support, which the Input System provides.
+## Decision 2: replace the old input system completely
+The user's call: drop it now, while the game is small, rather than keep both. End state: Active Input Handling is **Input System only**, and nothing calls `UnityEngine.Input`.
 
-**What uses the old input today:** 13 Visual Scripting graphs in `Assets/MonoBehaviour/` (`Player`, both cameras, pause, menus, zoom...), `CinemachineZoom.cs`, `SimpleCameraController.cs`, two Cinemachine axis controllers, and the UI's `StandaloneInputModule` in all three scenes.
+**Why:** simulated input (`runtime simulate_key`, `simulate_pointer`) only drives the Input System, so today only a human can play-test. It also gives rebinding, gamepads and other platforms later; running both systems at once isn't supported on every platform.
 
-| Option | Verdict |
+### Everything that uses the old input (scanned 2026-12-22)
+| Where | What | Count |
+|---|---|---|
+| Graphs in `Assets/MonoBehaviour/` | Calls to `UnityEngine.Input`: `GetAxis` Horizontal/Vertical (28), `GetButton` (13), `GetMouseButton(0)` (1), `mouseScrollDelta` (1) | 43 |
+| Same | Event nodes: `OnButtonInput` (19), `OnMouseInput` (4), `OnKeyboardInput` Space (1) | 24 |
+| `CinemachineZoom.cs` | `GetButton("Fire3")`, and it sets `LegacyGain`, which doesn't exist in Input System only mode (compile error) | 1 |
+| `RegisterMouse.cs` | `Input.mousePosition` (Menu and island scenes) | 1 |
+| `Wuhu Island.unity` | Two `CinemachineInputAxisController`s: Mouse X, Mouse Y, Mouse ScrollWheel | 5 axes |
+| All three scenes | `StandaloneInputModule` | 3 |
+| `SimpleCameraController.cs` | Unity template script, not in any scene or prefab | delete |
+
+The 14 graphs: `CrawlParticles`, `FirstPersonCamera`, `JumpFallSound`, `Menu_PressAnyKey`, `Menu_SkipIntro`, `MousewheelZoom`, `Player`, `RunningSmoke`, `SliderZoom`, `Sun`, `ThirdPersonCamera`, `TogglePause`, `UI_Toggler`, `ZoomSound`. No graph embedded in a scene or prefab uses input.
+
+### How the graphs are converted
+Keep each graph's structure and swap only its input nodes, with a script that edits the graph JSON:
+
+| Old | New |
 |---|---|
-| Stay on the old input, write our own simulation | No: more custom code, on a system Unity is moving away from |
-| Convert everything now | No: the shooter will replace the player and camera graphs, so most of that work would be thrown away |
-| **Install it, set Active Input Handling to Both. New code uses only the Input System** | **Chosen.** Nothing existing breaks, and old uses disappear as graphs are replaced |
+| `targetType` / `targetTypeName` `UnityEngine.Input` | `Wuhu.ExplorerInput`, a static class with the same four members and signatures |
+| `Unity.VisualScripting.OnButtonInput` | `Wuhu.Graphs.OnGameButton`, a small custom event node with the same ports (`buttonName`, `action`) |
+| `OnMouseInput`, `OnKeyboardInput` | `OnGameButton` with `buttonName` `MouseLeft`, `MouseMiddle` or `Space` |
 
-**Limit to know about:** simulated keys will *not* move the current explorer player, because its graphs read the old input. They work for new code only. Set handling to "Input System only" once no old uses remain.
+- This redirect is known to work: a temporary version was used to simulate input during the UPM migration (`Claude-Plans-Impl/20261216_replace-plugin-dlls-with-upm-packages.md`, "Tooling / workarounds").
+- The package's own `OnInputSystemEvent` nodes were rejected: they need a `PlayerInput` component or an action reference on every node, which means rebuilding 24 nodes by hand.
+- `ExplorerInput` and `OnGameButton` exist only for these graphs. Delete them with the last one. New code uses `InputSystem.actions` directly.
+
+### Behaviour that must be kept
+The values come from `ProjectSettings/InputManager.asset`.
+- **Actions** go in a map named `Explorer`, named after the old buttons so no mapping table is needed:
+
+| Action | Keyboard/mouse | Gamepad (old joystick button) |
+|---|---|---|
+| `Move` | WASD, arrows | Left stick |
+| `Look` | Mouse delta | Right stick |
+| `Scroll` | Mouse wheel | none |
+| `Run` | Left Shift | West (2) |
+| `Jump` | Space | South (0) |
+| `Fire1` (crawl) | Left Ctrl | East (1) |
+| `Fire2` (camera) | Tab | Right shoulder (5) |
+| `Fire3` (zoom) | **Right** mouse | Left shoulder (4) |
+| `Submit` | Enter, numpad Enter, Space | South (0) |
+| `Cancel` | Escape | East (1) |
+| `MouseLeft`, `MouseMiddle`, `Space` | as named | none |
+
+- **`GetAxis` smoothing:** the old keyboard axes ramp at 3 per second and snap to zero on reversal. The Player graph's movement depends on it. `ExplorerInput.GetAxis` must reproduce it, updating once per frame however many nodes call it. The stick is unsmoothed, with a 0.19 dead zone; the larger of the two values wins.
+- **Mouse scale:** the old "Mouse X" is not raw pixels. Start with a 0.05 scale on the mouse delta binding and 0.5 on the right stick, copy each `LegacyGain` to `Gain`, then correct from the measurement in step 4. Keep the signs: both vertical axes use a negative gain. Measure the scroll axis the same way.
+- Shooter actions (fire, aim, reload...) are **not** designed here. They get their own map with the shooter.
 
 ## Decision 3: no separate internal API, but a clear boundary
 Should the game expose an internal API for the tools? **The boundary, yes. A dedicated API layer, no.**
@@ -77,6 +117,7 @@ Should the game expose an internal API for the tools? **The boundary, yes. A ded
 
 ```
 Assets/Wuhu/Game/      Wuhu.Game            new gameplay code        -> Unity.InputSystem
+Assets/Wuhu/Graphs/    Wuhu.Graphs          nodes for old graphs     -> Wuhu.Game, Unity.VisualScripting.Core, .Flow
 Assets/Wuhu/Commands/  Wuhu.Commands        Editor only, off by default -> Wuhu.Game, Unity.Pipeline.Attributes
 Assets/Wuhu/Tests/     Wuhu.Game.Tests      Edit Mode tests          -> Wuhu.Game
 ```
@@ -95,10 +136,13 @@ Why asmdefs now: test assemblies can't reference `Assembly-CSharp`, where all cu
 | Path | Change |
 |---|---|
 | `Packages/manifest.json` | Add `com.unity.inputsystem` 1.20.1 (the version bundled with this Editor). Add `com.unity.test-framework` directly, at the version already in `packages-lock.json` |
-| `ProjectSettings/ProjectSettings.asset` | `activeInputHandler: 2` (Both) |
+| `ProjectSettings/ProjectSettings.asset` | `activeInputHandler`: 0 -> 2 (Both) while converting, then **1 (Input System only)** |
 | `Assets/Wuhu/Game/Wuhu.Game.asmdef` | New |
-| `Assets/Wuhu/Game/Input/GameControls.inputactions` | New. Map `Player`: `Move`, `Look`, `Jump`, `Sprint`, `Fire`, `Aim`, `Reload`, `Interact`, `Pause`; keyboard/mouse and gamepad bindings |
-| `Assets/Wuhu/Game/Input/GameInput.cs` | New. Typed access to those actions, so names aren't repeated as strings. Nothing more |
+| `Assets/Wuhu/Game/Input/GameControls.inputactions` | New. The `Explorer` map above |
+| `Assets/Wuhu/Game/Input/ExplorerInput.cs` | New. `GetAxis`, `GetButton`, `GetMouseButton`, `mouseScrollDelta` on top of those actions |
+| `Assets/Wuhu/Graphs/` | New asmdef and `OnGameButton.cs` |
+| The 14 graphs, `CinemachineZoom.cs`, `RegisterMouse.cs`, three scenes | Converted as in Decision 2 |
+| `Assets/Scripts/Assembly-CSharp/UnityTemplateProjects/SimpleCameraController.cs` | Deleted, after checking nothing references its GUID |
 | `Assets/Wuhu/Commands/Wuhu.Commands.asmdef` | New. `includePlatforms: ["Editor"]`, `defineConstraints: ["WUHU_COMMANDS"]` |
 | `Assets/Wuhu/Commands/GameCommands.cs` | New. The sample command |
 | `Assets/Wuhu/Tests/` | New asmdef and one test file |
@@ -123,7 +167,7 @@ namespace Wuhu.Commands
         internal static ExitCode Status(CommandContext cmd)
         {
             var player = GameObject.FindWithTag("Player");
-            // Write scene, Application.isPlaying, player position (null if none) and GameInput's Move value.
+            // Write scene, Application.isPlaying, player position (null if none) and the Move action's value.
             return ExitCode.Success;
         }
     }
@@ -135,47 +179,56 @@ It proves the whole chain (command -> game assembly -> input) and stays as the e
 ## Steps
 Branch: `feature/mcp-base` (this plan is on it). Commit after each step.
 
-1. **Start state.** `git status`. Three settings files may show changes from the Editor's first run on this PC (`Assets/UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/ProjectAuditorSettings.asset`, `ProjectSettings/ShaderGraphSettings.asset`). They aren't part of this work: don't commit or revert them. Record the current console errors and warnings from a Title -> Wuhu Island run, as the baseline for T3.
-2. **Packages and input setting.** Install through the Pipeline package commands. Changing Active Input Handling needs an **Editor restart: ask the user first**, and check there are no unsaved scenes. Run T1-T3 before continuing.
-3. **Game assembly.** Asmdef, actions asset, `GameInput`, tests. T4.
-4. **Command assembly.** Asmdef and `status`. Turn `WUHU_COMMANDS` on (Player Settings > Scripting Define Symbols, Standalone). T5-T8.
-5. **Turn it off.** Remove the define. T9-T10. Commit with it off.
-6. **CLAUDE.md** (the user approved the tooling-gap line; the rest is part of this plan):
+1. **Start state.** `git status`. Three settings files may show changes from the Editor's first run on this PC (`Assets/UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/ProjectAuditorSettings.asset`, `ProjectSettings/ShaderGraphSettings.asset`). They aren't part of this work: don't commit or revert them. Record the console errors and warnings from a Title -> island run as the baseline.
+2. **Packages, input handling "Both".** Install through the Pipeline package commands. The input setting needs an **Editor restart: ask the user first**, and check for unsaved scenes. "Both" is only for this conversion, so old and new values can be compared. T1.
+3. **Input code.** Assemblies, actions asset, `ExplorerInput`, `OnGameButton`, unit tests. T2.
+4. **Compare old and new values.** With a temporary script, log `Input.GetAxis` next to the new value each frame for Horizontal, Vertical, Mouse X, Mouse Y and the scroll wheel, while **the user** moves the mouse, scrolls and presses keys for about 30 seconds. Correct the scales and smoothing, then delete the script. T3.
+5. **Convert.**
+   - Graphs: script the JSON edit, then reopen each graph and check for missing nodes or types. Keep line endings and YAML wrapping intact so diffs show only the swapped nodes. T4.
+   - Both C# scripts and the Cinemachine axes (clear `LegacyInput`, set `InputAction` and `Gain`).
+   - `StandaloneInputModule` -> `InputSystemUIInputModule` with its default actions, in all three scenes. **Check the scene diffs:** the island scene has over 930,000 lines, so revert and edit the YAML directly if Unity rewrites unrelated parts.
+6. **Switch to Input System only.** Second Editor restart (ask first). T5-T8. In this mode every leftover old call throws `InvalidOperationException`, so anything missed shows up in the console.
+7. **Command assembly.** Asmdef and `status`. Turn `WUHU_COMMANDS` on (Player Settings > Scripting Define Symbols, Standalone). T9-T10.
+8. **Turn it off.** Remove the define, T11-T12, commit with it off.
+9. **CLAUDE.md** (the user approved the tooling-gap line; the rest is part of this plan):
    - "Implementing Plans", in the list of what impl notes record: `Tooling gaps: what you needed to do or see, the workaround, and roughly how many calls it cost. These decide which Wuhu commands get built`
-   - A "Game code" section with the four rules from Decision 3, plus: `New code reads input through GameInput, never UnityEngine.Input`
+   - A "Game code" section with the four rules from Decision 3, plus: `Read input through the Input System (InputSystem.actions). UnityEngine.Input throws. ExplorerInput is only for the old graphs`
    - A "Wuhu commands" section: where they live, that `WUHU_COMMANDS` switches them on, one group per domain (`wuhu.player`, `wuhu.weapon`, `wuhu.objective`), return only useful fields, set `Effect`, put a time limit on anything that waits, and use built-in Unity commands before writing a new one
-7. **Finish.** Write `Claude-Plans-Impl/20261222_wuhu-mcp-base.md`, commit, push.
+10. **Finish.** Write `Claude-Plans-Impl/20261222_wuhu-mcp-base.md`, commit, push.
 
 ## Tests
 | # | Test | Expect |
 |---|---|---|
-| T1 | Recompile after the package install and restart | No errors; the CLI reconnects |
-| T2 | Title and Menu: click through to the island | Buttons still work (old `StandaloneInputModule`) |
-| T3 | Existing controls: walk, run, jump, camera, zoom, pause. **Needs the user**, since the old input can't be simulated | Same as before; no new console errors compared with step 1 |
-| T4 | Edit Mode test: every action exists and has a keyboard/mouse and a gamepad binding | Pass with `unity test` |
-| T5 | Define on: `unity command wuhu.game`, and the MCP tool list | Command listed; tool `wuhu_game` present |
-| T6 | `status` in Edit Mode, on Title, and on the island | Valid reply each time; player is null without one |
-| T7 | Island, Play Mode, Editor unfocused: `runtime simulate_key --key W --action down`, `status`, then `--action up`, `status` | Move is (0,1), then (0,0). **This is the test that justifies Decision 2** |
-| T8 | Same for `Fire` using `runtime simulate_pointer --action down` and a read through `script eval` | Pressed, then released |
-| T9 | Define off, recompile | `No command named 'wuhu.game'`; tool gone from the MCP |
-| T10 | Windows development build into `Builds/`, define on and off | Builds succeed. No `Wuhu.Commands` assembly in the player in either case |
+| T1 | Recompile after install and restart | No errors; the CLI reconnects; the game still plays |
+| T2 | Edit Mode tests: every action in the table exists with its bindings; `GetAxis` ramp, snap and once-per-frame update; stick dead zone; unknown button name | Pass with `unity test` |
+| T3 | Side-by-side log from step 4 | Keyboard axes within 0.05 of the old values; mouse and scroll totals within 5% |
+| T4 | Search `Assets/` for `UnityEngine.Input"`, `OnButtonInput`, `OnMouseInput`, `OnKeyboardInput`, `LegacyInput: <name>`, the `StandaloneInputModule` GUID, and `Input.` in C# | No old uses left. Counts converted match: 43 calls, 24 nodes, 5 axes, 3 modules |
+| T5 | Input System only: Title -> Menu -> island with simulated input, Editor unfocused | Works throughout, with no `InvalidOperationException` and no new console errors |
+| T6 | On the island, simulated: walk, run, jump, crawl, both cameras, zoom (right mouse), pause and resume, `UI_Toggler` (Space) | Player position, camera and `Time.timeScale` change as expected. **This is what the conversion buys: tests like this were impossible before** |
+| T7 | Mouse wheel zoom, slider dragging, mouse look | Simulate what the commands support. Record the rest as a tooling gap and ask the user |
+| T8 | **User check:** five minutes of normal play, plus a gamepad if they have one | Movement and camera feel the same as before |
+| T9 | Define on: `unity command wuhu.game`, and the MCP tool list | Command listed; tool `wuhu_game` present |
+| T10 | `status` in Edit Mode, on Title, and on the island; again with W held by `simulate_key` | Valid each time; player null without one; Move is (0,1) with W, then (0,0) |
+| T11 | Define off, recompile | `No command named 'wuhu.game'`; tool gone from the MCP |
+| T12 | Windows development build into `Builds/`, define on and off | Builds and starts, input works in the built player, no `Wuhu.Commands` assembly in either |
 
-If T7 fails, stop and report: don't build a custom input simulator as a workaround.
+If simulated input doesn't reach the game in T5, stop and report: don't build a custom input simulator as a workaround.
 
 ## Risks
-- **"Both" input mode** is meant as a transition, and Unity may warn about it. It's supported on Windows, but not on every platform (Android, for example). Revisit before targeting others.
-- **Double handling:** during the transition the same key can trigger an old graph and new code. When a new system replaces a graph, disable that graph in the same change.
+- **Movement or camera feel changes slightly.** The most likely regression, because of the smoothing and mouse scale. Steps 4 and T8 exist for this.
+- **A swapped node fails to load and its connections are lost.** Convert one small graph first (`UI_Toggler`), check it in Play Mode, then run the rest. Everything is in git.
+- **Graph node search** may not list the new types until Visual Scripting's node library is regenerated. This only affects adding nodes by hand.
 - **Package updates:** Unity says its shipped commands stay stable until the next major version. Our commands use only the attribute, `CommandContext` and `ExitCode`. Don't upgrade the package mid-feature.
 - **Editor only:** commands don't run in built players. The package supports that; change the asmdef's platforms and turn on the runtime Pipeline when a player-only bug needs it.
 
 ## When to turn it on and what to build first
 When impl notes show the **same gap at least twice**, or one gap that blocks testing: add the `WUHU_COMMANDS` define and write a short plan for that one command group.
 
-Guesses to check against real notes: player state and teleport, weapon state, spawning targets, objective state. Pressing keys and clicking is already covered by Unity's commands once Decision 2 is in.
+Guesses to check against real notes: player state and teleport, weapon state, spawning targets, objective state. Pressing keys and clicking is covered by Unity's own commands once Decision 2 is in.
 
 ## User decisions
 1. **Shooter code is written in C#**, not Visual Scripting. Existing graphs stay until they're replaced.
-2. **Windows only for now.** "Both" input mode is fine until the last old input use is gone.
+2. **Windows only for now**, but don't build on anything that makes other platforms harder later. The old input system is therefore **removed completely**, not kept alongside.
 3. **Tooling-gap line in `CLAUDE.md`:** approved.
 
 No open questions.
