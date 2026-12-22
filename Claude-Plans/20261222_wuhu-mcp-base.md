@@ -71,7 +71,7 @@ Should the game expose an internal API for the tools? **The boundary, yes. A ded
 1. Commands parse arguments, call the game, and format the result. **No game logic in a command.**
 2. If a command needs something the game doesn't expose, add a sensible public method to the game system, not a workaround in the command.
 3. Game code never references command code. Assembly references enforce this.
-4. New gameplay goes in C# in `Wuhu.Game`, not in Visual Scripting (open question 1).
+4. New gameplay goes in C# in `Wuhu.Game`, not in Visual Scripting.
 
 **Assemblies:**
 
@@ -173,6 +173,9 @@ When impl notes show the **same gap at least twice**, or one gap that blocks tes
 
 Guesses to check against real notes: player state and teleport, weapon state, spawning targets, objective state. Pressing keys and clicking is already covered by Unity's commands once Decision 2 is in.
 
-## Open questions
-1. **Shooter code in C# rather than Visual Scripting?** The plan assumes yes: it can be reviewed in diffs, unit tested, and called directly from commands. Existing graphs stay until they're replaced.
-2. **Which platforms do you want to ship on?** The plan assumes Windows. It only affects how soon the old input has to go.
+## User decisions
+1. **Shooter code is written in C#**, not Visual Scripting. Existing graphs stay until they're replaced.
+2. **Windows only for now.** "Both" input mode is fine until the last old input use is gone.
+3. **Tooling-gap line in `CLAUDE.md`:** approved.
+
+No open questions.
