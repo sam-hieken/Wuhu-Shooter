@@ -9,6 +9,8 @@ Lay the groundwork for game-specific AI tooling, and make the game-code decision
 
 **Not in scope:** real game tools, shooter gameplay, replacing the Visual Scripting graphs with C# (only their input nodes change), a custom Python server or socket bridge.
 
+**The bar for all of this (set by the user):** the agent can build and test features on its own. The user play-tests, and helps with one-off problems the agent can't fix, such as a crashed Editor. Needing the user for anything else is a tooling gap to close, not a normal step.
+
 ## Background
 - The game is a singleplayer map explorer. The user wants to turn it into a fast-paced FPS with different objectives. That work hasn't started, so it isn't known yet which tools are worth having.
 - The user suggested the custom Unturned MCP (`C:\Users\HamDogz\Desktop\Crap\Code\Unturned`, `Tools/unturned-mcp/` and `Assets/Runtime/Assembly-CSharp/Unturned/Bridge/`) as the reference, then asked for the best long-term approach.
@@ -180,18 +182,20 @@ It proves the whole chain (command -> game assembly -> input) and stays as the e
 Branch: `feature/mcp-base` (this plan is on it). Commit after each step.
 
 1. **Start state.** `git status`. Three settings files may show changes from the Editor's first run on this PC (`Assets/UniversalRenderPipelineGlobalSettings.asset`, `ProjectSettings/ProjectAuditorSettings.asset`, `ProjectSettings/ShaderGraphSettings.asset`). They aren't part of this work: don't commit or revert them. Record the console errors and warnings from a Title -> island run as the baseline.
-2. **Packages, input handling "Both".** Install through the Pipeline package commands. The input setting needs an **Editor restart: ask the user first**, and check for unsaved scenes. "Both" is only for this conversion, so old and new values can be compared. T1.
+2. **Packages, input handling "Both".** Install through the Pipeline package commands. The input setting needs an Editor restart. **Do it yourself:** `unity close <project> --if-saved`, then `unity open <project> --until-ready`. `--if-saved` refuses if a scene has unsaved work; only then ask the user. Tell them before restarting, and don't do it while they're in Play Mode. "Both" is only for this conversion, so old and new values can be compared. T1.
 3. **Input code.** Assemblies, actions asset, `ExplorerInput`, `OnGameButton`, unit tests. T2.
-4. **Compare old and new values.** With a temporary script, log `Input.GetAxis` next to the new value each frame for Horizontal, Vertical, Mouse X, Mouse Y and the scroll wheel, while **the user** moves the mouse, scrolls and presses keys for about 30 seconds. Correct the scales and smoothing, then delete the script. T3.
+4. **Compare old and new values.** With a temporary script, log `Input.GetAxis` next to the new value each frame for Horizontal, Vertical, Mouse X, Mouse Y and the scroll wheel, while a script sends real Windows input (`SendInput` through Python `ctypes`: key holds and reversals, known mouse movements, wheel steps). Both input systems see those events, unlike `simulate_key`. Run `unity command editor focus` first, warn the user that their mouse and keyboard are taken over for about 30 seconds, and stop if the Editor loses focus, so nothing is typed into another window. This method hasn't been tried here yet. Fallback, for this one-off only: the user provides the input. Correct the scales and smoothing, then delete the script. T3.
 5. **Convert.**
    - Graphs: script the JSON edit, then reopen each graph and check for missing nodes or types. Keep line endings and YAML wrapping intact so diffs show only the swapped nodes. T4.
    - Both C# scripts and the Cinemachine axes (clear `LegacyInput`, set `InputAction` and `Gain`).
    - `StandaloneInputModule` -> `InputSystemUIInputModule` with its default actions, in all three scenes. **Check the scene diffs:** the island scene has over 930,000 lines, so revert and edit the YAML directly if Unity rewrites unrelated parts.
-6. **Switch to Input System only.** Second Editor restart (ask first). T5-T8. In this mode every leftover old call throws `InvalidOperationException`, so anything missed shows up in the console.
+6. **Switch to Input System only.** Second Editor restart, same way. T5-T8. In this mode every leftover old call throws `InvalidOperationException`, so anything missed shows up in the console.
 7. **Command assembly.** Asmdef and `status`. Turn `WUHU_COMMANDS` on (Player Settings > Scripting Define Symbols, Standalone). T9-T10.
 8. **Turn it off.** Remove the define, T11-T12, commit with it off.
 9. **CLAUDE.md** (the user approved the tooling-gap line; the rest is part of this plan):
    - "Implementing Plans", in the list of what impl notes record: `Tooling gaps: what you needed to do or see, the workaround, and roughly how many calls it cost. These decide which Wuhu commands get built`
+   - "Planning": `Every feature plan says how the agent will test it without the user: what it needs to do, what it needs to see, and which commands cover that. Missing commands are built as part of the feature`
+   - "Implementing Plans": `Don't ask the user to do something manually, except play-testing or a one-off problem you can't fix (such as a crashed Editor). If you had to, record it as a tooling gap with a proposed fix`
    - A "Game code" section with the four rules from Decision 3, plus: `Read input through the Input System (InputSystem.actions). UnityEngine.Input throws. ExplorerInput is only for the old graphs`
    - A "Wuhu commands" section: where they live, that `WUHU_COMMANDS` switches them on, one group per domain (`wuhu.player`, `wuhu.weapon`, `wuhu.objective`), return only useful fields, set `Effect`, put a time limit on anything that waits, and use built-in Unity commands before writing a new one
 10. **Finish.** Write `Claude-Plans-Impl/20261222_wuhu-mcp-base.md`, commit, push.
@@ -205,14 +209,14 @@ Branch: `feature/mcp-base` (this plan is on it). Commit after each step.
 | T4 | Search `Assets/` for `UnityEngine.Input"`, `OnButtonInput`, `OnMouseInput`, `OnKeyboardInput`, `LegacyInput: <name>`, the `StandaloneInputModule` GUID, and `Input.` in C# | No old uses left. Counts converted match: 43 calls, 24 nodes, 5 axes, 3 modules |
 | T5 | Input System only: Title -> Menu -> island with simulated input, Editor unfocused | Works throughout, with no `InvalidOperationException` and no new console errors |
 | T6 | On the island, simulated: walk, run, jump, crawl, both cameras, zoom (right mouse), pause and resume, `UI_Toggler` (Space) | Player position, camera and `Time.timeScale` change as expected. **This is what the conversion buys: tests like this were impossible before** |
-| T7 | Mouse wheel zoom, slider dragging, mouse look | Simulate what the commands support. Record the rest as a tooling gap and ask the user |
-| T8 | **User check:** five minutes of normal play, plus a gamepad if they have one | Movement and camera feel the same as before |
+| T7 | Mouse wheel zoom, slider dragging, mouse look | All pass without the user. The built-in commands have no scroll and only absolute pointer positions. If mouse look or scroll can't be driven with them, **add a small `wuhu.input` group** (`look`, `scroll`) that queues Input System events. An FPS can't be tested without aiming |
+| T8 | **User play-test** (the only step that needs them): five minutes of normal play, plus a gamepad if they have one | Movement and camera feel the same as before |
 | T9 | Define on: `unity command wuhu.game`, and the MCP tool list | Command listed; tool `wuhu_game` present |
 | T10 | `status` in Edit Mode, on Title, and on the island; again with W held by `simulate_key` | Valid each time; player null without one; Move is (0,1) with W, then (0,0) |
 | T11 | Define off, recompile | `No command named 'wuhu.game'`; tool gone from the MCP |
 | T12 | Windows development build into `Builds/`, define on and off | Builds and starts, input works in the built player, no `Wuhu.Commands` assembly in either |
 
-If simulated input doesn't reach the game in T5, stop and report: don't build a custom input simulator as a workaround.
+If simulated input doesn't reach the game in T5, stop and report: don't work around it. (Adding the missing look and scroll events in T7 is fine; replacing Unity's simulation is not.)
 
 ## Risks
 - **Movement or camera feel changes slightly.** The most likely regression, because of the smoothing and mouse scale. Steps 4 and T8 exist for this.
@@ -222,13 +226,24 @@ If simulated input doesn't reach the game in T5, stop and report: don't build a 
 - **Editor only:** commands don't run in built players. The package supports that; change the asmdef's platforms and turn on the runtime Pipeline when a player-only bug needs it.
 
 ## When to turn it on and what to build first
-When impl notes show the **same gap at least twice**, or one gap that blocks testing: add the `WUHU_COMMANDS` define and write a short plan for that one command group.
+**With the first shooter feature.** Commands ship with the feature that needs them, in the same plan, instead of waiting for gaps to pile up. Each feature needs the agent to be able to:
 
-Guesses to check against real notes: player state and teleport, weapon state, spawning targets, objective state. Pressing keys and clicking is covered by Unity's own commands once Decision 2 is in.
+| Need | Example for a weapon | Covered by |
+|---|---|---|
+| Get into the right state | On the island, holding the weapon, enemy 20 m ahead | `wuhu.*` commands |
+| Act as a player would | Aim, fire, reload | Simulated input |
+| See the result as data | Ammo, hits, enemy health | `wuhu.*` commands |
+| See the result on screen | Muzzle flash, HUD | Unity's capture commands |
+| Repeat it later | Regression test | Unit and Play Mode tests in `Assets/Wuhu/Tests/` |
+
+Add the `WUHU_COMMANDS` define when the first of these lands. Tooling gaps noted in impl notes still decide what to improve after that. Expected early groups: `wuhu.player` (state, teleport), `wuhu.input`, `wuhu.weapon`, spawning targets, `wuhu.objective`. Don't build them before their feature exists.
+
+What stays with the user: whether it's *fun*, and whether movement, aiming and sound feel right.
 
 ## User decisions
 1. **Shooter code is written in C#**, not Visual Scripting. Existing graphs stay until they're replaced.
 2. **Windows only for now**, but don't build on anything that makes other platforms harder later. The old input system is therefore **removed completely**, not kept alongside.
 3. **Tooling-gap line in `CLAUDE.md`:** approved.
+4. **The agent works independently.** The user is only needed for play-testing and one-off problems the agent can't fix.
 
 No open questions.
