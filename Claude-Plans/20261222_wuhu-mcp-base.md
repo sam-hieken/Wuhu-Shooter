@@ -109,7 +109,7 @@ Should the game expose an internal API for the tools? **The boundary, yes. A ded
 - A facade written only for tooling would be a second description of the game that must be kept in step with it, and today it would wrap nothing.
 - Instead, game systems get normal public methods, and commands call the same ones the UI and gameplay use. A tool then tests the real code path: `wuhu.weapon fire` calls `Weapon.TryFire()`, just as the player's input does.
 
-**Rules** (short version goes in CLAUDE.md, see step 9):
+**Rules** (only 1 and 2 go in CLAUDE.md, see step 9; the rest is clear from the code):
 1. Commands parse arguments, call the game, and format the result. **No game logic in a command.**
 2. If a command needs something the game doesn't expose, add a sensible public method to the game system, not a workaround in the command.
 3. Game code never references command code. Assembly references enforce this.
@@ -141,14 +141,14 @@ Why asmdefs now: test assemblies can't reference `Assembly-CSharp`, where all cu
 | `ProjectSettings/ProjectSettings.asset` | `activeInputHandler`: 0 -> 2 (Both) while converting, then **1 (Input System only)** |
 | `Assets/Wuhu/Game/Wuhu.Game.asmdef` | New |
 | `Assets/Wuhu/Game/Input/GameControls.inputactions` | New. The `Explorer` map above |
-| `Assets/Wuhu/Game/Input/ExplorerInput.cs` | New. `GetAxis`, `GetButton`, `GetMouseButton`, `mouseScrollDelta` on top of those actions |
+| `Assets/Wuhu/Game/Input/ExplorerInput.cs` | New. `GetAxis`, `GetButton`, `GetMouseButton`, `mouseScrollDelta` on top of those actions. Class comment: `// Only for the old Visual Scripting graphs. New code should use InputSystem.actions.` |
 | `Assets/Wuhu/Graphs/` | New asmdef and `OnGameButton.cs` |
 | The 14 graphs, `CinemachineZoom.cs`, `RegisterMouse.cs`, three scenes | Converted as in Decision 2 |
 | `Assets/Scripts/Assembly-CSharp/UnityTemplateProjects/SimpleCameraController.cs` | Deleted, after checking nothing references its GUID |
 | `Assets/Wuhu/Commands/Wuhu.Commands.asmdef` | New. `includePlatforms: ["Editor"]`, `defineConstraints: ["WUHU_COMMANDS"]` |
 | `Assets/Wuhu/Commands/GameCommands.cs` | New. The sample command |
 | `Assets/Wuhu/Tests/` | New asmdef and one test file |
-| `CLAUDE.md` | See step 6 |
+| `CLAUDE.md` | See step 9 |
 
 Commit the `.meta` files. Make `GameControls` the project-wide actions asset, so it is enabled automatically and reachable as `InputSystem.actions`.
 
@@ -206,18 +206,11 @@ Branch: `feature/mcp-base` (this plan is on it). Commit after each step.
 	```
 		- Tooling gaps (what you needed, the workaround, and a proposed fix)
 	```
-	New section above `# Other Tooling`:
-	```
-	# Game Code
-	- Write new gameplay in C# under `Assets/Wuhu/Game/`, not Visual Scripting
-	- Use the Input System (`InputSystem.actions`), not `UnityEngine.Input`. `ExplorerInput` is only for the old graphs
-	```
 	Under `# Other Tooling`:
 	```
 	- **Wuhu commands**: Custom Unity CLI / MCP commands in `Assets/Wuhu/Commands/` (enabled by the `WUHU_COMMANDS` define)
 		- Check for a built-in Unity command before adding one
 		- No game logic in commands: call the game's public methods, and add one if it's missing
-		- Return only the fields you need
 	```
 10. **Finish.** Write `Claude-Plans-Impl/20261222_wuhu-mcp-base.md`, commit, push.
 
