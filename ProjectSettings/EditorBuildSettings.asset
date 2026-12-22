@@ -2,8 +2,8 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1045 &1
 EditorBuildSettings:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
+  serializedVersion: 2
   m_Scenes:
   - enabled: 1
     path: Assets/WuhuExplore/Maps/Title.unity
@@ -14,4 +14,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/AtomicLugia/Wuhu Island/Wuhu Island.unity
     guid: e42800b81f3ee6e47bd19dc37b9d4f50
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}

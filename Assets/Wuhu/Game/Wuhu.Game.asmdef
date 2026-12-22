@@ -1,0 +1,6 @@
+{
+    "name": "Wuhu.Game",
+    "rootNamespace": "Wuhu",
+    "references": [ "Unity.InputSystem" ],
+    "autoReferenced": true
+}
