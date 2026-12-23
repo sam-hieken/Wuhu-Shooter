@@ -590,7 +590,7 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
   scriptingDefineSymbols:
-    Standalone: 
+    Standalone: WUHU_COMMANDS
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend: {}
