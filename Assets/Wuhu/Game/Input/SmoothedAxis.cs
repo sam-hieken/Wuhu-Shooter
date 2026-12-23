@@ -9,16 +9,11 @@ namespace Wuhu
         public const float RatePerSecond = 3f;
         const float Dead = 0.001f;
 
-        int lastFrame = -1;
-
         public float Value { get; private set; }
 
-        // target is -1, 0 or 1. Only the first call in a frame counts.
-        public void Update(int frame, float target, float deltaTime)
+        // target is -1, 0 or 1. Call once per step.
+        public void Update(float target, float deltaTime)
         {
-            if (frame == lastFrame) return;
-            lastFrame = frame;
-
             float value = Value;
             if (target * value < 0) value = 0;
             value = Mathf.MoveTowards(value, target, RatePerSecond * deltaTime);

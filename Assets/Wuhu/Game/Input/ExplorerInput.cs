@@ -63,12 +63,12 @@ namespace Wuhu
             return action ?? throw new ArgumentException($"Input button {name} is not set up");
         }
 
-        static float Larger(float a, float b) => Mathf.Abs(b) > Mathf.Abs(a) ? b : a;
+        internal static float Larger(float a, float b) => Mathf.Abs(b) > Mathf.Abs(a) ? b : a;
 
         internal static float ApplyDeadZone(float value) => Mathf.Abs(value) < StickDeadZone ? 0 : value;
 
         // The Move action's gamepad stick: unsmoothed, with the old per-axis dead zone.
-        static Vector2 Stick()
+        internal static Vector2 Stick()
         {
             var result = Vector2.zero;
             foreach (var control in Find("Move").controls)
@@ -82,7 +82,7 @@ namespace Wuhu
         }
 
         // The -1/0/1 direction of the keys bound to Move.
-        static Vector2 Keys()
+        internal static Vector2 Keys()
         {
             bool up = false, down = false, left = false, right = false;
             var move = Find("Move");
@@ -119,8 +119,8 @@ namespace Wuhu
             if (!Application.isPlaying || InputState.currentUpdateType == InputUpdateType.Editor
                 || InputSystem.actions == null) return;
             var keys = Keys();
-            horizontal.Update(Time.frameCount, keys.x, Time.unscaledDeltaTime);
-            vertical.Update(Time.frameCount, keys.y, Time.unscaledDeltaTime);
+            horizontal.Update(keys.x, Time.unscaledDeltaTime);
+            vertical.Update(keys.y, Time.unscaledDeltaTime);
         }
     }
 }

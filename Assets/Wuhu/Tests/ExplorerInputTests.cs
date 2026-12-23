@@ -30,13 +30,13 @@ namespace Wuhu.Tests
         public void AxisRampsAtThreePerSecondAndStopsAtOne()
         {
             var axis = new SmoothedAxis();
-            axis.Update(1, 1, 0.1f);
+            axis.Update(1, 0.1f);
             Assert.That(axis.Value, Is.EqualTo(0.3f).Within(1e-5f));
-            axis.Update(2, 1, 1f);
+            axis.Update(1, 1f);
             Assert.That(axis.Value, Is.EqualTo(1f));
-            axis.Update(3, 0, 0.1f);
+            axis.Update(0, 0.1f);
             Assert.That(axis.Value, Is.EqualTo(0.7f).Within(1e-5f));
-            axis.Update(4, 0, 1f);
+            axis.Update(0, 1f);
             Assert.That(axis.Value, Is.EqualTo(0f));
         }
 
@@ -44,18 +44,9 @@ namespace Wuhu.Tests
         public void AxisSnapsToZeroOnReversal()
         {
             var axis = new SmoothedAxis();
-            axis.Update(1, 1, 1f);
-            axis.Update(2, -1, 0.1f);
+            axis.Update(1, 1f);
+            axis.Update(-1, 0.1f);
             Assert.That(axis.Value, Is.EqualTo(-0.3f).Within(1e-5f));
-        }
-
-        [Test]
-        public void AxisUpdatesOncePerFrame()
-        {
-            var axis = new SmoothedAxis();
-            axis.Update(1, 1, 0.1f);
-            axis.Update(1, 1, 0.1f);
-            Assert.That(axis.Value, Is.EqualTo(0.3f).Within(1e-5f));
         }
 
         [TestCase(0.18f, 0f)]
