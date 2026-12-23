@@ -10,10 +10,13 @@ Background: `Claude-Research/20261222_automated-testing-readiness.md`, sections 
 
 **Not in scope:** the new C# player (decided, gets its own plan), Play Mode tests, CI (later), changing `ExplorerInput` or the old graphs.
 
+**This is about state, not the `static` keyword.** Static utility methods, constants and extension methods are fine and encouraged where they fit. The problem is global data that changes while the game runs.
+
 ## User decisions
 1. The shooter gets a **new C# player**, because it is easier to test. The user will play-test the feel.
 2. The static state test is wanted, along with a concise `CLAUDE.md` rule in the file's existing style.
 3. CI (GitHub Actions) comes later. Until then, agents run the tests.
+4. Statics are not banned. Small utility methods and constants are good uses; too much static **state** is the problem.
 
 ## What the test does
 It looks through every type in the loaded `Wuhu.*` assemblies (except `*.Tests`) and compares the mutable static fields it finds with a list of allowed ones.
@@ -23,15 +26,16 @@ It looks through every type in the loaded `Wuhu.*` assemblies (except `*.Tests`)
 | `public static Weapon Instance;`, `static Weapon Current { get; set; }` | Fails |
 | `static event Action Died;` | Fails |
 | `static int count;` | Fails |
-| `static readonly List<int> list` (or an array) | Fails: the contents can still change |
+| `static readonly List<int> list` (or an array) | Fails: the contents can still change. Declare it as `IReadOnlyList<int>` if it's a constant |
 | `const float Speed = 2f;` | Allowed |
 | `static readonly` number, struct (`Vector3`) or string | Allowed |
-| Static methods, lambdas, iterators | Allowed: they store nothing |
+| `static readonly IReadOnlyList<int> Table` (or another `IReadOnly...` interface) | Allowed: a constant table |
+| Static classes and methods, lambdas, iterators | Allowed: they store nothing |
 
 - **New assemblies** are covered automatically if their name starts with `Wuhu.`.
 - **Exceptions** are listed in the test, each group with a reason. The lists must match exactly, so an exception that is no longer needed also fails the test and gets removed.
 
-**Already checked (2026-12-22):** this detection logic was run in the Editor through `script eval`. It caught all seven bad sample fields, flagged none of the good ones, and found only `ExplorerInput.horizontal` and `ExplorerInput.vertical` in the project. The NUnit test itself hasn't been compiled or run.
+**Already checked (2026-12-22):** this detection logic was run in the Editor through `script eval`. It caught all seven bad sample fields, flagged none of the good ones, and found only `ExplorerInput.horizontal` and `ExplorerInput.vertical` in the project. The `IReadOnly...` rule was added afterwards and checked the same way with ten sample members. The NUnit test itself hasn't been compiled or run.
 
 **What it can't catch:**
 - Subscribing to someone else's static event, as `ExplorerInput` does with `InputSystem.onAfterUpdate`
@@ -43,7 +47,7 @@ It looks through every type in the loaded `Wuhu.*` assemblies (except `*.Tests`)
 | Path | Change |
 |---|---|
 | `Assets/Wuhu/Tests/StaticStateTests.cs` (and its `.meta`) | New |
-| `CLAUDE.md` | Three lines, see step 3 |
+| `CLAUDE.md` | One line and a short section, see step 3 |
 
 ```csharp
 using System;
@@ -54,7 +58,8 @@ using NUnit.Framework;
 
 namespace Wuhu.Tests
 {
-    // Static state leaks between tests and can't be swapped for a fake, so game code shouldn't have any.
+    // Static state leaks between tests and can't be swapped for a fake, so game code should avoid it.
+    // Static methods and constants are fine.
     public class StaticStateTests
     {
         static readonly string[] Allowed =
@@ -81,9 +86,12 @@ namespace Wuhu.Tests
                 "Mutable static state found, or an exception is no longer needed. Use an instance owned by the scene instead.");
         }
 
-        // A readonly list or array still counts, because its contents can change.
         static bool IsMutable(FieldInfo field) =>
-            !field.IsLiteral && !(field.IsInitOnly && (field.FieldType.IsValueType || field.FieldType == typeof(string)));
+            !field.IsLiteral && !(field.IsInitOnly && IsReadOnly(field.FieldType));
+
+        // A readonly List or array can still have its contents changed. Use IReadOnlyList for constant tables.
+        static bool IsReadOnly(Type type) =>
+            type.IsValueType || type == typeof(string) || (type.IsInterface && type.Name.StartsWith("IReadOnly"));
     }
 }
 ```
@@ -102,7 +110,8 @@ namespace Wuhu.Tests
 	New section above `# Other Tooling`:
 	```
 	# Code Structure
-	- **No static state**: Avoid mutable static fields, static events, and singletons in `Assets/Wuhu/` (checked by `StaticStateTests`)
+	- **Static state**: Avoid mutable static fields, static events, and singletons in `Assets/Wuhu/` (checked by `StaticStateTests`)
+		- Static utility methods and constants are fine
 		- Ask the user before adding an exception to the test
 	```
 4. **Finish:** write `Claude-Plans-Impl/20261222_static-state-test.md` if anything came up, then commit and push.
@@ -120,7 +129,7 @@ Run with the Unity MCP `test run` (mode `EditMode`) while the Editor is open.
 No play-testing or `wuhu.*` commands are needed.
 
 ## Risks
-- **False positives:** a harmless `static readonly` lookup table would fail. Make it an instance field, or ask the user for an exception.
+- **False positives:** a harmless static, such as a `static readonly` object that never changes, could fail. Ask the user for an exception.
 - **Skipped test run:** without CI, the test only helps if it is run. The `CLAUDE.md` line covers this until CI exists.
 
 No open questions.
