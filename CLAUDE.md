@@ -45,6 +45,7 @@
 - **Graphs**: New C# code only talks to Visual Scripting through a bridge in `Assets/Wuhu/Graphs/`
 
 # Other Tooling
+- **Test hook**: `.claude/hooks/test-before-commit.mjs` runs the Edit Mode and Play Mode tests before every `git commit`, and blocks the commit if they fail (takes a few minutes)
 - **Decompiling**: `ilspycmd` available for C# decompiling
 - **Wuhu commands**: Custom Unity CLI / MCP commands in `Assets/Wuhu/Commands/` (enabled by the `WUHU_COMMANDS` define)
 	- Check for a built-in Unity command before adding one
