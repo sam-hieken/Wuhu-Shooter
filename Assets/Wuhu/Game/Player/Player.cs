@@ -101,7 +101,9 @@ namespace Wuhu
 
         Surroundings Sense()
         {
-            NearGround = Physics.Raycast(transform.position, Vector3.down, GroundDistance, ground);
+            // Keep the hit argument: without it, a ray against the island mesh also reports ground
+            // that is about a metre away.
+            NearGround = Physics.Raycast(transform.position, Vector3.down, out _, GroundDistance, ground);
             int level = 0;
             foreach (var buoy in buoys)
                 if (buoy.Touching) level++;
@@ -118,17 +120,16 @@ namespace Wuhu
 
         void Turn(Vector2 move, float dt)
         {
-            if (move != Vector2.zero)
-            {
-                float rate = Mode == MoveMode.Land ? 7.5f : Mode == MoveMode.Swim ? 6 : 5.5f;
-                var target = Quaternion.LookRotation(motor.Look * new Vector3(move.x, 0, move.y));
-                characters.rotation = Quaternion.Slerp(characters.rotation, target, rate * dt);
-            }
+            // Just after a teleport, face the camera's way; movement input then turns from there.
             if (facingTime > 0)
             {
                 characters.rotation = looker.rotation;
                 facingTime -= dt;
             }
+            if (move == Vector2.zero) return;
+            float rate = Mode == MoveMode.Land ? 7.5f : Mode == MoveMode.Swim ? 6 : 5.5f;
+            var target = Quaternion.LookRotation(motor.Look * new Vector3(move.x, 0, move.y));
+            characters.rotation = Quaternion.Slerp(characters.rotation, target, rate * dt);
         }
 
         void Animate(float amount)

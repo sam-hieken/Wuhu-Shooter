@@ -1437,7 +1437,7 @@ GameObject:
   - component: {fileID: 26076}
   - component: {fileID: 23891}
   - component: {fileID: 32651}
-  - component: {fileID: 32650}
+  - component: {fileID: 1017341956}
   m_Layer: 0
   m_Name: Buoy2
   m_TagString: Untagged
@@ -4753,7 +4753,7 @@ GameObject:
   - component: {fileID: 26090}
   - component: {fileID: 23896}
   - component: {fileID: 32897}
-  - component: {fileID: 32896}
+  - component: {fileID: 1282591062}
   m_Layer: 0
   m_Name: Buoy1
   m_TagString: Untagged
@@ -7261,7 +7261,7 @@ GameObject:
   - component: {fileID: 26096}
   - component: {fileID: 23899}
   - component: {fileID: 33073}
-  - component: {fileID: 33072}
+  - component: {fileID: 207593425}
   m_Layer: 0
   m_Name: FrontChecker
   m_TagString: Untagged
@@ -7786,7 +7786,7 @@ GameObject:
   - component: {fileID: 26098}
   - component: {fileID: 23900}
   - component: {fileID: 33118}
-  - component: {fileID: 33117}
+  - component: {fileID: 1090158552}
   m_Layer: 0
   m_Name: Buoy3
   m_TagString: Untagged
@@ -8004,7 +8004,7 @@ GameObject:
   - component: {fileID: 26099}
   - component: {fileID: 23901}
   - component: {fileID: 33135}
-  - component: {fileID: 33134}
+  - component: {fileID: 1652090635}
   m_Layer: 0
   m_Name: SurfaceFloater
   m_TagString: Untagged
@@ -12814,7 +12814,7 @@ GameObject:
   - component: {fileID: 28177}
   - component: {fileID: 23906}
   - component: {fileID: 33473}
-  - component: {fileID: 33472}
+  - component: {fileID: 1865573097}
   m_Layer: 0
   m_Name: HeadBumper
   m_TagString: Untagged
@@ -13056,7 +13056,8 @@ GameObject:
   - component: {fileID: 28428}
   - component: {fileID: 33496}
   - component: {fileID: 33495}
-  - component: {fileID: 33494}
+  - component: {fileID: 763491369}
+  - component: {fileID: 763491368}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -15729,7 +15730,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8404}
   - component: {fileID: 33711}
-  - component: {fileID: 33710}
   m_Layer: 0
   m_Name: JumpChecker
   m_TagString: Untagged
@@ -908115,22 +908115,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 16
---- !u!114 &32650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 388bbac5041455c46ab44acca07897bd, type: 2}
 --- !u!114 &32651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -913128,22 +913112,6 @@ MonoBehaviour:
   _data:
     _json: '{"declarations":{"Kind":"Object","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
     _objectReferences: []
---- !u!114 &32896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 388bbac5041455c46ab44acca07897bd, type: 2}
 --- !u!114 &32897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -916745,22 +916713,6 @@ MonoBehaviour:
     - {fileID: 842}
     - {fileID: 800}
     - {fileID: 654}
---- !u!114 &33072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: a9aebd4d152a06147862cdb40fd48106, type: 2}
 --- !u!114 &33073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -917750,22 +917702,6 @@ MonoBehaviour:
   gush: {fileID: 28484}
   splash: {fileID: 28540}
   flipperTrails: {fileID: 28478}
---- !u!114 &33117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 388bbac5041455c46ab44acca07897bd, type: 2}
 --- !u!114 &33118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918116,22 +918052,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &33134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 388bbac5041455c46ab44acca07897bd, type: 2}
 --- !u!114 &33135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -924487,22 +924407,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &33472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 517cb8b47f5f1b14d803c2bb0bc745b0, type: 2}
 --- !u!114 &33473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -924928,22 +924832,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &33494
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 057c3cf2bf457ce4babafef05c4acda7, type: 2}
 --- !u!114 &33495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -928869,22 +928757,6 @@ MonoBehaviour:
   _data:
     _json: '{"declarations":{"Kind":"Object","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
     _objectReferences: []
---- !u!114 &33710
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 30533f25f861d5740b43c2fe78667cbd, type: 2}
 --- !u!114 &33711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -930429,6 +930301,65 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &207593425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Solid
+--- !u!114 &763491368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6710578928a0f5448839e140e86ef3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Graphs::Wuhu.Graphs.PlayerGraphBridge
+--- !u!114 &763491369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f46728639eedf94395da62fe500d82a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Player
+  settings:
+    WalkSpeed: 2
+    RunSpeed: 6
+    JumpSpeed: 8
+    DiveSpeed: 2.5
+    Gravity: -20
+  view: {fileID: 8269}
+  looker: {fileID: 8260}
+  characters: {fileID: 7989}
+  ground:
+    serializedVersion: 2
+    m_Bits: 64
+  buoys:
+  - {fileID: 1282591062}
+  - {fileID: 1017341956}
+  - {fileID: 1090158552}
+  surfaceFloater: {fileID: 1652090635}
+  frontChecker: {fileID: 207593425}
+  headBumper: {fileID: 1865573097}
+  teleportSound: {fileID: 8300000, guid: b509bc2fadce9124a8989f7d608ab0ba, type: 3}
+  lavaSound: {fileID: 8300000, guid: df9585c825cff694381304c85b497695, type: 3}
+  burnSmoke: {fileID: 28496}
 --- !u!114 &950792131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -930520,8 +930451,6 @@ MonoBehaviour:
       Input:
         InputAction: {fileID: 4836367372146357229, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}
         Gain: 500
-        LegacyInput: 
-        LegacyGain: 500
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -930533,8 +930462,6 @@ MonoBehaviour:
       Input:
         InputAction: {fileID: 4836367372146357229, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}
         Gain: -2.5
-        LegacyInput: 
-        LegacyGain: -2.5
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -930546,8 +930473,6 @@ MonoBehaviour:
       Input:
         InputAction: {fileID: -2985314330549265847, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}
         Gain: -10
-        LegacyInput: 
-        LegacyGain: -100
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -930701,6 +930626,58 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &1017341956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Water
+--- !u!114 &1090158552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Water
+--- !u!114 &1282591062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Water
+--- !u!114 &1652090635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Water
 --- !u!114 &1830329124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -930724,8 +930701,6 @@ MonoBehaviour:
       Input:
         InputAction: {fileID: 4836367372146357229, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}
         Gain: 300
-        LegacyInput: 
-        LegacyGain: 300
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -930737,8 +930712,6 @@ MonoBehaviour:
       Input:
         InputAction: {fileID: 4836367372146357229, guid: d9b5b6de6485f254789bbaebe2494685, type: 3}
         Gain: -300
-        LegacyInput: 
-        LegacyGain: -300
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -930836,6 +930809,19 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &1865573097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72eb2c9c436abc4dad858dab64c8703, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.TouchSensor
+  targetTag: Solid
 --- !u!114 &1980596212
 MonoBehaviour:
   m_ObjectHideFlags: 0
