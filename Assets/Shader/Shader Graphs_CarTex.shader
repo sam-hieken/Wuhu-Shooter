@@ -36,6 +36,7 @@ Shader "Shader Graphs/CarTex"
             #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
             #pragma multi_compile _ SHADOWS_SHADOWMASK
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 CBUFFER_START(UnityPerMaterial)
     float4 Color_fbe4d3412e9b40b98393fcc245dc8a38;
@@ -151,6 +152,7 @@ half4 frag(Varyings i) : SV_Target
             #define CLIP_ALPHA(a) clip((a) - 0.5)
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #define SHADOW_PASS
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             float3 _LightDirection;
             float3 _LightPosition;
@@ -255,6 +257,7 @@ half4 frag(Varyings i) : SV_Target
             #pragma multi_compile_instancing
             #define _ALPHATEST_ON 1
             #define CLIP_ALPHA(a) clip((a) - 0.5)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 CBUFFER_START(UnityPerMaterial)
     float4 Color_fbe4d3412e9b40b98393fcc245dc8a38;
@@ -356,6 +359,7 @@ half4 frag(Varyings i) : SV_Target
             #pragma multi_compile_instancing
             #define _ALPHATEST_ON 1
             #define CLIP_ALPHA(a) clip((a) - 0.5)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 CBUFFER_START(UnityPerMaterial)
     float4 Color_fbe4d3412e9b40b98393fcc245dc8a38;
