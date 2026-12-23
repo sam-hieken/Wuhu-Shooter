@@ -102,7 +102,9 @@ namespace Wuhu
             return new Vector2((right ? 1 : 0) - (left ? 1 : 0), (up ? 1 : 0) - (down ? 1 : 0));
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        // Don't touch InputSystem any earlier: in a player, the first access initializes it, and before
+        // the preloaded actions asset exists that leaves the project-wide actions disabled.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Initialize()
         {
             horizontal = new SmoothedAxis();
