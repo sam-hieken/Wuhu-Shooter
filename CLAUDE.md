@@ -25,14 +25,20 @@
 - Includes research if it wasn't done in a separate phase (see above)
 - Include open questions section in plan if something is not clarified
 	- Don't ask what you can find out yourself: check code or test it while planning, or make it a plan step. Open questions should generally be for the user's preferences, scope and priorities.
+- Include how you'll test it without the user, and any `wuhu.*` commands that need to be added for that
 
 ## Implementing Plans
 - When asked to implement a plan...
 	- Test what you can - you have access to the unity MCP + CLI
+	- Only ask the user for play testing, or one-off issues you can't fix (e.g. the editor crashing)
 - Create a markdown file under `Claude-Plans-Impl/` with the exact same file name / subdirectory structure documenting the following (if any):
 	- Issues that come up during implementation
 	- Changes the user requests during implementation of a plan
+	- Tooling gaps (what you needed, the workaround, and a proposed fix)
 - Re-read impl notes before finishing to confirm every tooling gap, workaround, and untested case mentioned in your final message is in it.
 
 # Other Tooling
 - **Decompiling**: `ilspycmd` available for C# decompiling
+- **Wuhu commands**: Custom Unity CLI / MCP commands in `Assets/Wuhu/Commands/` (enabled by the `WUHU_COMMANDS` define)
+	- Check for a built-in Unity command before adding one
+	- No game logic in commands: call the game's public methods, and add one if it's missing
