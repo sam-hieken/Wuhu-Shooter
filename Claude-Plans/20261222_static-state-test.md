@@ -1,21 +1,21 @@
-# Plan: C# player, remove static state, automated tests and CI
+# Plan: C# player, remove static state, automated tests
 
 ## Goal
 1. **New C# player** that replaces the 451-node `Player` graph, built so it can be unit tested.
 2. **Remove the C# static state.** `ExplorerInput` holds the only two mutable static fields in the project. Both go, and so does its static event subscription.
 3. **Keep it out:** a test that fails on any mutable static state, with **no exceptions**, plus a `CLAUDE.md` rule.
 4. **Play Mode tests:** the player in a small test scene, and smoke tests of the real game.
-5. **CI:** GitHub Actions runs all tests.
 
 Background: `Claude-Research/20261222_automated-testing-readiness.md`. This replaces the earlier version of this plan, which only added the test and left `ExplorerInput` as an exception.
 
 **Not in scope:**
+- **CI** (GitHub Actions). It comes later. Until then, agents run the tests.
 - **Weapons, enemies and objectives.** Nothing about them is designed yet. This builds the player they attach to.
 - **Converting the other graphs** (UI, menus, sounds, cameras). Their shared variables stay, see "What global state is left".
 
 ## User decisions
 1. The shooter gets a new C# player. The user play-tests the feel.
-2. The player, removing the static state, Play Mode tests and CI are **all in this plan**. (An earlier version put CI off until later.)
+2. The player, removing the static state and Play Mode tests are **all in this plan**. CI is not.
 3. Static methods and constants are fine. Static **state** is the problem.
 
 **Default used here:** the new player first copies the current movement exactly (walk 2, run 6, swimming, both cameras). Shooter speeds are then a matter of changing `PlayerSettings`. Matching first means a test can prove nothing broke.
@@ -218,10 +218,9 @@ Branch: `feature/csharp-player` (this plan is on it). Commit after each step. Th
 8. **Make the player a prefab:** `Assets/Wuhu/Game/Player/Player.prefab`, connected to the island. Few references cross the boundary: out to `Main Camera`, `FreeLook Camera`, `Virtual Camera` and `Crosshair`; in from the two Cinemachine cameras to `CamCenter` and `Eyes`. The first group become scene overrides. Visual Scripting variables are the risk: check every variable on `Player` and `CamCenter` still has its value after reloading the scene. **If they don't survive,** leave the island's player as a plain object, make the prefab without the character models and graphs for the test scene only, and note it in the impl notes.
 9. **Test scene and player Play Mode tests.** `Assets/Wuhu/Tests/PlayMode/PlayerTest.unity`: floor, wall, low ceiling, ledge, water volume, lava, camera, player prefab. Not in the build's scene list; load it with `EditorSceneManager.LoadSceneAsyncInPlayMode`.
 10. **`wuhu.player` commands:** `status` (mode, position, speed, water level, grounded) and `teleport`. Turn on the `WUHU_COMMANDS` define and leave it on: the base plan says to do so with the first shooter feature. It is Editor-only, so builds don't change.
-11. **CI**, see below.
-12. **`CLAUDE.md`**, see below.
-13. **Built player check** (T10). Input changes can work in the Editor and still fail in a build: that happened in the last plan.
-14. **Finish:** write `Claude-Plans-Impl/20261222_static-state-test.md`, commit, push, ask the user to play-test.
+11. **`CLAUDE.md`**, see below.
+12. **Built player check** (T9). Input changes can work in the Editor and still fail in a build: that happened in the last plan.
+13. **Finish:** write `Claude-Plans-Impl/20261222_static-state-test.md`, commit, push, ask the user to play-test.
 
 ### `StaticStateTests`
 In `Assets/Wuhu/Tests/`. It covers `Assembly-CSharp` too, which is clean today.
@@ -285,15 +284,6 @@ New section above `# Other Tooling`:
 - **Graphs**: New C# code only talks to Visual Scripting through a bridge in `Assets/Wuhu/Graphs/`
 ```
 
-### CI
-`.github/workflows/tests.yml`: on pull requests and pushes to `develop` and `main`. Two parallel jobs, Edit Mode and Play Mode, using `game-ci/unity-test-runner@v4` with a cached `Library/`, uploading the results.
-
-- GameCI has published editor images for 6000.6.8f1. The repo is public, so standard GitHub runners cost nothing, and pull requests from forks don't get the secrets.
-- **The user has to add three repository secrets** (Settings > Secrets and variables > Actions): `UNITY_EMAIL`, `UNITY_PASSWORD`, and `UNITY_LICENSE` with the contents of `C:\ProgramData\Unity\Unity_lic.ulf`. Agents must not read, print or commit these.
-- **Uncertain:** Unity has restricted Personal licenses in CI before, so activation may fail. Check GameCI's current activation docs first. If it can't work, the fallback is a self-hosted runner on the user's PC. **Ask before setting that up:** on a public repo, a pull request could run code on that PC.
-- `gh` isn't installed here. Check runs through GitHub's public REST API (`/repos/.../actions/runs`).
-- If the island smoke tests are too slow or can't render in CI, put them in a `Smoke` category that only runs locally, and say so in the impl notes.
-
 ## Tests
 Run through the Unity MCP `test run` with the Editor open. The Editor can only run one test mode at a time.
 
@@ -322,17 +312,17 @@ Run through the Unity MCP `test run` with the Editor open. The Editor can only r
 | T6 | Search `Assets/` for the five deleted graphs' GUIDs, and for `onAfterUpdate` in `Assets/Wuhu/Game/` | None |
 | T7 | Temporarily add `public static ExplorerInputProbe Instance;` | `StaticStateTests` fails and names it. Remove it again |
 | T8 | All tests, both modes | Pass, and `git status` shows no leftovers |
-| T9 | CI on the pushed branch's pull request | Both jobs pass. Blocked until the secrets exist |
-| T10 | Windows development build: walk, run, jump, swim, pause | Works in the built player. Restore the files builds rewrite |
-| T11 | **User play-test**, with a gamepad if they have one | Movement feels the same |
+| T9 | Windows development build: walk, run, jump, swim, pause | Works in the built player. Restore the files builds rewrite |
+| T10 | **User play-test**, with a gamepad if they have one | Movement feels the same |
 
-**Needs the user:** T11 and the CI secrets. Everything else is done by the agent.
+**Needs the user:** only T10. Everything else is done by the agent.
 
 ## Risks
 - **Movement feels different.** Steps 2 and 5 and T3 exist for this.
 - **A graph silently loses what it read from the player.** The contract table and T4 cover it.
 - **The prefab step breaks graph variables or rewrites unrelated parts of the island scene** (over 930,000 lines). It's a separate commit after the swap, with a fallback.
 - **Quirks copied on purpose,** such as vertical speed being almost zero after a dive. Change them later, on purpose, not during the swap.
+- **Skipped test runs:** without CI, the tests only help if they are run. The `CLAUDE.md` line covers this until CI exists.
 - **Play Mode tests are flaky** because of physics timing. Movement rules are tested in Edit Mode, so Play Mode tests can stay few and simple.
 
 No open questions.
