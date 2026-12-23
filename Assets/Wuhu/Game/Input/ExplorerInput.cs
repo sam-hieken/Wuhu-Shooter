@@ -2,25 +2,22 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-using UnityEngine.InputSystem.LowLevel;
 
 namespace Wuhu
 {
     // Only for the old Visual Scripting graphs. New code should use InputSystem.actions.
+    // The axes aren't smoothed: the graphs that read them only compare against a threshold.
     public static class ExplorerInput
     {
         const string Map = "Explorer/";
         const float StickDeadZone = 0.19f;
 
-        static SmoothedAxis horizontal = new SmoothedAxis();
-        static SmoothedAxis vertical = new SmoothedAxis();
-
         public static float GetAxis(string axisName)
         {
             switch (axisName)
             {
-                case "Horizontal": return Larger(horizontal.Value, Stick().x);
-                case "Vertical": return Larger(vertical.Value, Stick().y);
+                case "Horizontal": return Larger(Keys().x, Stick().x);
+                case "Vertical": return Larger(Keys().y, Stick().y);
                 default: throw new ArgumentException($"Input axis {axisName} is not set up");
             }
         }
@@ -100,27 +97,6 @@ namespace Wuhu
                 }
             }
             return new Vector2((right ? 1 : 0) - (left ? 1 : 0), (up ? 1 : 0) - (down ? 1 : 0));
-        }
-
-        // Don't touch InputSystem any earlier: in a player, the first access initializes it, and before
-        // the preloaded actions asset exists that leaves the project-wide actions disabled.
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Initialize()
-        {
-            horizontal = new SmoothedAxis();
-            vertical = new SmoothedAxis();
-            InputSystem.onAfterUpdate -= Tick;
-            InputSystem.onAfterUpdate += Tick;
-        }
-
-        // The old axes advanced every frame, whether or not anything read them.
-        static void Tick()
-        {
-            if (!Application.isPlaying || InputState.currentUpdateType == InputUpdateType.Editor
-                || InputSystem.actions == null) return;
-            var keys = Keys();
-            horizontal.Update(keys.x, Time.unscaledDeltaTime);
-            vertical.Update(keys.y, Time.unscaledDeltaTime);
         }
     }
 }
