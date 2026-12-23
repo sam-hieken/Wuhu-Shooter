@@ -7,6 +7,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace Wuhu.Tests
@@ -46,7 +47,6 @@ namespace Wuhu.Tests
             keyboard = InputSystem.AddDevice<Keyboard>("TestKeyboard");
 
             errors.Clear();
-            LogAssert.ignoreFailingMessages = true;
             Application.logMessageReceived += Collect;
         }
 
@@ -78,6 +78,15 @@ namespace Wuhu.Tests
         {
             if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
             if (!KnownErrors.Any(message.Contains)) errors.Add(message);
+        }
+
+        // Errors are checked by AssertNoNewErrors instead, so the known ones don't fail a test.
+        // Set here because the test framework doesn't carry it over from SetUp.
+        protected static IEnumerator LoadScene(string name)
+        {
+            LogAssert.ignoreFailingMessages = true;
+            SceneManager.LoadScene(name);
+            yield return null;
         }
 
         protected void AssertNoNewErrors() => Assert.That(errors, Is.Empty, "The game logged errors.");

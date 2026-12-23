@@ -20,8 +20,7 @@ namespace Wuhu.Tests
         [UnityTest]
         public IEnumerator TitleToIslandLoads()
         {
-            SceneManager.LoadScene("Title");
-            yield return null;
+            yield return LoadScene("Title");
 
             // The title screen ignores input while its intro plays.
             var end = Time.realtimeSinceStartup + LoadSeconds;
@@ -90,8 +89,7 @@ namespace Wuhu.Tests
 
         IEnumerator LoadIsland()
         {
-            SceneManager.LoadScene(Island);
-            yield return null;
+            yield return LoadScene(Island);
             yield return Seconds(1);
         }
 
