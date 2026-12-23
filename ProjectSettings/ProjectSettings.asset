@@ -713,14 +713,14 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 
+  cloudProjectId: 06a54b9b-092c-4995-b55b-9b40f681ae2f
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames:
   - Performant
   - Balanced
   - High Fidelity
-  projectName: 
-  organizationId: 
+  projectName: WuhuIslandExplorer
+  organizationId: unity_dbd63091723bcf08347f
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
