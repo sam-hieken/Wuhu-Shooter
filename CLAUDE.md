@@ -30,12 +30,19 @@
 ## Implementing Plans
 - When asked to implement a plan...
 	- Test what you can - you have access to the unity MCP + CLI
+	- Run the edit mode and play mode tests before committing code changes
 	- Only ask the user for play testing, or one-off issues you can't fix (e.g. the editor crashing)
 - Create a markdown file under `Claude-Plans-Impl/` with the exact same file name / subdirectory structure documenting the following (if any):
 	- Issues that come up during implementation
 	- Changes the user requests during implementation of a plan
 	- Tooling gaps (what you needed, the workaround, and a proposed fix)
 - Re-read impl notes before finishing to confirm every tooling gap, workaround, and untested case mentioned in your final message is in it.
+
+# Code Structure
+- **Static state**: No mutable static fields, static events, or singletons (checked by `StaticStateTests`)
+	- Static utility methods and constants are fine
+- **Game rules**: Put them in plain C# classes, and pass in what they need (input, time, etc.), like `PlayerMotor`
+- **Graphs**: New C# code only talks to Visual Scripting through a bridge in `Assets/Wuhu/Graphs/`
 
 # Other Tooling
 - **Decompiling**: `ilspycmd` available for C# decompiling
