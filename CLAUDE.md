@@ -43,6 +43,7 @@
 	- Static utility methods and constants are fine
 - **Game rules**: Put them in plain C# classes, and pass in what they need (input, time, etc.), like `PlayerMotor`
 - **Graphs**: New C# code only talks to Visual Scripting through a bridge in `Assets/Wuhu/Graphs/`
+- **Replacing graphs**: When a task changes what a graph does, replace that graph with C# instead of editing it
 
 # Other Tooling
 - **Test hook**: `.claude/hooks/test-before-commit.mjs` runs the Edit Mode and Play Mode tests before every `git commit`, and blocks the commit if they fail (takes a few minutes)
