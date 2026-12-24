@@ -2,8 +2,8 @@
 
 **Outcome:** all five parts are on `chore/modernize-project`. Forward+ is on **High Fidelity only**. The game does **not** run on CoreCLR yet, because of Visual Scripting. The play-test by the user has not been done.
 
-## Decision for the user
-**The volcano cavern looks different on High Fidelity.** The scene has 8 red point lights there. In Forward they have no effect at all (pixels are identical with them on or off); in Forward+ they light the floor and pillars red. To get the old look back, disable the 8 `Point Light` objects. Nothing in the scene was changed.
+## Cavern lighting change (kept)
+**The volcano cavern looks different on High Fidelity, and the user likes it, so it stays.** The scene has 8 red point lights there. In Forward they have no effect at all (pixels are identical with them on or off); in Forward+ they light the floor and pillars red. Nothing in the scene was changed. Balanced and Performant stay on Forward, so the cavern looks as before on those.
 
 ## Timings
 Editor, GTX 1080, D3D11.
@@ -87,4 +87,4 @@ The scan needed `com.unity.project-auditor-rules` 3.2.0, added for the scan and 
 | Install an Editor module | Needs a person at the Windows prompt | Install modules ahead of time |
 
 ## Changes requested by the user during implementation
-None. The user asked why the first build was slow, and chose to retry the CoreCLR install.
+None. The user asked why the first build was slow, chose to retry the CoreCLR install, and said they like the new cavern lighting.
