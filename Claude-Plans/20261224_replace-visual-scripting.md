@@ -22,8 +22,10 @@ Remove Visual Scripting from the game completely, on `chore/replace-visual-scrip
 **Not in scope:** Unity 7, UI Toolkit, new features, the known problems listed in earlier impl notes (such as Escape not unpausing), splitting the island scene, `Assets/Scripts/Assembly-CSharp` beyond the files named here.
 
 ## Open questions
-1. **Keep players' saved settings (volume, language, toggles)?** They are stored in Visual Scripting's own format, so they'd reset once unless we add a small importer. *Recommended: let them reset. If unanswered, do that.*
-2. **Should new players start in English?** Today the saved default is French (`Language = 2`), and only a German or French system changes it, so an English system starts in French. It looks like a leftover from the developer's own settings. *Recommended: yes. If unanswered, do that.*
+1. **Keep players' saved settings (volume, language, toggles)?** They are stored in Visual Scripting's own format, so they'd reset once unless we add a small importer. *Recommended: let them reset.*
+	- Answer from user: let them reset, it's only a test build
+2. **Should new players start in English?** Today the saved default is French (`Language = 2`), and only a German or French system changes it, so an English system starts in French. It looks like a leftover from the developer's own settings. *Recommended: yes.*
+	- Answer from user: YES
 
 ## Reference files
 Both were generated for this plan. Delete the folder in Part 5.
@@ -207,7 +209,7 @@ Footstep table (a random clip from the set):
 	- this plan's `20261224_replace-visual-scripting/` folder
 3. Move the parts of `ExplorerInput` that `PlayerInputReader` uses (`Keys`, `Stick`, `Larger`, dead zone) into it, and keep their tests.
 4. Remove `com.unity.visualscripting` from `manifest.json`, and its references from the test asmdefs. In `GameTest`, save and restore the new settings keys, and drop `InvalidCastException` from the known errors if it's gone.
-5. Delete the unused PlayerPrefs key `LudiqSavedVariables` when `GameSettings` loads. *If open question 1 is "keep them", import it first.*
+5. Delete the unused PlayerPrefs key `LudiqSavedVariables` when `GameSettings` loads.
 6. In `CLAUDE.md`, replace the **Graphs** and **Replacing graphs** rules with: `**No Visual Scripting**: all game logic is C#`.
 
 **Test:** a search for `VisualScripting` finds nothing in `Assets`, `Packages` or `ProjectSettings`. Compare everything with Part 0 once more.
@@ -248,8 +250,8 @@ Check for a built-in command first. These only call public methods of the game:
 `wuhu.*` commands only work in the Editor. In built players, use `script eval` or simulated input.
 
 ## Intended changes
-- Saved settings reset once (open question 1).
-- New players start in English unless their system is German or French (open question 2), and on High Fidelity.
+- Saved settings reset once.
+- New players start in English unless their system is German or French, and on High Fidelity.
 - Settings are saved when changed, not only on exit.
 - Menu animations no longer slow down when the frame rate is below the target.
 
