@@ -14,7 +14,7 @@ namespace Wuhu
         int count;
 
         public bool Touching => count > 0;
-        public event Action Entered;
+        public event Action Entered, Exited;
 
         void Awake() => own = GetComponent<Collider>();
 
@@ -41,7 +41,9 @@ namespace Wuhu
 
         void Exit(Collider other)
         {
-            if (other.CompareTag(targetTag)) count--;
+            if (!other.CompareTag(targetTag)) return;
+            count--;
+            Exited?.Invoke();
         }
     }
 }

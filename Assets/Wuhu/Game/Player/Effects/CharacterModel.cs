@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Wuhu
@@ -13,6 +14,20 @@ namespace Wuhu
 #pragma warning restore 0649
 
         public Animator Chosen { get; private set; }
+
+        // Moments in the shown character's animations.
+        public event Action Step, Swim, Crawl;
+
+        void Awake()
+        {
+            foreach (var character in characters)
+            {
+                var events = character.GetComponent<CharacterAnimationEvents>();
+                events.Step += () => Step?.Invoke();
+                events.Swim += () => Swim?.Invoke();
+                events.Crawl += () => Crawl?.Invoke();
+            }
+        }
 
         void Start()
         {

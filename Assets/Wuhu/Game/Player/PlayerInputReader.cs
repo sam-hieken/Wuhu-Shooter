@@ -24,6 +24,14 @@ namespace Wuhu
             };
         }
 
+        // The held direction without the keyboard smoothing.
+        public static Vector2 RawDirection()
+        {
+            var keys = ExplorerInput.Keys();
+            var stick = ExplorerInput.Stick();
+            return new Vector2(ExplorerInput.Larger(keys.x, stick.x), ExplorerInput.Larger(keys.y, stick.y));
+        }
+
         static bool IsPressed(string action) => InputSystem.actions.FindAction("Explorer/" + action, true).IsPressed();
     }
 }
