@@ -1,0 +1,1748 @@
+Generated from the graph assets on 2026-12-24. Reference for 20261224_replace-visual-scripting.md; delete when the plan is done.
+
+ON = event node. Indented lines run in order. '-> goto #n' continues at node n. ifTrue/ifFalse, body/exit, tick/becameReady are node outputs.
+Get:/Set:/Inv: = C# property get, property set, method call; without a target it acts on the graph's own GameObject.
+A bare number where an asset is expected (Clip=1, clip input=0, physics material b=6) is an index into 'refs'.
+Subgraph(Float=x) is 'FPS Value': x / (Application.targetFrameRate / 60). Subgraph(Clip=...) plays a sound; its asset is in refs.
+UNREACHED = the dumper found no event leading there. In the 'Play ... Sound' graphs and Footsteps subgraphs that's normal (they start at GraphInput).
+
+=== 2Dsound
+ON #9 Start()
+  #19 If(condition=IsVariableDefined<Object>(name="Clip").isDefined)
+   ifFalse:
+    #86 Cooldown(duration=0.1, unscaledTime=true)
+     becameReady:
+      #60 Inv:GameObject.Destroy(obj=This().self)
+   ifTrue:
+    #57 Set:AudioSource.clip(input=GetVariable<Object>(name="Clip"))
+    #83 Set:AudioSource.volume(input=GetVariable<Object>(name="Volume", fallback=1.0))
+    #23 Set:AudioSource.pitch(input=GetVariable<Object>(name="Pitch", fallback=1.0))
+    #81 If(condition=GetVariable<Object>(name="BypassEffects", fallback=false))
+     ifFalse:
+      #44 Inv:AudioSource.Play()
+      #52 Cooldown(duration=ScalarSum(1=0.25, 0=GenericDivide(dividend=Get:AudioClip.length(target=Get:AudioSource.clip()), divisor=Inv:Mathf.Clamp(value=ScalarAbsolute(input=Get:AudioSource.pitch()), min=0.01, max=3.0)).quotient).sum, unscaledTime=true)
+       becameReady:
+        #70 Inv:GameObject.Destroy(obj=This().self)
+     ifTrue:
+      #54 Set:AudioSource.bypassEffects(input=true)
+      #41 Set:AudioSource.bypassReverbZones(input=true)
+      #26 Set:AudioSource.bypassListenerEffects(input=true)
+      -> goto #44
+
+=== 3Dsound
+ON #9 Start()
+  #113 If(condition=IsVariableDefined<Object>(name="Clip").isDefined)
+   ifFalse:
+    #70 Cooldown(duration=0.1, unscaledTime=true)
+     becameReady:
+      #105 Inv:GameObject.Destroy(obj=This().self)
+   ifTrue:
+    #81 Set:AudioSource.clip(input=GetVariable<Object>(name="Clip"))
+    #72 Set:AudioSource.volume(input=GetVariable<Object>(name="Volume", fallback=1.0))
+    #62 Set:AudioSource.pitch(input=GetVariable<Object>(name="Pitch", fallback=1.0))
+    #35 Set:AudioSource.minDistance(input=GetVariable<Object>(name="MinDistance", fallback=1.0))
+    #49 Set:AudioSource.maxDistance(input=GetVariable<Object>(name="MaxDistance", fallback=20.0))
+    #44 Set:AudioSource.dopplerLevel(input=GetVariable<Object>(name="DopplerLevel", fallback=1.0))
+    #79 If(condition=GetVariable<Object>(name="BypassEffects", fallback=false))
+     ifFalse:
+      #52 Inv:AudioSource.Play()
+      #56 Cooldown(duration=ScalarSum(1=0.25, 0=GenericDivide(dividend=Get:AudioClip.length(target=Get:AudioSource.clip()), divisor=Inv:Mathf.Clamp(value=ScalarAbsolute(input=Get:AudioSource.pitch()), min=0.01, max=3.0)).quotient).sum, unscaledTime=true)
+       becameReady:
+        #16 Inv:GameObject.Destroy(obj=This().self)
+     ifTrue:
+      #65 Set:AudioSource.bypassEffects(input=true)
+      #94 Set:AudioSource.bypassReverbZones(input=true)
+      #84 Set:AudioSource.bypassListenerEffects(input=true)
+      -> goto #52
+
+=== Ambience
+ON #9 CustomEvent(name="Again")
+  #16 Cooldown(duration=Inv:Random.Range(minInclusive=Get:Vector2.x(target=GetVariable<Object>(name="Times")), maxInclusive=Get:Vector2.y(target=GetVariable<Object>(name="Times"))), unscaledTime=false)
+   becameReady:
+    #13 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=CountItems(collection=GetVariable<Object>(name="Sounds")).count), list=GetVariable<Object>(name="Sounds")).item)
+    #38 Inv:AudioSource.Play()
+    #42 TriggerCustomEvent(name="Again")
+ON #11 OnEnable()
+  -> goto #16
+
+=== AnimationReceiver
+ON #9 BoltNamedAnimationEvent(name="Step")
+  #15 TriggerCustomEvent(name="Step", target=GetVariable<Scene>(name="Footstepper"))
+ON #11 BoltNamedAnimationEvent(name="Swim")
+  #19 TriggerCustomEvent(name="Swim", target=GetVariable<Scene>(name="Footstepper"))
+ON #13 BoltNamedAnimationEvent(name="Crawl")
+  #23 TriggerCustomEvent(name="Crawl", target=GetVariable<Scene>(name="Footstepper"))
+
+=== AudioChecker
+ON #9 OnTriggerEnter()
+  #11 Inv:GameObject.CompareTag(target=#9.collider, tag="Audio")
+  #15 If(condition=#11.result)
+   ifTrue:
+    #25 TriggerCustomEvent(name="AudioEnter", target=#9.collider)
+ON #23 OnTriggerExit()
+  #19 Inv:GameObject.CompareTag(target=#23.collider, tag="Audio")
+  #17 If(condition=#19.result)
+   ifTrue:
+    #27 TriggerCustomEvent(name="AudioLeave", target=#23.collider)
+
+=== AudioSourceAutoEnabler
+ON #9 Start()
+  #27 Set:SphereCollider.radius(input=ScalarSum(1=1.0, 0=Get:AudioSource.maxDistance()).sum)
+  #34 If(condition=GetVariable<Object>(name="PlayAnyway", fallback=false))
+   ifFalse:
+    #19 Set:AudioSource.enabled(input=false)
+ON #17 CustomEvent(name="AudioEnter")
+  #14 Set:AudioSource.enabled(input=true)
+ON #25 CustomEvent(name="AudioLeave")
+  #11 Set:AudioSource.enabled(input=false)
+
+=== AutoDelete
+ON #9 Start()
+  #11 Cooldown(duration=GetVariable<Object>(name="Countdown"), unscaledTime=false)
+   becameReady:
+    #15 Inv:GameObject.Destroy(obj=This().self)
+
+=== BlinkingEyesPlayer
+graphvar Ouch = false
+graphvar Defeated = false
+ON #11 Start() COROUTINE
+  #62 WaitForSecondsUnit(seconds=Inv:Random.Range(minInclusive=Get:Vector2.x(target=GetVariable<Object>(name="OpenTimes")), maxInclusive=Get:Vector2.y(target=GetVariable<Object>(name="OpenTimes"))), unscaledTime=false)
+  #99 If(condition=GetVariable<Graph>(name="Ouch"))
+   ifFalse:
+    #76 Set:SkinnedMeshRenderer.material(input=GetVariable<Object>(name="ClosedEyes"))
+    #92 WaitForSecondsUnit(seconds=Inv:Random.Range(minInclusive=Get:Vector2.x(target=GetVariable<Object>(name="ClosedTimes")), maxInclusive=Get:Vector2.y(target=GetVariable<Object>(name="ClosedTimes"))), unscaledTime=false)
+    #58 If(condition=GetVariable<Graph>(name="Ouch"))
+     ifFalse:
+      #94 Set:SkinnedMeshRenderer.material(input=GetVariable<Object>(name="OpenEyes"))
+      #53 TriggerCustomEvent(name="BlinkAgain")
+     ifTrue:
+      -> goto #53
+   ifTrue:
+    -> goto #53
+ON #33 CustomEvent(target=Get:Transform.parent(), name="Defeat")
+  #38 SetVariable<Graph>(name="Defeated", input=true)
+  #47 SetVariable<Graph>(name="Ouch", input=true)
+  #42 Set:SkinnedMeshRenderer.material(input=GetVariable<Object>(name="DefeatFace"))
+ON #51 CustomEvent(target=Get:Transform.parent(), name="Ouch")
+  #16 SetVariable<Graph>(name="Ouch", input=true)
+  #20 Set:SkinnedMeshRenderer.material(input=GetVariable<Object>(name="OuchFace"))
+  #25 Cooldown(duration=0.4, unscaledTime=false)
+   becameReady:
+    #55 Set:SkinnedMeshRenderer.material(input=GetVariable<Object>(name="OpenEyes"))
+    #29 SetVariable<Graph>(name="Ouch", input=false)
+ON #85 CustomEvent(name="BlinkAgain") COROUTINE
+  -> goto #62
+
+=== Bubbler
+graphvar CollisionCheck = 0
+ON #24 OnTriggerExit()
+  #34 Inv:GameObject.CompareTag(target=#24.collider, tag="Water")
+  #44 If(condition=#34.result)
+   ifTrue:
+    #46 SetVariable<Graph>(name="CollisionCheck", input=ScalarSubtract(minuend=GetVariable<Graph>(name="CollisionCheck"), subtrahend=1.0).difference)
+    #30 If(condition=Greater(b=0.0, a=GetVariable<Graph>(name="CollisionCheck")).comparison)
+     ifFalse:
+      #14 Inv:ParticleSystem.Stop()
+     ifTrue:
+      #18 Inv:ParticleSystem.Play()
+ON #32 OnTriggerEnter()
+  #10 Inv:GameObject.CompareTag(target=#32.collider, tag="Water")
+  #42 If(condition=#10.result)
+   ifTrue:
+    #28 SetVariable<Graph>(name="CollisionCheck", input=ScalarSum(1=1.0, 0=GetVariable<Graph>(name="CollisionCheck")).sum)
+    -> goto #30
+
+=== CarController
+ON #9 OnTriggerEnter()
+  #11 Inv:GameObject.CompareTag(target=#9.collider, tag="Car")
+  #15 If(condition=#11.result)
+   ifTrue:
+    #17 TriggerCustomEvent(name=GetVariable<Object>(name="Control"), target=#9.collider)
+
+=== CarHonk
+graphvar CanHonk = true
+ON #10 OnTriggerEnter()
+  #12 Inv:GameObject.CompareTag(target=#10.collider, tag="Player")
+  #16 If(condition=#12.result)
+   ifTrue:
+    #18 If(condition=GetVariable<Graph>(name="CanHonk"))
+     ifTrue:
+      #22 SetVariable<Graph>(name="CanHonk", input=false)
+      #26 Inv:AudioSource.Play()
+      #30 Cooldown(duration=5.0, unscaledTime=false)
+       becameReady:
+        #32 SetVariable<Graph>(name="CanHonk", input=true)
+
+=== Carful
+ON #9 CustomEvent(name="Slower")
+  #33 Cooldown(duration=1.0, unscaledTime=false)
+   tick:
+    #22 Set:FollowPath.speed(input=ScalarLerp(a=-5.0, b=-10.0, t=#33.remainingRatio).interpolation)
+    #28 Set:AudioSource.pitch(target=GetVariable<Object>(name="Engine"), input=ScalarLerp(a=0.7, b=1.0, t=#33.remainingRatio).interpolation)
+ON #35 CustomEvent(name="Faster")
+  #20 Cooldown(duration=1.0, unscaledTime=false)
+   tick:
+    #17 Set:FollowPath.speed(input=ScalarLerp(a=-10.0, b=-5.0, t=#20.remainingRatio).interpolation)
+    #25 Set:AudioSource.pitch(target=GetVariable<Object>(name="Engine"), input=ScalarLerp(a=1.0, b=0.7, t=#20.remainingRatio).interpolation)
+
+=== CharacterChooser
+ON #9 Start()
+  #67 SwitchOnInteger(selector=GetVariable<Application>(name="ChosenMii"))
+   %0:
+    #63 Inv:GameObject.SetActive(target=GetVariable<Object>(name="MaleCharacter"), value=true)
+    #78 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="MaleCharacter"))
+   %1:
+    #55 Inv:GameObject.SetActive(target=GetVariable<Object>(name="FemaleCharacter"), value=true)
+    #72 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="FemaleCharacter"))
+   %2:
+    #31 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestA"), value=true)
+    #76 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestA"))
+   %3:
+    #47 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestB"), value=true)
+    #51 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestB"))
+   %4:
+    #39 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestC"), value=true)
+    #35 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestC"))
+   %5:
+    #11 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestD"), value=true)
+    #25 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestD"))
+   %6:
+    #43 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestE"), value=true)
+    #23 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestE"))
+   %7:
+    #19 Inv:GameObject.SetActive(target=GetVariable<Object>(name="GuestF"), value=true)
+    #15 SetVariable<Object>(name="Character", input=GetVariable<Object>(name="GuestF"))
+
+=== CollisionHelper
+ON #19 OnTriggerStay()
+  #9 Inv:Component.CompareTag(target=#19.collider, tag="Player")
+  #17 If(condition=#9.result)
+   ifTrue:
+    #13 Inv:CharacterController.Move(target=#19.collider, motion={x:0.0,y:0.1,z:0.0})
+
+=== CrawlParticles
+graphvar Emitting = false
+ON #10 Start()
+  #55 If(condition=And(a=Greater(b=3.0, a=GenericSum(0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison, b=And(a=Equal(a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host")), b=2).equal, b=And(b=Negate(input=Inv:ExplorerInput.GetButton(buttonName="Fire1")), a=Inv:ExplorerInput.GetButton(buttonName="Run")))))
+   ifFalse:
+    #67 If(condition=GetVariable<Graph>(name="Emitting"))
+     ifFalse:
+      #14 Cooldown(duration=0.1, unscaledTime=false) [reset]
+       becameReady:
+        #12 TriggerCustomEvent(name="ReSplash")
+     ifTrue:
+      #71 Inv:ParticleSystem.Stop()
+      #75 SetVariable<Graph>(name="Emitting", input=false)
+      -> goto #14
+   ifTrue:
+    #57 If(condition=GetVariable<Graph>(name="Emitting"))
+     ifFalse:
+      #61 Inv:ParticleSystem.Play()
+      #65 SetVariable<Graph>(name="Emitting", input=true)
+      -> goto #14
+     ifTrue:
+      -> goto #14
+ON #53 CustomEvent(name="ReSplash")
+  -> goto #55
+
+=== CrawlSlosh
+ON #9 CustomEvent(target=GetVariable<Object>(name="Footstepper"), name="Crawl")
+  #39 If(condition=And(a=Greater(b=4.0, a=GenericSum(0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison, b=Equal(a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host")), b=2).equal))
+   ifTrue:
+    #11 Inv:ParticleSystem.Play()
+
+=== Dresser
+ON #9 CustomEvent(name="DressUp")
+  #25 If(condition=GetVariable<Scene>(name="Swimwear"))
+   ifFalse:
+    #42 Inv:GameObject.SetActive(target=GetVariable<Object>(name="NormalWear"), value=true)
+    #21 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Swimsuit"), value=false)
+    #13 If(condition=GetVariable<Scene>(name="ChangeOutfit"))
+     ifTrue:
+      #27 Subgraph(Clip=1, Volume=1.0, Pitch=1.0, Bypass Effects=false) [Invoke]
+   ifTrue:
+    #30 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Swimsuit"), value=true)
+    #36 Inv:GameObject.SetActive(target=GetVariable<Object>(name="NormalWear"), value=false)
+    -> goto #13
+ON #15 Start()
+  #17 SetVariable<Scene>(name="Dresser", input=This().self)
+refs: 0=Play 2D Sound.asset, 1=Dress.ogg
+
+=== FPS Value
+
+=== FPSlimiter
+ON #9 Start()
+  #11 Set:Application.targetFrameRate(input=GetVariable<Saved>(name="DesiredFPS"))
+  #16 Set:AudioListener.pause(input=false)
+
+=== FirstPersonCamera
+graphvar Crouch = 0.0
+graphvar Sinus = 0.0
+ON #11 FixedUpdate()
+  #69 Set:Transform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=GenericSum(0=GenericMultiply(a=1.24, b=GetVariable<Graph>(name="Crouch")).product, 1=GenericMultiply(a=Inv:Mathf.Sin(f=GetVariable<Graph>(name="Sinus")), b=SelectUnit(ifFalse=0.0, ifTrue=ScalarMultiply(b=0.03, a=Inv:Mathf.Clamp(value=GenericSum(0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum, min=0.0, max=5.0)).product, condition=And(a=Get:CharacterController.isGrounded(target=GetVariable<Object>(name="Host")), b=Less(b=2.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison)).selection).product).sum, z=0.0))
+  #13 SetVariable<Graph>(name="Crouch", input=Inv:Mathf.Clamp(value=GenericSum(1=SelectUnit(ifFalse=0.05, ifTrue=-0.05, condition=And(a=And(b=Negate(input=Inv:ExplorerInput.GetButton(buttonName="Run")), a=Inv:ExplorerInput.GetButton(buttonName="Fire1")), b=And(a=Get:CharacterController.isGrounded(target=GetVariable<Object>(name="Host")), b=Less(b=2.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison))).selection, 0=GetVariable<Graph>(name="Crouch")).sum, min=0.5, max=1.0))
+  #52 SetVariable<Graph>(name="Sinus", input=ScalarSum(1=0.2, 0=GetVariable<Graph>(name="Sinus")).sum)
+
+=== FogChecker
+graphvar CollisionCheck = 0
+ON #21 OnTriggerExit()
+  #46 Inv:GameObject.CompareTag(target=#21.collider, tag="Water")
+  #60 If(condition=#46.result)
+   ifTrue:
+    #54 SetVariable<Graph>(name="CollisionCheck", input=ScalarSubtract(minuend=GetVariable<Graph>(name="CollisionCheck"), subtrahend=1.0).difference)
+    #56 If(condition=Greater(b=0.0, a=GetVariable<Graph>(name="CollisionCheck")).comparison)
+     ifFalse:
+      #23 Set:RenderSettings.fog(input=false)
+      #14 TriggerCustomEvent(name="Reemerge", target=Get:Camera.main())
+     ifTrue:
+      #31 Set:RenderSettings.fog(input=true)
+      #19 TriggerCustomEvent(name="Submerge", target=Get:Camera.main())
+ON #26 OnTriggerEnter()
+  #10 Inv:GameObject.CompareTag(target=#26.collider, tag="Water")
+  #58 If(condition=#10.result)
+   ifTrue:
+    #42 SetVariable<Graph>(name="CollisionCheck", input=ScalarSum(1=1.0, 0=GetVariable<Graph>(name="CollisionCheck")).sum)
+    -> goto #56
+ON #38 Start()
+  #28 Set:RenderSettings.fog(input=false)
+
+=== Footsteps
+graphvar IgnoreSpeed = false
+ON #10 CustomEvent(name="Step")
+  #944 SetVariable<Graph>(name="IgnoreSpeed", input=false)
+  #390 Inv:Physics.Raycast(origin=Get:Transform.position(), direction={x:0.0,y:-1.0,z:0.0}, maxDistance=1.25, layerMask={value:80})
+  #106 If(condition=And(a=SelectUnit(condition=GetVariable<Graph>(name="IgnoreSpeed"), ifFalse=Get:CharacterController.isGrounded(target=GetVariable<Object>(name="Host")), ifTrue=true).selection, b=#390.result))
+   ifTrue:
+    #35 Set:AudioSource.volume(input=SelectUnit(ifFalse=Inv:Mathf.Clamp(value=ScalarMultiply(b=0.15, a=GenericSum(1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).product, min=0.2, max=1.0), condition=GetVariable<Graph>(name="IgnoreSpeed"), ifTrue=1.0).selection)
+    #136 SetVariable<Object>(name="PhysMat", input=Get:Collider.sharedMaterial(target=Get:RaycastHit.collider(target=#390.&hitInfo)))
+    #117 If(condition=Equal(a=Get:Collider.sharedMaterial(target=Get:RaycastHit.collider(target=#390.&hitInfo)), b=6).equal)
+     ifFalse:
+      #138 Subgraph() [Invoke]
+       Output:
+        #308 If(condition=Equal(b=0, a=GetVariable<Object>(name="StepID")).equal)
+         ifFalse:
+          #388 If(condition=Equal(b=1, a=GetVariable<Object>(name="StepID")).equal)
+           ifFalse:
+            #396 If(condition=Equal(a=GetVariable<Object>(name="StepID"), b=2).equal)
+             ifFalse:
+              #816 If(condition=Equal(a=GetVariable<Object>(name="StepID"), b=3).equal)
+               ifFalse:
+                #313 If(condition=Equal(b=4, a=GetVariable<Object>(name="StepID")).equal)
+                 ifFalse:
+                  #394 If(condition=Equal(a=GetVariable<Object>(name="StepID"), b=5).equal)
+                   ifFalse:
+                    #910 If(condition=Equal(a=GetVariable<Object>(name="StepID"), b=6).equal)
+                     ifFalse:
+                      #814 If(condition=Equal(a=GetVariable<Object>(name="StepID"), b=7).equal)
+                       ifTrue:
+                        #818 Subgraph() [Invoke]
+                     ifTrue:
+                      #744 Subgraph() [Invoke]
+                   ifTrue:
+                    #690 Subgraph() [Invoke]
+                 ifTrue:
+                  #570 Subgraph() [Invoke]
+               ifTrue:
+                #508 Subgraph() [Invoke]
+             ifTrue:
+              #446 Subgraph() [Invoke]
+           ifTrue:
+            #630 Subgraph() [Invoke]
+         ifTrue:
+          #324 Subgraph() [Invoke]
+     ifTrue:
+      #42 Subgraph() [Invoke]
+ON #119 CustomEvent(name="Crawl")
+  #402 If(condition=And(a=Equal(a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host")), b=2).equal, b=Greater(b=1.75, a=GenericSum(1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison))
+   ifTrue:
+    #917 Set:AudioSource.volume(input=0.7)
+    #404 Subgraph() [Invoke]
+ON #798 Start()
+  #806 SetVariable<Scene>(name="Footstepper", input=This().self)
+ON #942 CustomEvent(name="Swim")
+  #920 If(condition=And(a=Equal(a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host")), b=2).equal, b=Greater(b=1.75, a=GenericSum(1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison))
+   ifTrue:
+    #912 Set:AudioSource.volume(input=0.5)
+    #863 Subgraph() [Invoke]
+ON #948 CustomEvent(name="ForceStep")
+  #950 SetVariable<Graph>(name="IgnoreSpeed", input=true)
+  -> goto #390
+  -- subgraph #42
+  UNREACHED #57 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=6), list=CreateList(4=4, 0=0, 3=3, 2=2, 1=1, 5=5).list).item)
+  UNREACHED #80 Inv:AudioSource.Play()
+  -- subgraph #138
+  UNREACHED #154 If(condition=Equal(a=GetVariable<Object>(name="PhysMat"), b=11).equal)
+  UNREACHED #160 SetVariable<Object>(name="StepID", input=3)
+  UNREACHED #162 GraphOutput()
+  UNREACHED #164 If(condition=Equal(a=GetVariable<Object>(name="PhysMat"), b=10).equal)
+  UNREACHED #172 SetVariable<Object>(name="StepID", input=1)
+  UNREACHED #176 If(condition=Equal(b=8, a=GetVariable<Object>(name="PhysMat")).equal)
+  UNREACHED #184 SetVariable<Object>(name="StepID", input=2)
+  UNREACHED #188 If(condition=Equal(a=GetVariable<Object>(name="PhysMat"), b=9).equal)
+  UNREACHED #198 SetVariable<Object>(name="StepID", input=4)
+  UNREACHED #202 If(condition=Equal(a=GetVariable<Object>(name="PhysMat"), b=13).equal)
+  UNREACHED #208 SetVariable<Object>(name="StepID", input=0)
+  UNREACHED #210 If(condition=Equal(b=7, a=GetVariable<Object>(name="PhysMat")).equal)
+  UNREACHED #220 SetVariable<Object>(name="StepID", input=5)
+  UNREACHED #228 If(condition=Equal(a=GetVariable<Object>(name="PhysMat"), b=12).equal)
+  UNREACHED #232 SetVariable<Object>(name="StepID", input=6)
+  UNREACHED #236 If(condition=Equal(b=14, a=GetVariable<Object>(name="PhysMat")).equal)
+  UNREACHED #244 SetVariable<Object>(name="StepID", input=7)
+  -- subgraph #324
+  UNREACHED #337 Inv:AudioSource.Play()
+  UNREACHED #359 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=8), list=CreateList(6=21, 0=20, 2=17, 4=15, 5=19, 1=18, 3=16, 7=22).list).item)
+  -- subgraph #404
+  UNREACHED #417 Inv:AudioSource.Play()
+  UNREACHED #431 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=2), list=CreateList(0=24, 1=23).list).item)
+  -- subgraph #446
+  UNREACHED #465 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=8), list=CreateList(1=29, 5=28, 4=32, 2=30, 6=27, 0=26, 3=31, 7=25).list).item)
+  UNREACHED #486 Inv:AudioSource.Play()
+  -- subgraph #508
+  UNREACHED #527 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=8), list=CreateList(1=37, 5=36, 4=40, 2=38, 6=35, 0=34, 3=39, 7=33).list).item)
+  UNREACHED #548 Inv:AudioSource.Play()
+  -- subgraph #570
+  UNREACHED #589 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=8), list=CreateList(1=45, 5=44, 4=48, 2=46, 6=43, 0=42, 3=47, 7=41).list).item)
+  UNREACHED #610 Inv:AudioSource.Play()
+  -- subgraph #630
+  UNREACHED #649 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=8), list=CreateList(1=53, 5=52, 4=56, 2=54, 6=51, 0=50, 3=55, 7=49).list).item)
+  UNREACHED #670 Inv:AudioSource.Play()
+  -- subgraph #690
+  UNREACHED #707 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=4), list=CreateList(0=57, 1=58, 2=59, 3=60).list).item)
+  UNREACHED #722 Inv:AudioSource.Play()
+  -- subgraph #744
+  UNREACHED #761 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=6), list=CreateList(5=62, 1=63, 4=66, 3=65, 0=61, 2=64).list).item)
+  UNREACHED #780 Inv:AudioSource.Play()
+  -- subgraph #818
+  UNREACHED #835 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=3), list=CreateList(1=68, 2=69, 0=67).list).item)
+  UNREACHED #838 Inv:AudioSource.Play()
+  -- subgraph #863
+  UNREACHED #882 Inv:AudioSource.Play()
+  UNREACHED #892 Set:AudioSource.clip(input=GetListItem(index=Inv:Random.Range(minInclusive=0, maxExclusive=3), list=CreateList(0=72, 1=71, 2=70).list).item)
+refs: 0=Step_E1.ogg, 1=Step_E2.ogg, 2=Step_E3.ogg, 3=Step_E4.ogg, 4=Step_E5.ogg, 5=Step_E6.ogg, 6=Water.physicMaterial, 7=Dirt.physicMaterial, 8=Grass.physicMaterial, 9=Sand.physicMaterial, 10=Normal.physicMaterial, 11=Roof.physicMaterial, 12=Wood.physicMaterial, 13=Metal.physicMaterial, 14=Girder.physicMaterial, 15=Step_C5.ogg, 16=Step_C4.ogg, 17=Step_C3.ogg, 18=Step_C2.ogg, 19=Step_C6.ogg, 20=Step_C1.ogg, 21=Step_C7.ogg, 22=Step_C8.ogg, 23=SwimFast2.ogg, 24=SwimFast1.ogg, 25=Step_B8.ogg, 26=Step_B1.ogg, 27=Step_B7.ogg, 28=Step_B6.ogg, 29=Step_B2.ogg, 30=Step_B3.ogg, 31=Step_B4.ogg, 32=Step_B5.ogg, 33=Step_D8.ogg, 34=Step_D1.ogg, 35=Step_D7.ogg, 36=Step_D6.ogg, 37=Step_D2.ogg, 38=Step_D3.ogg, 39=Step_D4.ogg, 40=Step_D5.ogg, 41=Step_F8.ogg, 42=Step_F1.ogg, 43=Step_F7.ogg, 44=Step_F6.ogg, 45=Step_F2.ogg, 46=Step_F3.ogg, 47=Step_F4.ogg, 48=Step_F5.ogg, 49=Step_A8.ogg, 50=Step_A1.ogg, 51=Step_A7.ogg, 52=Step_A6.ogg, 53=Step_A2.ogg, 54=Step_A3.ogg, 55=Step_A4.ogg, 56=Step_A5.ogg, 57=Step_M1.ogg, 58=Step_M2.ogg, 59=Step_M3.ogg, 60=Step_M4.ogg, 61=Step_L1.ogg, 62=Step_L6.ogg, 63=Step_L2.ogg, 64=Step_L3.ogg, 65=Step_L4.ogg, 66=Step_L5.ogg, 67=Step_J1.ogg, 68=Step_J2.ogg, 69=Step_J3.ogg, 70=Swim6.ogg, 71=Swim5.ogg, 72=Swim4.ogg
+
+=== GameVolume
+ON #9 OnScrollbarValueChanged()
+  #11 SetVariable<Saved>(name="GameVolume", input=#9.value)
+  #13 Set:AudioListener.volume(input=#9.value)
+ON #16 OnEnable()
+  #18 Set:Scrollbar.value(input=GetVariable<Saved>(name="GameVolume"))
+
+=== JumpFallSound
+graphvar CanJumpSound = true
+graphvar CanLandSound = true
+graphvar Submerge = false
+graphvar CollisionCheck = 0
+ON #13 OnGameButton(buttonName="Jump", action="Hold")
+  #109 If(condition=GetVariable<Graph>(name="CanJumpSound"))
+   ifTrue:
+    #93 If(condition=Equal(a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host")), b=2).equal)
+     ifTrue:
+      #166 If(condition=And(a=Greater(b=0.0, a=GenericSum(0=ScalarAbsolute(input=Inv:ExplorerInput.GetAxis(axisName="Horizontal")), 1=ScalarAbsolute(input=Inv:ExplorerInput.GetAxis(axisName="Vertical"))).sum).comparison, b=And(b=Greater(b=6.0, a=Get:Vector3.y(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))).comparison, a=GetVariable<Object>(name="CanCoastJump", object=GetVariable<Object>(name="Host")))))
+       ifTrue:
+        #29 Set:AudioSource.clip(input=0)
+        #36 Set:AudioSource.volume(input=1.0)
+        #111 Inv:AudioSource.Play()
+        #58 SetVariable<Graph>(name="CanJumpSound", input=false)
+        #50 Cooldown(duration=0.2, unscaledTime=false)
+         becameReady:
+          #103 SetVariable<Graph>(name="CanJumpSound", input=true)
+ON #27 OnTriggerExit()
+  #150 Inv:GameObject.CompareTag(target=#27.collider, tag="Water")
+  #179 If(condition=#150.result)
+   ifTrue:
+    #125 SetVariable<Graph>(name="CollisionCheck", input=ScalarSubtract(minuend=GetVariable<Graph>(name="CollisionCheck"), subtrahend=1.0).difference)
+    #127 If(condition=Greater(b=0.0, a=GetVariable<Graph>(name="CollisionCheck")).comparison)
+     ifFalse:
+      #129 SetVariable<Graph>(name="Submerge", input=false)
+     ifTrue:
+      #170 SetVariable<Graph>(name="Submerge", input=true)
+ON #56 CustomEvent(target=GetVariable<Object>(name="Host"), name="Jump")
+  #19 If(condition=GetVariable<Graph>(name="CanJumpSound"))
+   ifTrue:
+    #69 If(condition=LessOrEqual(b=1.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison)
+     ifTrue:
+      #117 If(condition=GetVariable<Object>(name="CanJump", object=GetVariable<Object>(name="Host")))
+       ifTrue:
+        -> goto #29
+ON #131 OnCollisionEnter()
+  #135 Inv:GameObject.CompareTag(target=#131.collider, tag="Solid")
+  #160 If(condition=#135.result)
+   ifTrue:
+    #218 SetVariable<Object>(name="PhysMat", input=Get:Collider.sharedMaterial(target=#131.collider))
+    #133 If(condition=Less(b=-2.0, a=Get:Vector3.y(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))).comparison)
+     ifTrue:
+      #162 If(condition=And(b=GetVariable<Graph>(name="CanLandSound"), a=Less(b=2.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison))
+       ifTrue:
+        #202 If(condition=Less(b=-6.0, a=Get:Vector3.y(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))).comparison)
+         ifFalse:
+          #148 TriggerCustomEvent(name="ForceStep", target=GetVariable<Scene>(name="Footstepper"))
+          #193 SetVariable<Graph>(name="CanLandSound", input=false)
+          #195 Cooldown(duration=0.2, unscaledTime=false)
+           becameReady:
+            #119 SetVariable<Graph>(name="CanLandSound", input=true)
+         ifTrue:
+          #91 If(condition=GetVariable<Graph>(name="Submerge"))
+           ifFalse:
+            #77 Inv:ParticleSystem.Play(target=GetVariable<Object>(name="LandSmoke"))
+            -> goto #148
+           ifTrue:
+            #81 Inv:ParticleSystem.Play(target=GetVariable<Object>(name="LandSplash"))
+            -> goto #148
+ON #214 OnTriggerEnter()
+  #23 Inv:GameObject.CompareTag(target=#214.collider, tag="Water")
+  #123 If(condition=#23.result)
+   ifTrue:
+    #220 SetVariable<Graph>(name="CollisionCheck", input=ScalarSum(1=1.0, 0=GetVariable<Graph>(name="CollisionCheck")).sum)
+    -> goto #127
+refs: 0=NotJump.ogg
+
+=== LanguageCheck
+ON #9 Start()
+  #15 If(condition=GetVariable<Saved>(name="StartedForFirstTime"))
+   ifFalse:
+    #11 SetVariable<Saved>(name="StartedForFirstTime", input=true)
+    #41 If(condition=Equal(b="German", a=Get:Application.systemLanguage()).equal)
+     ifFalse:
+      #21 If(condition=Equal(b="French", a=Get:Application.systemLanguage()).equal)
+       ifTrue:
+        #19 SetVariable<Saved>(name="Language", input=2)
+     ifTrue:
+      #32 SetVariable<Saved>(name="Language", input=1)
+
+=== LanguageTMP
+ON #9 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  #26 Set:TMP_Text.text(input=GetListItem(index=GetVariable<Saved>(name="Language"), list=GetVariable<Object>(name="Language")).item)
+  #33 If(condition=IsVariableDefined<Object>(name="LanguageScale").isDefined)
+   ifTrue:
+    #44 Set:RectTransform.localScale(input=Inv:Vector3..ctor(x=Get:Vector2.y(target=GetListItem(index=GetVariable<Saved>(name="Language"), list=GetVariable<Object>(name="LanguageScale")).item), y=1.0, z=1.0))
+    #60 Set:RectTransform.sizeDelta(input=Inv:Vector2..ctor(x=Get:Vector2.x(target=GetListItem(index=GetVariable<Saved>(name="Language"), list=GetVariable<Object>(name="LanguageScale")).item), y=Get:Vector2.y(target=Get:RectTransform.sizeDelta())))
+ON #14 OnEnable()
+  -> goto #26
+
+=== Menu_ChangeDisplay
+ON #9 CustomEvent(name="Trigger")
+  #11 If(condition=Get:Screen.fullScreen())
+   ifFalse:
+    #24 Inv:Screen.SetResolution(width=Expose(target=Get:Screen.currentResolution()).width, height=Expose(target=Get:Screen.currentResolution()).height, fullscreen=true)
+   ifTrue:
+    #16 Set:Screen.fullScreen(input=false)
+
+=== Menu_ChangeLanguage
+ON #9 CustomEvent(name="Trigger")
+  #25 If(condition=Equal(a=GetVariable<Saved>(name="Language"), b=2).equal)
+   ifFalse:
+    #13 SetVariable<Saved>(name="Language", input=ScalarSum(1=1.0, 0=GetVariable<Saved>(name="Language")).sum)
+    #11 TriggerCustomEvent(name="UpdateLanguage", target=Get:Camera.main())
+    #30 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=GetListItem(index=GetVariable<Saved>(name="Language"), list=GetVariable<Object>(name="Names")).item, arg0=0.0)
+   ifTrue:
+    #19 SetVariable<Saved>(name="Language", input=0)
+    -> goto #11
+ON #46 OnEnable()
+  -> goto #30
+
+=== Menu_Cursor
+ON #12 Update()
+  #14 Set:RectTransform.position(input=Inv:Vector3..ctor(x=Get:Vector3.x(target=Get:RegisterMouse.mousePos()), y=Get:Vector3.y(target=Get:RegisterMouse.mousePos()), z=0.0))
+  #9 Set:Cursor.visible(input=false)
+
+=== Menu_DisplayName
+ON #9 Update()
+  #31 If(condition=Get:Screen.fullScreen())
+   ifFalse:
+    #20 Set:TMP_Text.text(input=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Windowed", "Fenstermodus", "Fenêtré"]).item)
+   ifTrue:
+    #25 Set:TMP_Text.text(input=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Fullscreen", "Vollbild", "Plein écran"]).item)
+
+=== Menu_InfoBox
+ON #9 OnEnable()
+  #67 SetVariable<Object>(name="Page", input=0)
+  #75 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="HeaderText"), sourceText=GetListItem(index=GetVariable<Object>(name="Page"), list=GetVariable<Object>(name=GenericSum(0="Titles", 1=Inv:Int32.ToString(target=GetVariable<Saved>(name="Language"))).sum)).item, arg0=0.0)
+  #71 ForEach(collection=GetVariable<Object>(name="Pages"))
+   body:
+    #46 Inv:GameObject.SetActive(target=#71.currentItem, value=false)
+   exit:
+    #35 Inv:GameObject.SetActive(target=GetListItem(index=GetVariable<Object>(name="Page"), list=GetVariable<Object>(name="Pages")).item, value=true)
+    #62 Set:Image.sprite(target=GetVariable<Object>(name="PageNumber"), input=GetListItem(index=GetVariable<Object>(name="Page"), list=GetVariable<Object>(name="PageNumbers")).item)
+ON #11 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  #15 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="HeaderText"), sourceText=GetListItem(index=GetVariable<Object>(name="Page"), list=GetVariable<Object>(name=GenericSum(0="Titles", 1=Inv:Int32.ToString(target=GetVariable<Saved>(name="Language"))).sum)).item, arg0=0.0)
+ON #60 CustomEvent(name="PageScroll")
+  -> goto #75
+
+=== Menu_MenuScroller
+ON #385 FixedUpdate()
+  #165 SwitchOnInteger(selector=GetVariable<Object>(name="MoveDirection"))
+   %0:
+    #158 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #77 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #145 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.x(target=Get:RectTransform.localPosition()), subtrahend=192.0).difference, min=-1920.0, max=0.0), y=0.0, z=0.0))
+        #132 If(condition=LessOrEqual(b=-1920.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #137 SetVariable<Object>(name="MovingOut", input=false)
+          #181 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #53 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #241 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #58 Inv:GameObject.SetActive(value=false)
+     ifTrue:
+      #83 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSum(1=192.0, 0=Get:Vector3.x(target=Get:RectTransform.localPosition())).sum, min=-1920.0, max=0.0), y=0.0, z=0.0))
+      #197 If(condition=GreaterOrEqual(b=0.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #168 SetVariable<Object>(name="MovingIn", input=false)
+   %1:
+    #115 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #321 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #45 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSum(1=192.0, 0=Get:Vector3.x(target=Get:RectTransform.localPosition())).sum, min=0.0, max=1920.0), y=0.0, z=0.0))
+        #38 If(condition=GreaterOrEqual(b=1920.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #199 SetVariable<Object>(name="MovingOut", input=false)
+          #342 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #154 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #68 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #34 Inv:GameObject.SetActive(value=false)
+     ifTrue:
+      #22 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.x(target=Get:RectTransform.localPosition()), subtrahend=192.0).difference, min=0.0, max=1920.0), y=0.0, z=0.0))
+      #286 If(condition=LessOrEqual(b=0.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #64 SetVariable<Object>(name="MovingIn", input=false)
+   %2:
+    #290 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #211 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #310 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.y(target=Get:RectTransform.localPosition()), subtrahend=108.0).difference, min=-1080.0, max=0.0), z=0.0))
+        #245 If(condition=LessOrEqual(b=-1080.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #209 SetVariable<Object>(name="MovingOut", input=false)
+          #373 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #369 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #190 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #351 Inv:GameObject.SetActive(value=false)
+     ifTrue:
+      #334 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSum(1=108.0, 0=Get:Vector3.y(target=Get:RectTransform.localPosition())).sum, min=-1080.0, max=0.0), z=0.0))
+      #364 If(condition=GreaterOrEqual(b=0.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #296 SetVariable<Object>(name="MovingIn", input=false)
+   %3:
+    #325 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #292 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #223 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSum(1=108.0, 0=Get:Vector3.y(target=Get:RectTransform.localPosition())).sum, min=0.0, max=1080.0), z=0.0))
+        #389 If(condition=GreaterOrEqual(b=1080.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #315 SetVariable<Object>(name="MovingOut", input=false)
+          #25 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #43 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #276 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #111 Inv:GameObject.SetActive(value=false)
+     ifTrue:
+      #72 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.y(target=Get:RectTransform.localPosition()), subtrahend=108.0).difference, min=0.0, max=1080.0), z=0.0))
+      #13 If(condition=LessOrEqual(b=0.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #288 SetVariable<Object>(name="MovingIn", input=false)
+
+=== Menu_PageScroll
+ON #9 CustomEvent(name="Trigger")
+  #47 If(condition=GetVariable<Object>(name="Forth"))
+   ifFalse:
+    #37 SetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox"), input=SelectUnit(ifTrue=ScalarSubtract(minuend=GetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox")), subtrahend=1.0).difference, condition=Greater(b=0.0, a=GetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox"))).comparison, ifFalse=ScalarSubtract(minuend=CountItems(collection=GetVariable<Object>(name="Pages", object=GetVariable<Object>(name="InfoBox"))).count, subtrahend=1.0).difference).selection)
+    #11 TriggerCustomEvent(name="PageScroll", target=GetVariable<Object>(name="InfoBox"))
+   ifTrue:
+    #51 SetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox"), input=SelectUnit(ifFalse=ScalarSum(1=1.0, 0=GetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox"))).sum, condition=Equal(b=ScalarSubtract(minuend=CountItems(collection=GetVariable<Object>(name="Pages", object=GetVariable<Object>(name="InfoBox"))).count, subtrahend=1.0).difference, a=GetVariable<Object>(name="Page", object=GetVariable<Object>(name="InfoBox"))).equal, ifTrue=0).selection)
+    -> goto #11
+
+=== Menu_PressAnyKey
+graphvar Sinus = 0.0
+graphvar StartPos = {x:0.0,y:0.0,z:0.0}
+graphvar Offset = 0.0
+graphvar Pressed = true
+graphvar Waving = true
+ON #14 FixedUpdate()
+  #119 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=GenericSum(2=GetVariable<Graph>(name="Offset"), 1=SelectUnit(ifTrue=GenericMultiply(a=Inv:Mathf.Sin(f=GetVariable<Graph>(name="Sinus")), b=3.0).product, ifFalse=0.0, condition=GetVariable<Graph>(name="Waving")).selection, 0=Get:Vector3.y(target=GetVariable<Graph>(name="StartPos"))).sum, z=0.0))
+  #100 SetVariable<Graph>(name="Sinus", input=GenericSum(1=0.25, 0=GetVariable<Graph>(name="Sinus")).sum)
+ON #24 OnGameButton(buttonName="Run", action="Down")
+  #64 If(condition=GetVariable<Graph>(name="Pressed"))
+   ifFalse:
+    #26 SetVariable<Graph>(name="Pressed", input=true)
+    #52 SetVariable<Graph>(name="Waving", input=false)
+    #66 Set:Image.sprite(target=GetVariable<Object>(name="Backdrop"), input=GetVariable<Object>(name="NewBackdrop"))
+    #77 Inv:AudioSource.Play()
+    #132 Cooldown(duration=0.075, unscaledTime=false)
+     becameReady:
+      #60 Cooldown(duration=0.075, unscaledTime=false)
+       becameReady:
+        #134 Cooldown(duration=1.5, unscaledTime=false)
+         becameReady:
+          #83 Inv:SceneManager.LoadScene(sceneBuildIndex=1)
+       tick:
+        #71 SetVariable<Graph>(name="Offset", input=ScalarLerp(a=0.0, b=-18.0, t=#60.remainingRatio).interpolation)
+        #40 Set:RectTransform.localScale(input=Inv:Vector3..ctor(x=1.0, y=ScalarLerp(a=1.0, b=0.6, t=#60.remainingRatio).interpolation, z=1.0))
+     tick:
+      #36 SetVariable<Graph>(name="Offset", input=ScalarLerp(a=-18.0, b=0.0, t=#132.remainingRatio).interpolation)
+      #102 Set:RectTransform.localScale(input=Inv:Vector3..ctor(x=1.0, y=ScalarLerp(a=0.6, b=1.0, t=#132.remainingRatio).interpolation, z=1.0))
+ON #69 OnGameButton(buttonName="Cancel", action="Down")
+  -> goto #64
+ON #75 OnGameButton(buttonName="Jump", action="Down")
+  -> goto #64
+ON #81 OnEnable()
+  #122 Cooldown(duration=0.25, unscaledTime=false)
+   becameReady:
+    #30 SetVariable<Graph>(name="Pressed", input=false)
+ON #87 OnGameButton(buttonName="MouseLeft", action="Down")
+  -> goto #64
+ON #96 Start()
+  #138 SetVariable<Graph>(name="StartPos", input=Get:RectTransform.localPosition())
+ON #111 OnGameButton(buttonName="Fire1", action="Down")
+  -> goto #64
+ON #113 OnGameButton(buttonName="Submit", action="Down")
+  -> goto #64
+ON #115 OnGameButton(buttonName="Fire3", action="Down")
+  -> goto #64
+ON #124 OnGameButton(buttonName="Fire2", action="Down")
+  -> goto #64
+ON #146 OnGameButton(buttonName="MouseMiddle", action="Down")
+  -> goto #64
+
+=== Menu_QualitySettings
+ON #9 CustomEvent(name="Trigger")
+  #24 If(condition=Equal(b=2, a=Inv:QualitySettings.GetQualityLevel()).equal)
+   ifFalse:
+    #58 Inv:QualitySettings.SetQualityLevel(index=ScalarSum(1=1.0, 0=Inv:QualitySettings.GetQualityLevel()).sum)
+    #28 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=GetListItem(index=Inv:QualitySettings.GetQualityLevel(), list=GetVariable<Object>(name=GenericSum(1=Inv:Int32.ToString(target=GetVariable<Saved>(name="Language")), 0="Names").sum)).item, arg0=0.0)
+   ifTrue:
+    #54 Inv:QualitySettings.SetQualityLevel(index=0)
+    -> goto #28
+ON #22 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  -> goto #28
+ON #26 OnEnable()
+  -> goto #28
+
+=== Menu_QuitGame
+ON #23 CustomEvent(name="Trigger")
+  #9 Cooldown(duration=0.75, unscaledTime=false)
+   becameReady:
+    #13 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Seagull"), value=false)
+    #35 Cooldown(duration=0.4, unscaledTime=false)
+     becameReady:
+      #39 Cooldown(duration=0.4, unscaledTime=false)
+       becameReady:
+        #45 Inv:Application.Quit()
+        #19 Inv:Debug.Break()
+     tick:
+      #25 Set:Image.color(target=GetVariable<Object>(name="Fader"), input=Inv:Color.Lerp(a={r:0.0,g:0.0,b:0.0,a:1.0}, b={r:0.0,g:0.0,b:0.0,a:0.0}, t=#35.remainingRatio))
+      #32 Set:AudioSource.volume(target=GetVariable<Object>(name="Music"), input=#35.remainingRatio)
+      #49 Set:AudioSource.volume(target=GetVariable<Object>(name="AmbientSound"), input=ScalarMultiply(b=0.3, a=#35.remainingRatio).product)
+
+=== Menu_SetFramerate
+ON #9 CustomEvent(name="Trigger")
+  #26 If(condition=GreaterOrEqual(b=120.0, a=GetVariable<Saved>(name="DesiredFPS")).comparison)
+   ifFalse:
+    #40 SetVariable<Saved>(name="DesiredFPS", input=Inv:Mathf.Clamp(value=ScalarSum(1=30.0, 0=GetVariable<Saved>(name="DesiredFPS")).sum, min=30.0, max=120.0))
+    #11 Set:Application.targetFrameRate(input=GetVariable<Saved>(name="DesiredFPS"))
+    #20 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=Inv:Int32.ToString(target=GetVariable<Saved>(name="DesiredFPS")), arg0=0.0)
+   ifTrue:
+    #42 SetVariable<Saved>(name="DesiredFPS", input=30)
+    -> goto #11
+ON #24 OnEnable()
+  -> goto #20
+
+=== Menu_SkipIntro
+graphvar Pressed = false
+ON #10 OnGameButton(buttonName="Run", action="Down")
+  #40 If(condition=GetVariable<Graph>(name="Pressed"))
+   ifFalse:
+    #22 If(condition=Less(b=GetVariable<Object>(name="TargetTime"), a=Get:PlayableDirector.time()).comparison)
+     ifTrue:
+      #16 Set:PlayableDirector.time(input=GetVariable<Object>(name="TargetTime"))
+ON #12 OnGameButton(buttonName="Fire1", action="Down")
+  -> goto #40
+ON #28 OnGameButton(buttonName="Fire2", action="Down")
+  -> goto #40
+ON #32 OnGameButton(buttonName="Fire3", action="Down")
+  -> goto #40
+ON #34 OnGameButton(buttonName="Submit", action="Down")
+  -> goto #40
+ON #36 OnGameButton(buttonName="Cancel", action="Down")
+  -> goto #40
+ON #38 OnGameButton(buttonName="Jump", action="Down")
+  -> goto #40
+ON #42 Start()
+  #48 Set:Cursor.visible(input=false)
+ON #44 OnGameButton(buttonName="MouseLeft", action="Down")
+  -> goto #40
+ON #46 OnGameButton(buttonName="MouseMiddle", action="Down")
+  -> goto #40
+
+=== Menu_ToggleAmbience
+ON #9 CustomEvent(name="Trigger")
+  #44 If(condition=GetVariable<Saved>(name="AllowAmbience"))
+   ifFalse:
+    #48 SetVariable<Saved>(name="AllowAmbience", input=true)
+    #54 Inv:GameObject.SetActive(target=GetVariable<Object>(name="AmbientSound"), value=true)
+    #26 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=SelectUnit(condition=GetVariable<Saved>(name="AllowAmbience"), ifTrue=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Enabled", "Aktiviert", "Activé"]).item, ifFalse=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Disabled", "Deaktiviert", "Désactivé"]).item).selection, arg0=0.0)
+   ifTrue:
+    #50 SetVariable<Saved>(name="AllowAmbience", input=false)
+    #38 Inv:GameObject.SetActive(target=GetVariable<Object>(name="AmbientSound"), value=false)
+    -> goto #26
+ON #11 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  -> goto #26
+ON #30 OnEnable()
+  -> goto #26
+
+=== Menu_ToggleBloom
+ON #9 CustomEvent(name="Trigger")
+  #50 If(condition=GetVariable<Saved>(name="AllowBloom"))
+   ifFalse:
+    #42 SetVariable<Saved>(name="AllowBloom", input=true)
+    #46 TriggerCustomEvent(name="Update", target=GetVariable<Object>(name="Bloom"))
+    #30 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=SelectUnit(ifFalse=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Disabled", "Deaktiviert", "Désactivé"]).item, ifTrue=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Enabled", "Aktiviert", "Activé"]).item, condition=GetVariable<Saved>(name="AllowBloom")).selection, arg0=0.0)
+   ifTrue:
+    #54 SetVariable<Saved>(name="AllowBloom", input=false)
+    -> goto #46
+ON #14 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  -> goto #30
+ON #28 OnEnable()
+  -> goto #30
+
+=== Menu_ToggleMenu
+ON #9 CustomEvent(name="Trigger")
+  #11 SetVariable<Scene>(name="NextMenu", input=GetVariable<Object>(name="NextMenu"))
+  #15 SetVariable<Object>(name="MovingOut", object=GetVariable<Object>(name="MenuToClose"), input=true)
+
+=== Menu_ToggleMusic
+ON #9 CustomEvent(name="Trigger")
+  #29 If(condition=GetVariable<Saved>(name="AllowMusic"))
+   ifFalse:
+    #54 SetVariable<Saved>(name="AllowMusic", input=true)
+    #21 Inv:AudioSource.Play(target=GetVariable<Object>(name="MusicPlayer"))
+    #60 TriggerCustomEvent(name="CheckStart", target=GetVariable<Object>(name="MusicPlayer"))
+    #56 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=SelectUnit(ifFalse=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Disabled", "Deaktiviert", "Désactivé"]).item, ifTrue=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Enabled", "Aktiviert", "Activé"]).item, condition=GetVariable<Saved>(name="AllowMusic")).selection, arg0=0.0)
+   ifTrue:
+    #41 SetVariable<Saved>(name="AllowMusic", input=false)
+    #11 Inv:AudioSource.Stop(target=GetVariable<Object>(name="MusicPlayer"))
+    -> goto #56
+ON #19 OnEnable()
+  -> goto #56
+ON #52 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  -> goto #56
+
+=== Menu_ToggleOption
+ON #9 CustomEvent(name="Trigger")
+  #36 If(condition=GetVariable<Saved>(name=GetVariable<Object>(name="Option")))
+   ifFalse:
+    #28 SetVariable<Saved>(name=GetVariable<Object>(name="Option"), input=true)
+    #38 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=SelectUnit(ifTrue=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Enabled", "Aktiviert", "Activé"]).item, condition=GetVariable<Saved>(name=GetVariable<Object>(name="Option")), ifFalse=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Disabled", "Deaktiviert", "Désactivé"]).item).selection, arg0=0.0)
+   ifTrue:
+    #32 SetVariable<Saved>(name=GetVariable<Object>(name="Option"), input=false)
+    -> goto #38
+ON #14 CustomEvent(target=Get:Camera.main(), name="UpdateLanguage")
+  -> goto #38
+ON #48 OnEnable()
+  -> goto #38
+
+=== MousewheelZoom
+ON #9 LateUpdate()
+  #43 If(condition=GetVariable<Scene>(name="Paused"))
+   ifFalse:
+    #47 If(condition=Greater(b=0.0, a=Get:Vector2.y(target=Get:ExplorerInput.mouseScrollDelta())).comparison)
+     ifFalse:
+      #60 If(condition=Less(b=0.0, a=Get:Vector2.y(target=Get:ExplorerInput.mouseScrollDelta())).comparison)
+       ifTrue:
+        #64 TriggerCustomEvent(name="WheelDown")
+     ifTrue:
+      #62 TriggerCustomEvent(name="WheelUp")
+ON #23 CustomEvent(name="WheelUp")
+  #21 SetVariable<Object>(name="ZoomLevel", input=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=GetVariable<Object>(name="ZoomLevel"), subtrahend=0.25).difference, min=GetVariable<Object>(name="MinZoom"), max=GetVariable<Object>(name="MaxZoom")))
+  #27 Inv:ThirdPersonZoomCM.ChangeOrbits(distance=GetVariable<Object>(name="ZoomLevel"))
+ON #66 CustomEvent(name="WheelDown")
+  #41 SetVariable<Object>(name="ZoomLevel", input=Inv:Mathf.Clamp(value=ScalarSum(1=0.25, 0=GetVariable<Object>(name="ZoomLevel")).sum, min=GetVariable<Object>(name="MinZoom"), max=GetVariable<Object>(name="MaxZoom")))
+  -> goto #27
+
+=== NiceShip
+ON #9 CustomEvent(name="Slower")
+  #25 Cooldown(duration=2.0, unscaledTime=false)
+   tick:
+    #38 Set:FollowPath.speed(input=ScalarLerp(a=5.0, b=15.0, t=#25.remainingRatio).interpolation)
+    #19 Set:AudioSource.pitch(target=GetVariable<Object>(name="Engine"), input=ScalarLerp(a=0.7, b=1.0, t=#25.remainingRatio).interpolation)
+ON #15 CustomEvent(name="Faster")
+  #27 Cooldown(duration=2.0, unscaledTime=false)
+   tick:
+    #29 Set:FollowPath.speed(input=ScalarLerp(a=15.0, b=5.0, t=#27.remainingRatio).interpolation)
+    #22 Set:AudioSource.pitch(target=GetVariable<Object>(name="Engine"), input=ScalarLerp(a=1.0, b=0.7, t=#27.remainingRatio).interpolation)
+
+=== Pause_ButtonTrail
+graphvar Started = false
+graphvar Progress = 0.0
+ON #11 Update()
+  #13 If(condition=GetVariable<Graph>(name="Started"))
+   ifTrue:
+    #44 If(condition=Less(b=0.5, a=GetVariable<Graph>(name="Progress")).comparison)
+     ifFalse:
+      #42 SetVariable<Graph>(name="Started", input=false)
+      #81 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.0})
+      #51 SetVariable<Graph>(name="Progress", input=0.0)
+     ifTrue:
+      #79 SetVariable<Graph>(name="Progress", input=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=0.025).Output, 0=GetVariable<Graph>(name="Progress")).sum, min=0.0, max=0.5))
+      #48 Set:RectTransform.localScale(input=Inv:Vector3..ctor(x=ScalarSum(1=1.1, 0=ScalarMultiply(b=GetVariable<Object>(name="Multiplier", fallback=0.6), a=GetVariable<Graph>(name="Progress")).product).sum, y=ScalarSum(1=1.1, 0=ScalarMultiply(b=GetVariable<Object>(name="Multiplier", fallback=0.6), a=GetVariable<Graph>(name="Progress")).product).sum, z=1.0))
+      #86 Set:Image.color(input=Inv:Color.Lerp(a={r:1.0,g:1.0,b:1.0,a:0.3764706}, b={r:1.0,g:1.0,b:1.0,a:0.0}, t=ScalarMultiply(b=2.0, a=GetVariable<Graph>(name="Progress")).product))
+      #100 If(condition=IsVariableDefined<Object>(name="Rotation").isDefined)
+       ifTrue:
+        #104 Set:RectTransform.localRotation(input=Inv:Quaternion.Euler(x=0.0, y=0.0, z=ScalarLerp(a=0.0, b=GetVariable<Object>(name="Rotation"), t=ScalarMultiply(b=2.0, a=GetVariable<Graph>(name="Progress")).product).interpolation))
+ON #31 OnEnable()
+  #75 SetVariable<Graph>(name="Started", input=false)
+  #37 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.0})
+  #40 SetVariable<Graph>(name="Progress", input=0.0)
+ON #33 CustomEvent(name="StartTrail")
+  #93 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.3764706})
+  #66 Set:RectTransform.localScale(input={x:1.1,y:1.1,z:1.0})
+  #27 SetVariable<Graph>(name="Started", input=true)
+refs: 0=FPS Value.asset
+
+=== Pause_ButtonV2
+graphvar Hover = false
+graphvar Scale = 1.0
+graphvar ExtraScale = 0.0
+graphvar ClickStep = 0
+graphvar Clicked = false
+graphvar ColorFade = 0.0
+graphvar GuySize = 0.0
+graphvar MouseOver = false
+ON #17 OnButtonClick(target=GetVariable<Object>(name="Clicker"))
+  #280 If(condition=GetVariable<Object>(name="Clickable", fallback=false))
+   ifTrue:
+    #230 If(condition=GetVariable<Graph>(name="Clicked"))
+     ifFalse:
+      #87 SetVariable<Graph>(name="Clicked", input=true)
+      #333 Subgraph(Clip=GetVariable<Object>(name="ClickSound"), Volume=GetVariable<Object>(name="ClickVolume", fallback=1.0), Pitch=1.0) [Invoke]
+       Exit:
+        #58 SetVariable<Graph>(name="ClickStep", input=1)
+        #246 If(condition=IsVariableDefined<Object>(name="Trail").isDefined)
+         ifFalse:
+          #27 If(condition=IsVariableDefined<Object>(name="BlockClick").isDefined)
+           ifFalse:
+            #158 If(condition=GetVariable<Object>(name="MultiClick", fallback=false))
+             ifFalse:
+              #101 Cooldown(duration=0.5, unscaledTime=true)
+               becameReady:
+                #60 If(condition=IsVariableDefined<Object>(name="WhatToExecute").isDefined)
+                 ifTrue:
+                  #69 TriggerCustomEvent(name="Trigger", target=GetVariable<Object>(name="WhatToExecute"))
+             ifTrue:
+              #141 If(condition=IsVariableDefined<Object>(name="WhatToExecute").isDefined)
+               ifFalse:
+                #321 Cooldown(duration=0.3, unscaledTime=true)
+                 becameReady:
+                  #319 SetVariable<Graph>(name="Clicked", input=false)
+                  #311 SetVariable<Graph>(name="Hover", input=GetVariable<Graph>(name="MouseOver"))
+               ifTrue:
+                #121 TriggerCustomEvent(name="Trigger", target=GetVariable<Object>(name="WhatToExecute"))
+                -> goto #321
+           ifTrue:
+            #307 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=true)
+            -> goto #158
+         ifTrue:
+          #262 TriggerCustomEvent(name="StartTrail", target=GetVariable<Object>(name="Trail"))
+          -> goto #27
+ON #97 OnPointerExit(target=GetVariable<Object>(name="Clicker"))
+  #260 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #25 SetVariable<Graph>(name="Hover", input=false)
+    #174 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+     ifTrue:
+      #115 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText="", arg0=0.0)
+ON #137 OnPointerEnter(target=GetVariable<Object>(name="Clicker"))
+  #296 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #330 Subgraph(Clip=GetVariable<Object>(name="HoverSound"), Volume=GetVariable<Object>(name="HoverVolume", fallback=1.0), Pitch=1.0) [Invoke]
+     Exit:
+      #172 SetVariable<Graph>(name="Hover", input=true)
+      #152 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+       ifTrue:
+        #91 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText=GetVariable<Object>(name="Name"), arg0=0.0)
+ON #168 Update()
+  #252 SetVariable<Graph>(name="Scale", input=Inv:Mathf.Clamp(value=GenericSum(2=GetVariable<Graph>(name="ExtraScale"), 1=SelectUnit(condition=GetVariable<Graph>(name="Hover"), ifFalse=Subgraph(Float=-0.02).Output, ifTrue=Subgraph(Float=0.02).Output).selection, 0=GetVariable<Graph>(name="Scale")).sum, min=1.0, max=1.1))
+  #147 Set:RectTransform.localScale(target=GetVariable<Object>(name="Button"), input=Inv:Vector3..ctor(x=GetVariable<Graph>(name="Scale"), y=GetVariable<Graph>(name="Scale"), z=1.0))
+  #113 SetVariable<Graph>(name="ColorFade", input=Inv:Mathf.Clamp(value=GenericSum(0=GetVariable<Graph>(name="ColorFade"), 1=SelectUnit(ifFalse=Subgraph(Float=-0.2).Output, ifTrue=Subgraph(Float=0.2).Output, condition=GetVariable<Graph>(name="Hover")).selection).sum, min=0.0, max=1.0))
+  #254 If(condition=IsVariableDefined<Object>(name="Background").isDefined)
+   ifFalse:
+    #81 If(condition=IsVariableDefined<Object>(name="Guy").isDefined)
+     ifFalse:
+      #62 SwitchOnInteger(selector=GetVariable<Graph>(name="ClickStep"))
+       %1:
+        #242 SetVariable<Graph>(name="ExtraScale", input=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=GetVariable<Graph>(name="ExtraScale"), subtrahend=Subgraph(Float=0.04).Output).difference, min=-0.1, max=0.0))
+        #282 If(condition=LessOrEqual(b=-0.1, a=GetVariable<Graph>(name="ExtraScale")).comparison)
+         ifTrue:
+          #301 SetVariable<Graph>(name="ClickStep", input=2)
+       %2:
+        #294 SetVariable<Graph>(name="ExtraScale", input=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=0.04).Output, 0=GetVariable<Graph>(name="ExtraScale")).sum, min=-0.1, max=0.0))
+        #83 If(condition=GreaterOrEqual(b=0.0, a=GetVariable<Graph>(name="ExtraScale")).comparison)
+         ifTrue:
+          #218 SetVariable<Graph>(name="ClickStep", input=0)
+     ifTrue:
+      #95 SetVariable<Graph>(name="GuySize", input=Inv:Mathf.Clamp(value=GenericSum(0=GetVariable<Graph>(name="GuySize"), 1=SelectUnit(ifTrue=0.2, ifFalse=-0.2, condition=GetVariable<Graph>(name="Hover")).selection).sum, min=0.0, max=1.0))
+      #298 Set:RectTransform.localScale(target=GetVariable<Object>(name="Guy"), input=Inv:Vector3..ctor(x=1.0, y=GetVariable<Graph>(name="GuySize"), z=1.0))
+      -> goto #62
+   ifTrue:
+    #41 Set:Image.color(target=GetVariable<Object>(name="Background"), input=Inv:Color.Lerp(a=GetVariable<Object>(name="ButtonColor"), b=GetVariable<Object>(name="MouseoverColor"), t=GetVariable<Graph>(name="ColorFade")))
+    -> goto #81
+ON #292 OnEnable()
+  #290 SetVariable<Graph>(name="Hover", input=false)
+  #214 SetVariable<Graph>(name="Clicked", input=false)
+  #250 SetVariable<Graph>(name="Scale", input=1.0)
+  #170 SetVariable<Graph>(name="ExtraScale", input=0.0)
+  #288 SetVariable<Graph>(name="ColorFade", input=0.0)
+  #176 SetVariable<Graph>(name="GuySize", input=0.0)
+ON #336 OnPointerExit(target=GetVariable<Object>(name="Clicker"))
+  #317 SetVariable<Graph>(name="MouseOver", input=false)
+ON #338 OnPointerEnter(target=GetVariable<Object>(name="Clicker"))
+  #313 SetVariable<Graph>(name="MouseOver", input=true)
+refs: 0=FPS Value.asset, 1=FPS Value.asset, 2=FPS Value.asset, 3=FPS Value.asset, 4=FPS Value.asset, 5=Play System Sound.asset, 6=Play System Sound.asset, 7=FPS Value.asset
+
+=== Pause_MenuScroller
+graphvar Unpause = false
+ON #10 Update()
+  #119 SwitchOnInteger(selector=GetVariable<Object>(name="MoveDirection"))
+   %0:
+    #125 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #248 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #252 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.x(target=Get:RectTransform.localPosition()), subtrahend=Subgraph(Float=192.0).Output).difference, min=-1920.0, max=0.0), y=0.0, z=0.0))
+        #438 If(condition=LessOrEqual(b=-1920.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #16 SetVariable<Object>(name="MovingOut", input=false)
+          #72 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #385 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #453 SetVariable<Scene>(name="BlockClicks", input=false)
+          #175 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #200 If(condition=GetVariable<Graph>(name="Unpause"))
+           ifFalse:
+            #299 Inv:GameObject.SetActive(value=false)
+           ifTrue:
+            #440 SetVariable<Graph>(name="Unpause", input=false)
+            #271 TriggerCustomEvent(name="Close", target=GetVariable<Object>(name="Pause"))
+            -> goto #299
+     ifTrue:
+      #41 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=192.0).Output, 0=Get:Vector3.x(target=Get:RectTransform.localPosition())).sum, min=-1920.0, max=0.0), y=0.0, z=0.0))
+      #198 If(condition=GreaterOrEqual(b=0.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #470 SetVariable<Object>(name="MovingIn", input=false)
+   %1:
+    #267 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #257 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #153 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=192.0).Output, 0=Get:Vector3.x(target=Get:RectTransform.localPosition())).sum, min=0.0, max=1920.0), y=0.0, z=0.0))
+        #392 If(condition=GreaterOrEqual(b=1920.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #463 SetVariable<Object>(name="MovingOut", input=false)
+          #236 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #291 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #459 SetVariable<Scene>(name="BlockClicks", input=false)
+          #191 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #295 If(condition=GetVariable<Graph>(name="Unpause"))
+           ifFalse:
+            #358 Inv:GameObject.SetActive(value=false)
+           ifTrue:
+            #261 SetVariable<Graph>(name="Unpause", input=false)
+            #347 TriggerCustomEvent(name="Close", target=GetVariable<Object>(name="Pause"))
+            -> goto #358
+     ifTrue:
+      #465 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.x(target=Get:RectTransform.localPosition()), subtrahend=Subgraph(Float=192.0).Output).difference, min=0.0, max=1920.0), y=0.0, z=0.0))
+      #309 If(condition=LessOrEqual(b=0.0, a=Get:Vector3.x(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #95 SetVariable<Object>(name="MovingIn", input=false)
+   %2:
+    #246 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #109 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #127 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.y(target=Get:RectTransform.localPosition()), subtrahend=Subgraph(Float=108.0).Output).difference, min=-1080.0, max=0.0), z=0.0))
+        #322 If(condition=LessOrEqual(b=-1080.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #259 SetVariable<Object>(name="MovingOut", input=false)
+          #147 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #283 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #390 SetVariable<Scene>(name="BlockClicks", input=false)
+          #181 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #311 If(condition=GetVariable<Graph>(name="Unpause"))
+           ifFalse:
+            #163 Inv:GameObject.SetActive(value=false)
+           ifTrue:
+            #354 SetVariable<Graph>(name="Unpause", input=false)
+            #18 TriggerCustomEvent(name="Close", target=GetVariable<Object>(name="Pause"))
+            -> goto #163
+     ifTrue:
+      #351 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=108.0).Output, 0=Get:Vector3.y(target=Get:RectTransform.localPosition())).sum, min=-1080.0, max=0.0), z=0.0))
+      #211 If(condition=GreaterOrEqual(b=0.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #227 SetVariable<Object>(name="MovingIn", input=false)
+   %3:
+    #342 If(condition=GetVariable<Object>(name="MovingIn"))
+     ifFalse:
+      #362 If(condition=GetVariable<Object>(name="MovingOut"))
+       ifTrue:
+        #92 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSum(1=Subgraph(Float=108.0).Output, 0=Get:Vector3.y(target=Get:RectTransform.localPosition())).sum, min=0.0, max=1080.0), z=0.0))
+        #410 If(condition=GreaterOrEqual(b=1080.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+         ifTrue:
+          #332 SetVariable<Object>(name="MovingOut", input=false)
+          #263 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="NextMenu"), value=true)
+          #481 SetVariable<Object>(name="MovingIn", object=GetVariable<Scene>(name="NextMenu"), input=true)
+          #457 SetVariable<Scene>(name="BlockClicks", input=false)
+          #187 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+          #293 If(condition=GetVariable<Graph>(name="Unpause"))
+           ifFalse:
+            #285 Inv:GameObject.SetActive(value=false)
+           ifTrue:
+            #414 SetVariable<Graph>(name="Unpause", input=false)
+            #281 TriggerCustomEvent(name="Close", target=GetVariable<Object>(name="Pause"))
+            -> goto #285
+     ifTrue:
+      #78 Set:RectTransform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=Get:Vector3.y(target=Get:RectTransform.localPosition()), subtrahend=Subgraph(Float=108.0).Output).difference, min=0.0, max=1080.0), z=0.0))
+      #316 If(condition=LessOrEqual(b=0.0, a=Get:Vector3.y(target=Get:RectTransform.localPosition())).comparison)
+       ifTrue:
+        #324 SetVariable<Object>(name="MovingIn", input=false)
+ON #151 CustomEvent(name="Unpause")
+  #373 SetVariable<Graph>(name="Unpause", input=true)
+refs: 0=FPS Value.asset, 1=FPS Value.asset, 2=FPS Value.asset, 3=FPS Value.asset, 4=FPS Value.asset, 5=FPS Value.asset, 6=FPS Value.asset, 7=FPS Value.asset
+
+=== Pause_QuickTravelV2
+graphvar Hover = false
+graphvar Scale = 1.0
+graphvar Clicked = false
+graphvar ColorFade = 0.0
+graphvar MouseOver = false
+graphvar Pulse = 0.5
+graphvar PingPong = false
+graphvar SubColorStep = 0.0
+ON #44 Update()
+  #192 SetVariable<Graph>(name="Scale", input=Inv:Mathf.Clamp(value=GenericSum(1=SelectUnit(ifFalse=Subgraph(Float=-0.2).Output, ifTrue=Subgraph(Float=0.2).Output, condition=GetVariable<Graph>(name="Hover")).selection, 0=GetVariable<Graph>(name="Scale")).sum, min=1.0, max=2.0))
+  #131 Set:RectTransform.localScale(target=GetVariable<Object>(name="Dot"), input=Inv:Vector3..ctor(x=GetVariable<Graph>(name="Scale"), y=GetVariable<Graph>(name="Scale"), z=1.0))
+  #243 SetVariable<Graph>(name="SubColorStep", input=Inv:Mathf.Clamp(value=GenericSum(1=SelectUnit(ifFalse=Subgraph(Float=-0.2).Output, ifTrue=Subgraph(Float=0.2).Output, condition=GetVariable<Graph>(name="Hover")).selection, 0=GetVariable<Graph>(name="SubColorStep")).sum, min=0.0, max=1.0))
+  #48 SetVariable<Graph>(name="ColorFade", input=Inv:Mathf.Clamp(value=GenericSum(1=GetVariable<Graph>(name="Pulse"), 0=GetVariable<Graph>(name="SubColorStep")).sum, min=0.25, max=1.0))
+  #179 Set:Image.color(target=GetVariable<Object>(name="Dot"), input=Inv:Color.Lerp(a={r:1.0,g:1.0,b:1.0,a:0.0}, b={r:1.0,g:1.0,b:1.0,a:1.0}, t=GetVariable<Graph>(name="ColorFade")))
+  #136 If(condition=GetVariable<Graph>(name="PingPong"))
+   ifFalse:
+    #138 SetVariable<Graph>(name="Pulse", input=GenericSum(1=Subgraph(Float=0.02).Output, 0=GetVariable<Graph>(name="Pulse")).sum)
+    #124 If(condition=GreaterOrEqual(b=0.75, a=GetVariable<Graph>(name="Pulse")).comparison)
+     ifTrue:
+      #33 SetVariable<Graph>(name="PingPong", input=true)
+   ifTrue:
+    #52 SetVariable<Graph>(name="Pulse", input=GenericSubtract(minuend=GetVariable<Graph>(name="Pulse"), subtrahend=Subgraph(Float=0.02).Output).difference)
+    #98 If(condition=LessOrEqual(b=0.25, a=GetVariable<Graph>(name="Pulse")).comparison)
+     ifTrue:
+      #198 SetVariable<Graph>(name="PingPong", input=false)
+ON #76 OnPointerExit(target=GetVariable<Object>(name="Clicker"))
+  #188 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #66 SetVariable<Graph>(name="Hover", input=false)
+    #50 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+     ifTrue:
+      #68 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText="", arg0=0.0)
+ON #102 OnPointerEnter(target=GetVariable<Object>(name="Clicker"))
+  #72 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #202 Subgraph(Clip=GetVariable<Object>(name="HoverSound"), Volume=GetVariable<Object>(name="HoverVolume", fallback=1.0), Pitch=1.0) [Invoke]
+     Exit:
+      #35 SetVariable<Graph>(name="Hover", input=true)
+      #104 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+       ifTrue:
+        #245 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText=GetVariable<Object>(name="Name"), arg0=0.0)
+ON #144 OnButtonClick(target=GetVariable<Object>(name="Clicker"))
+  #169 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #200 SetVariable<Graph>(name="Clicked", input=true)
+    #88 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=true)
+    #211 Subgraph(Clip=GetVariable<Object>(name="ClickSound"), Volume=GetVariable<Object>(name="ClickVolume", fallback=1.0), Pitch=1.0) [Invoke]
+     Exit:
+      #205 If(condition=IsVariableDefined<Object>(name="Trail").isDefined)
+       ifFalse:
+        #19 SetVariable<Scene>(name="BlockClicks", input=true)
+        #253 SetVariable<Scene>(name="GoingToTeleport", input=true)
+        #239 SetVariable<Scene>(name="TeleportDestination", input=GetVariable<Object>(name="Destination"))
+        #257 SetVariable<Scene>(name="NextMenu", input=GetVariable<Object>(name="NextMenu"))
+        #259 Cooldown(duration=0.6, unscaledTime=true)
+         becameReady:
+          #261 SetVariable<Object>(name="MovingOut", object=GetVariable<Object>(name="MenuToClose"), input=true)
+          #194 TriggerCustomEvent(name="Unpause", target=GetVariable<Object>(name="MenuToClose"))
+       ifTrue:
+        #214 TriggerCustomEvent(name="StartTrail", target=GetVariable<Object>(name="Trail"))
+        -> goto #19
+ON #173 OnEnable()
+  #171 SetVariable<Graph>(name="Hover", input=false)
+  #120 SetVariable<Graph>(name="MouseOver", input=false)
+  #265 SetVariable<Graph>(name="Clicked", input=false)
+  #165 SetVariable<Graph>(name="Scale", input=1.0)
+  #190 SetVariable<Graph>(name="ColorFade", input=0.0)
+  #263 SetVariable<Graph>(name="PingPong", input=false)
+refs: 0=FPS Value.asset, 1=FPS Value.asset, 2=FPS Value.asset, 3=FPS Value.asset, 4=FPS Value.asset, 5=Play System Sound.asset, 6=Play System Sound.asset, 7=FPS Value.asset
+
+=== Pause_QuitGame
+ON #35 CustomEvent(name="Trigger")
+  #13 SetVariable<Application>(name="FadeIn", input=true)
+  #9 Cooldown(duration=0.75, unscaledTime=true)
+   becameReady:
+    #31 Cooldown(duration=0.4, unscaledTime=true)
+     becameReady:
+      #15 Cooldown(duration=0.1, unscaledTime=true)
+       becameReady:
+        #21 Set:Time.timeScale(input=1.0)
+        #17 Inv:SceneManager.LoadScene(sceneBuildIndex=1)
+     tick:
+      #28 Set:Image.color(target=GetVariable<Object>(name="Fader"), input=Inv:Color.Lerp(a={r:0.0,g:0.0,b:0.0,a:1.0}, b={r:0.0,g:0.0,b:0.0,a:0.0}, t=#31.remainingRatio))
+
+=== Pause_ToggleOutfit
+ON #9 CustomEvent(name="Trigger")
+  #45 If(condition=GetVariable<Scene>(name="Swimwear"))
+   ifFalse:
+    #43 SetVariable<Scene>(name="Swimwear", input=true)
+    #29 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="TextField"), sourceText=SelectUnit(condition=GetVariable<Scene>(name="Swimwear"), ifTrue=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Swimwear", "Badebekleidung", "Maillot de bain"]).item, ifFalse=GetListItem(index=GetVariable<Saved>(name="Language"), list=["Default", "Standard", "Défaut"]).item).selection, arg0=0.0)
+   ifTrue:
+    #41 SetVariable<Scene>(name="Swimwear", input=false)
+    -> goto #29
+ON #23 OnEnable()
+  -> goto #29
+ON #47 CustomEvent(name="Trigger")
+  #49 If(condition=GetVariable<Scene>(name="ChangeOutfit"))
+   ifFalse:
+    #57 SetVariable<Scene>(name="ChangeOutfit", input=true)
+   ifTrue:
+    #53 SetVariable<Scene>(name="ChangeOutfit", input=false)
+
+=== Pause_Unpause
+ON #9 CustomEvent(name="Trigger")
+  #23 If(condition=IsVariableDefined<Object>(name="NextMenu").isDefined)
+   ifFalse:
+    #15 SetVariable<Object>(name="MovingOut", object=GetVariable<Object>(name="MenuToClose"), input=true)
+    #21 TriggerCustomEvent(name="Unpause", target=GetVariable<Object>(name="MenuToClose"))
+   ifTrue:
+    #11 SetVariable<Scene>(name="NextMenu", input=GetVariable<Object>(name="NextMenu"))
+    -> goto #15
+
+=== Play 2D Sound
+UNREACHED #17 GraphOutput()
+UNREACHED #19 Inv:GameObject.Instantiate(original=0, position={x:0.0,y:0.0,z:0.0}, rotation={x:0.0,y:0.0,z:0.0,w:0.0})
+UNREACHED #27 SetVariable<Object>(name="Clip", object=#19.result, input=GraphInput().Clip)
+UNREACHED #29 SetVariable<Object>(name="Volume", object=#19.result, input=GraphInput().Volume)
+UNREACHED #31 SetVariable<Object>(name="Pitch", object=#19.result, input=GraphInput().Pitch)
+UNREACHED #33 SetVariable<Object>(name="BypassEffects", object=#19.result, input=GraphInput().Bypass Effects)
+refs: 0=2D Sound.prefab
+
+=== Play 3D Sound
+UNREACHED #21 SetVariable<Object>(name="MaxDistance", object=#37.result, input=GraphInput().Max Distance)
+UNREACHED #23 SetVariable<Object>(name="MinDistance", object=#37.result, input=GraphInput().Min Distance)
+UNREACHED #25 SetVariable<Object>(name="BypassEffects", object=#37.result, input=GraphInput().Bypass Effects)
+UNREACHED #27 SetVariable<Object>(name="Pitch", object=#37.result, input=GraphInput().Pitch)
+UNREACHED #29 SetVariable<Object>(name="Volume", object=#37.result, input=GraphInput().Volume)
+UNREACHED #31 SetVariable<Object>(name="DopplerLevel", object=#37.result, input=GraphInput().Doppler Level)
+UNREACHED #37 Inv:GameObject.Instantiate(original=0, position=GraphInput().Position, rotation={x:0.0,y:0.0,z:0.0,w:0.0})
+UNREACHED #41 GraphOutput()
+UNREACHED #43 SetVariable<Object>(name="Clip", object=#37.result, input=GraphInput().Clip)
+refs: 0=3D Sound.prefab
+
+=== Play System Sound
+UNREACHED #16 GraphOutput()
+UNREACHED #18 Inv:GameObject.Instantiate(original=0, position={x:0.0,y:0.0,z:0.0}, rotation={x:0.0,y:0.0,z:0.0,w:0.0})
+UNREACHED #26 SetVariable<Object>(name="Clip", object=#18.result, input=GraphInput().Clip)
+UNREACHED #28 SetVariable<Object>(name="Volume", object=#18.result, input=GraphInput().Volume)
+UNREACHED #30 SetVariable<Object>(name="Pitch", object=#18.result, input=GraphInput().Pitch)
+refs: 0=System Sound.prefab
+
+=== PlayMusicWithLoop
+graphvar CheckStart = false
+ON #10 Start() COROUTINE
+  #58 Set:AudioListener.volume(input=GetVariable<Saved>(name="GameVolume"))
+  #50 SetVariable<Application>(name="AudioBugBypass", input=0)
+  #54 If(condition=GetVariable<Saved>(name="AllowMusic"))
+   ifTrue:
+    #12 SetVariable<Graph>(name="CheckStart", input=true)
+    #42 Inv:AudioSource.Play()
+    #56 WaitUntilUnit(condition=And(a=Get:AudioSource.isPlaying(), b=GreaterOrEqual(b=GetVariable<Object>(name="LoopEnd"), a=Get:AudioSource.time()).comparison))
+    #30 Set:AudioSource.time(input=GetVariable<Object>(name="LoopStart"))
+    #26 TriggerCustomEvent(name="Loop")
+ON #22 CustomEvent(name="CheckStart") COROUTINE
+  #20 If(condition=GetVariable<Graph>(name="CheckStart"))
+   ifFalse:
+    #16 SetVariable<Graph>(name="CheckStart", input=true)
+    -> goto #56
+ON #40 CustomEvent(name="Loop") COROUTINE
+  -> goto #56
+
+=== RunningSmoke
+graphvar CollisionCheck = 0
+graphvar Submerge = false
+ON #82 OnTriggerExit()
+  #100 Inv:GameObject.CompareTag(target=#82.collider, tag="Water")
+  #106 If(condition=#100.result)
+   ifTrue:
+    #108 SetVariable<Graph>(name="CollisionCheck", input=ScalarSubtract(minuend=GetVariable<Graph>(name="CollisionCheck"), subtrahend=1.0).difference)
+    #88 If(condition=Greater(b=0.0, a=GetVariable<Graph>(name="CollisionCheck")).comparison)
+     ifFalse:
+      #112 SetVariable<Graph>(name="Submerge", input=false)
+     ifTrue:
+      #110 SetVariable<Graph>(name="Submerge", input=true)
+ON #84 OnTriggerEnter()
+  #11 Inv:GameObject.CompareTag(target=#84.collider, tag="Water")
+  #104 If(condition=#11.result)
+   ifTrue:
+    #98 SetVariable<Graph>(name="CollisionCheck", input=ScalarSum(1=1.0, 0=GetVariable<Graph>(name="CollisionCheck")).sum)
+    -> goto #88
+ON #118 CustomEvent(target=GetVariable<Object>(name="Footstepper"), name="Step")
+  #122 If(condition=GetVariable<Object>(name="ForWater"))
+   ifFalse:
+    #78 If(condition=GetVariable<Graph>(name="Submerge"))
+     ifFalse:
+      #41 If(condition=And(b=And(b=And(b=And(b=Inv:ExplorerInput.GetButton(buttonName="Run"), a=GreaterOrEqual(b=0.5, a=GenericSum(1=ScalarAbsolute(input=Inv:ExplorerInput.GetAxis(axisName="Vertical")), 0=ScalarAbsolute(input=Inv:ExplorerInput.GetAxis(axisName="Horizontal"))).sum).comparison), a=GetVariable<Object>(name="CanJump", object=GetVariable<Object>(name="Host"))), a=Less(b=1.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison), a=Greater(b=5.5, a=GenericSum(0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison))
+       ifTrue:
+        #66 Inv:ParticleSystem.Emit(count=1)
+   ifTrue:
+    #76 If(condition=GetVariable<Graph>(name="Submerge"))
+     ifTrue:
+      -> goto #41
+
+=== SelectMiiAndGo
+ON #50 CustomEvent(name="Trigger")
+  #34 SetVariable<Application>(name="ChosenMii", input=GetVariable<Object>(name="DesiredCharacter"))
+  #9 Cooldown(duration=0.75, unscaledTime=false)
+   becameReady:
+    #46 Cooldown(duration=0.4, unscaledTime=false)
+     becameReady:
+      #18 Cooldown(duration=0.4, unscaledTime=false)
+       becameReady:
+        #20 Inv:GameObject.SetActive(target=GetVariable<Object>(name="LoadingText"), value=true)
+        #24 Inv:SceneManager.LoadScene(sceneBuildIndex=2)
+     tick:
+      #43 Set:Image.color(target=GetVariable<Object>(name="Fader"), input=Inv:Color.Lerp(a={r:0.0,g:0.0,b:0.0,a:1.0}, b={r:0.0,g:0.0,b:0.0,a:0.0}, t=#46.remainingRatio))
+      #36 Set:AudioSource.volume(target=GetVariable<Object>(name="Music"), input=#46.remainingRatio)
+      #15 Set:AudioSource.volume(target=GetVariable<Object>(name="AmbientSound"), input=ScalarMultiply(b=0.3, a=#46.remainingRatio).product)
+
+=== SliderZoom
+graphvar Hover = false
+graphvar Scale = 1.0
+ON #21 OnEnable()
+  #34 SetVariable<Graph>(name="Hover", input=false)
+  #32 SetVariable<Graph>(name="Scale", input=1.0)
+ON #26 OnPointerExit()
+  #70 SetVariable<Graph>(name="Hover", input=false)
+ON #40 OnPointerEnter()
+  #15 SetVariable<Graph>(name="Hover", input=true)
+  #66 If(condition=Inv:ExplorerInput.GetMouseButton(button=0))
+   ifFalse:
+    #23 Subgraph(Clip=GetVariable<Object>(name="HoverSound"), Volume=GetVariable<Object>(name="HoverVolume", fallback=1.0), Pitch=1.0, Bypass Effects=true) [Invoke]
+ON #46 FixedUpdate()
+  #54 SetVariable<Graph>(name="Scale", input=Inv:Mathf.Clamp(value=GenericSum(0=GetVariable<Graph>(name="Scale"), 1=SelectUnit(ifFalse=-0.1, condition=GetVariable<Graph>(name="Hover"), ifTrue=0.1).selection).sum, min=1.0, max=1.5))
+  #72 Set:RectTransform.localScale(target=GetVariable<Object>(name="Button"), input=Inv:Vector3..ctor(x=GetVariable<Graph>(name="Scale"), y=GetVariable<Graph>(name="Scale"), z=1.0))
+refs: 0=Play 2D Sound.asset
+
+=== Splasher
+graphvar CollisionCheck = 0
+graphvar Wetness = false
+ON #35 OnTriggerEnter()
+  #11 Inv:GameObject.CompareTag(target=#35.collider, tag="Water")
+  #31 If(condition=#11.result)
+   ifTrue:
+    #17 SetVariable<Graph>(name="CollisionCheck", input=ScalarSum(1=1.0, 0=GetVariable<Graph>(name="CollisionCheck")).sum)
+    #27 If(condition=Greater(b=0.0, a=GetVariable<Graph>(name="CollisionCheck")).comparison)
+     ifTrue:
+      #15 If(condition=LessOrEqual(b=-8.0, a=Get:Vector3.y(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))).comparison)
+       ifTrue:
+        #60 If(condition=GetVariable<Graph>(name="Wetness"))
+         ifFalse:
+          #62 Inv:GameObject.Instantiate(original=GetVariable<Object>(name="BigSplash"), position=Get:Transform.position(), rotation={x:0.0,y:0.0,z:0.0,w:0.0})
+          #66 SetVariable<Graph>(name="Wetness", input=true)
+          #74 Cooldown(duration=1.0, unscaledTime=false)
+           becameReady:
+            #76 SetVariable<Graph>(name="Wetness", input=false)
+ON #37 OnTriggerExit()
+  #39 Inv:GameObject.CompareTag(target=#37.collider, tag="Water")
+  #23 If(condition=#39.result)
+   ifTrue:
+    #21 SetVariable<Graph>(name="CollisionCheck", input=ScalarSubtract(minuend=GetVariable<Graph>(name="CollisionCheck"), subtrahend=1.0).difference)
+    -> goto #27
+
+=== Sun
+graphvar Obscure = false
+ON #10 Update()
+  #94 If(condition=GetVariable<Saved>(name="AllowLensFlare"))
+   ifTrue:
+    #52 Set:Transform.position(input=Get:Transform.position(target=Get:Camera.main()))
+    #88 Inv:Physics.Raycast(origin=Get:Transform.position(target=GetVariable<Object>(name="Checker")), direction=Get:Transform.forward(target=GetVariable<Object>(name="Checker")), maxDistance=Vector3Distance(b=Get:Transform.position(target=GetVariable<Object>(name="Offset")), a=Get:Transform.position(target=GetVariable<Object>(name="Checker"))).distance, layerMask={value:213})
+    #44 Inv:GameObject.SetActive(target=GetVariable<Object>(name="LensFlare"), value=Negate(input=#88.result))
+    #40 If(condition=GetVariable<Scene>(name="Paused", fallback=false))
+     ifFalse:
+      #37 Set:ScaleLensFlare.desiredSize(target=GetVariable<Object>(name="LensFlare"), input=SelectUnit(condition=And(b=Inv:ExplorerInput.GetButton(buttonName="Fire3"), a=GetVariable<Scene>(name="FirstPerson", fallback=false)), ifTrue=4.0, ifFalse=1.0).selection)
+ON #67 Start()
+  #78 Inv:GameObject.SetActive(target=GetVariable<Object>(name="LensFlare"), value=GetVariable<Saved>(name="AllowLensFlare"))
+
+=== SystemSound
+ON #9 Start()
+  #67 If(condition=IsVariableDefined<Object>(name="Clip").isDefined)
+   ifFalse:
+    #62 Cooldown(duration=0.1, unscaledTime=true)
+     becameReady:
+      #39 Inv:GameObject.Destroy(obj=This().self)
+   ifTrue:
+    #36 Set:AudioSource.clip(input=GetVariable<Object>(name="Clip"))
+    #88 Set:AudioSource.volume(input=GetVariable<Object>(name="Volume", fallback=1.0))
+    #43 Set:AudioSource.pitch(input=GetVariable<Object>(name="Pitch", fallback=1.0))
+    #71 Set:AudioSource.bypassEffects(input=true)
+    #64 Set:AudioSource.bypassReverbZones(input=true)
+    #13 Set:AudioSource.bypassListenerEffects(input=true)
+    #74 Set:AudioSource.ignoreListenerPause(input=true)
+    #50 Inv:AudioSource.Play()
+    #48 Cooldown(duration=ScalarSum(1=0.25, 0=GenericDivide(divisor=Inv:Mathf.Clamp(value=ScalarAbsolute(input=Get:AudioSource.pitch()), min=0.01, max=3.0), dividend=Get:AudioClip.length(target=Get:AudioSource.clip())).quotient).sum, unscaledTime=true)
+     becameReady:
+      #22 Inv:GameObject.Destroy(obj=This().self)
+
+=== ThirdPersonCamera
+graphvar Toggled = false
+ON #10 CustomEvent(target=GetVariable<Object>(name="Host"), name="Defeat")
+  #50 Inv:GameObject.SetActive(target=GetVariable<Object>(name="FirstPerson"), value=false)
+  #85 Inv:GameObject.SetActive(target=GetVariable<Object>(name="ThirdPerson"), value=true)
+  #40 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Crosshair"), value=false)
+  #69 Set:Camera.cullingMask(target=Get:Camera.main(), input=-1)
+  #58 SetVariable<Scene>(name="FirstPerson", input=false)
+  #32 SetVariable<Graph>(name="Toggled", input=false)
+  #23 Set:AudioSource.clip(input=GetVariable<Object>(name="ThirdPersonSound"))
+  #17 Inv:AudioSource.Play()
+ON #91 OnGameButton(buttonName="Fire2", action="Down")
+  #36 If(condition=GetVariable<Scene>(name="Paused"))
+   ifFalse:
+    #83 If(condition=GetVariable<Graph>(name="Toggled"))
+     ifFalse:
+      #62 Inv:GameObject.SetActive(target=GetVariable<Object>(name="FirstPerson"), value=true)
+      #79 Inv:GameObject.SetActive(target=GetVariable<Object>(name="ThirdPerson"), value=false)
+      #44 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Crosshair"), value=true)
+      #76 Set:Camera.cullingMask(target=Get:Camera.main(), input=119)
+      #26 SetVariable<Scene>(name="FirstPerson", input=true)
+      #54 SetVariable<Graph>(name="Toggled", input=true)
+      #14 Set:AudioSource.clip(input=GetVariable<Object>(name="FirstPersonSound"))
+      -> goto #17
+     ifTrue:
+      -> goto #50
+
+=== ToggleBloom
+ON #9 Start()
+  #13 If(condition=GetVariable<Saved>(name="AllowBloom"))
+   ifFalse:
+    #29 Inv:GameObject.SetActive(target=GetVariable<Object>(name="WithBloom"), value=false)
+    #33 Inv:GameObject.SetActive(target=GetVariable<Object>(name="WithoutBloom"), value=true)
+   ifTrue:
+    #17 Inv:GameObject.SetActive(target=GetVariable<Object>(name="WithBloom"), value=true)
+    #21 Inv:GameObject.SetActive(target=GetVariable<Object>(name="WithoutBloom"), value=false)
+ON #11 CustomEvent(name="Update")
+  -> goto #13
+
+=== ToggleObjects
+ON #9 Start()
+  #11 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Content"), value=GetVariable<Saved>(name=GetVariable<Object>(name="WhatToCheck")))
+
+=== TogglePause
+ON #9 OnGameButton(buttonName="Cancel", action="Down")
+  #136 If(condition=GetVariable<Scene>(name="CanPause"))
+   ifTrue:
+    #138 If(condition=GetVariable<Object>(name="PauseCooldown"))
+     ifFalse:
+      #39 If(condition=GetVariable<Scene>(name="Paused"))
+       ifFalse:
+        #49 Set:AudioListener.pause(input=true)
+        #54 Set:Time.timeScale(input=0.0)
+        #103 SetVariable<Scene>(name="Paused", input=true)
+        #19 Subgraph(Clip=1, Volume=1.0, Pitch=1.0) [Invoke]
+         Exit:
+          #91 SetVariable<Scene>(name="NextMenu", input=GetVariable<Object>(name="MainMenu"))
+          #30 Set:RectTransform.localPosition(target=GetVariable<Object>(name="MainMenu"), input={x:0.0,y:-1080.0,z:0.0})
+          #35 Inv:GameObject.SetActive(target=GetVariable<Object>(name="MainMenu"), value=true)
+          #100 Set:RectTransform.localPosition(target=GetVariable<Object>(name="QuickTravelMenu"), input={x:1920.0,y:0.0,z:0.0})
+          #61 Inv:GameObject.SetActive(target=GetVariable<Object>(name="QuickTravelMenu"), value=false)
+          #126 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Pause"), value=true)
+          #80 Set:Cursor.lockState(input="None")
+          #113 SetVariable<Scene>(name="ChangeOutfit", input=false)
+          #89 SetVariable<Scene>(name="GoingToTeleport", input=false)
+          #132 SetVariable<Object>(name="PauseCooldown", input=true)
+ON #28 Start()
+  #26 SetVariable<Application>(name="AudioBugBypass", input=SelectUnit(ifFalse=2500, ifTrue=5000, condition=Equal(b=30, a=GetVariable<Saved>(name="DesiredFPS")).equal).selection)
+ON #83 CustomEvent(name="Close")
+  #117 Set:AudioListener.pause(input=false)
+  #77 Set:Time.timeScale(input=1.0)
+  #65 SetVariable<Scene>(name="Paused", input=false)
+  #109 Inv:GameObject.SetActive(target=GetVariable<Object>(name="Pause"), value=false)
+  #67 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=false)
+  #95 Set:Cursor.lockState(input="Locked")
+  #115 TriggerCustomEvent(name="DressUp", target=GetVariable<Scene>(name="Dresser"))
+  #13 If(condition=GetVariable<Scene>(name="GoingToTeleport"))
+   ifTrue:
+    #17 TriggerCustomEvent(name="Teleport", target=GetVariable<Scene>(name="Player"), argument_0=GetVariable<Scene>(name="TeleportDestination"))
+ON #124 CustomEvent(name="Close")
+  #140 Cooldown(duration=0.3, unscaledTime=false)
+   becameReady:
+    #93 SetVariable<Object>(name="PauseCooldown", input=false)
+refs: 0=Play System Sound.asset, 1=IN.ogg
+
+=== UI_Button
+graphvar Hover = false
+graphvar Scale = 1.0
+graphvar ExtraScale = 0.0
+graphvar ClickStep = 0
+graphvar Clicked = false
+graphvar ColorFade = 0.0
+graphvar GuySize = 0.0
+graphvar MouseOver = false
+ON #17 OnButtonClick(target=GetVariable<Object>(name="Clicker"))
+  #146 If(condition=GetVariable<Object>(name="Clickable", fallback=false))
+   ifTrue:
+    #47 If(condition=GetVariable<Graph>(name="Clicked"))
+     ifFalse:
+      #192 SetVariable<Graph>(name="Clicked", input=true)
+      #105 Subgraph(Clip=GetVariable<Object>(name="ClickSound"), Volume=GetVariable<Object>(name="ClickVolume", fallback=1.0), Pitch=1.0) [Invoke]
+       Exit:
+        #188 SetVariable<Graph>(name="ClickStep", input=1)
+        #91 If(condition=IsVariableDefined<Object>(name="Trail").isDefined)
+         ifFalse:
+          #211 If(condition=IsVariableDefined<Object>(name="BlockClick").isDefined)
+           ifFalse:
+            #285 If(condition=GetVariable<Object>(name="MultiClick", fallback=false))
+             ifFalse:
+              #262 Cooldown(duration=0.5, unscaledTime=true)
+               becameReady:
+                #258 If(condition=IsVariableDefined<Object>(name="WhatToExecute").isDefined)
+                 ifTrue:
+                  #273 TriggerCustomEvent(name="Trigger", target=GetVariable<Object>(name="WhatToExecute"))
+             ifTrue:
+              #355 If(condition=IsVariableDefined<Object>(name="WhatToExecute").isDefined)
+               ifFalse:
+                #125 Cooldown(duration=0.3, unscaledTime=true)
+                 becameReady:
+                  #113 SetVariable<Graph>(name="Clicked", input=false)
+                  #119 SetVariable<Graph>(name="Hover", input=GetVariable<Graph>(name="MouseOver"))
+               ifTrue:
+                #311 TriggerCustomEvent(name="Trigger", target=GetVariable<Object>(name="WhatToExecute"))
+                -> goto #125
+           ifTrue:
+            #182 Inv:GameObject.SetActive(target=GetVariable<Scene>(name="ClickBlocker"), value=true)
+            -> goto #285
+         ifTrue:
+          #61 TriggerCustomEvent(name="StartTrail", target=GetVariable<Object>(name="Trail"))
+          -> goto #211
+ON #49 OnPointerEnter(target=GetVariable<Object>(name="Clicker"))
+  #111 SetVariable<Graph>(name="MouseOver", input=true)
+ON #87 OnEnable()
+  #99 SetVariable<Graph>(name="Hover", input=false)
+  #75 SetVariable<Graph>(name="Clicked", input=false)
+  #33 SetVariable<Graph>(name="Scale", input=1.0)
+  #59 SetVariable<Graph>(name="ExtraScale", input=0.0)
+  #123 SetVariable<Graph>(name="ColorFade", input=0.0)
+  #297 SetVariable<Graph>(name="GuySize", input=0.0)
+ON #141 OnPointerExit(target=GetVariable<Object>(name="Clicker"))
+  #117 SetVariable<Graph>(name="MouseOver", input=false)
+ON #166 FixedUpdate()
+  #35 SetVariable<Graph>(name="Scale", input=Inv:Mathf.Clamp(value=GenericSum(1=SelectUnit(ifFalse=-0.02, condition=GetVariable<Graph>(name="Hover"), ifTrue=0.02).selection, 0=GetVariable<Graph>(name="Scale"), 2=GetVariable<Graph>(name="ExtraScale")).sum, min=1.0, max=1.1))
+  #268 Set:RectTransform.localScale(target=GetVariable<Object>(name="Button"), input=Inv:Vector3..ctor(x=GetVariable<Graph>(name="Scale"), y=GetVariable<Graph>(name="Scale"), z=1.0))
+  #335 SetVariable<Graph>(name="ColorFade", input=Inv:Mathf.Clamp(value=GenericSum(0=GetVariable<Graph>(name="ColorFade"), 1=SelectUnit(condition=GetVariable<Graph>(name="Hover"), ifFalse=-0.2, ifTrue=0.2).selection).sum, min=0.0, max=1.0))
+  #37 If(condition=IsVariableDefined<Object>(name="Background").isDefined)
+   ifFalse:
+    #197 If(condition=IsVariableDefined<Object>(name="Guy").isDefined)
+     ifFalse:
+      #194 SwitchOnInteger(selector=GetVariable<Graph>(name="ClickStep"))
+       %1:
+        #162 SetVariable<Graph>(name="ExtraScale", input=Inv:Mathf.Clamp(value=ScalarSubtract(minuend=GetVariable<Graph>(name="ExtraScale"), subtrahend=0.04).difference, min=-0.1, max=0.0))
+        #150 If(condition=LessOrEqual(b=-0.1, a=GetVariable<Graph>(name="ExtraScale")).comparison)
+         ifTrue:
+          #289 SetVariable<Graph>(name="ClickStep", input=2)
+       %2:
+        #148 SetVariable<Graph>(name="ExtraScale", input=Inv:Mathf.Clamp(value=ScalarSum(1=0.04, 0=GetVariable<Graph>(name="ExtraScale")).sum, min=-0.1, max=0.0))
+        #256 If(condition=GreaterOrEqual(b=0.0, a=GetVariable<Graph>(name="ExtraScale")).comparison)
+         ifTrue:
+          #79 SetVariable<Graph>(name="ClickStep", input=0)
+     ifTrue:
+      #190 SetVariable<Graph>(name="GuySize", input=Inv:Mathf.Clamp(value=GenericSum(1=SelectUnit(condition=GetVariable<Graph>(name="Hover"), ifFalse=-0.2, ifTrue=0.2).selection, 0=GetVariable<Graph>(name="GuySize")).sum, min=0.0, max=1.0))
+      #143 Set:RectTransform.localScale(target=GetVariable<Object>(name="Guy"), input=Inv:Vector3..ctor(x=1.0, y=GetVariable<Graph>(name="GuySize"), z=1.0))
+      -> goto #194
+   ifTrue:
+    #253 Set:Image.color(target=GetVariable<Object>(name="Background"), input=Inv:Color.Lerp(a=GetVariable<Object>(name="ButtonColor"), b=GetVariable<Object>(name="MouseoverColor"), t=GetVariable<Graph>(name="ColorFade")))
+    -> goto #197
+ON #225 OnPointerExit(target=GetVariable<Object>(name="Clicker"))
+  #27 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #231 SetVariable<Graph>(name="Hover", input=false)
+    #303 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+     ifFalse:
+      #133 If(condition=IsVariableDefined<Object>(name="NameMulti").isDefined)
+       ifTrue:
+        #127 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText="", arg0=0.0)
+     ifTrue:
+      #337 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText="", arg0=0.0)
+ON #323 OnPointerEnter(target=GetVariable<Object>(name="Clicker"))
+  #101 If(condition=GetVariable<Graph>(name="Clicked"))
+   ifFalse:
+    #108 Subgraph(Clip=GetVariable<Object>(name="HoverSound"), Volume=GetVariable<Object>(name="HoverVolume", fallback=1.0), Pitch=1.0) [Invoke]
+     Exit:
+      #283 SetVariable<Graph>(name="Hover", input=true)
+      #271 If(condition=IsVariableDefined<Object>(name="Name").isDefined)
+       ifFalse:
+        #341 If(condition=IsVariableDefined<Object>(name="NameMulti").isDefined)
+         ifTrue:
+          #343 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText=GetListItem(index=GetVariable<Saved>(name="Language"), list=GetVariable<Object>(name="NameMulti")).item, arg0=0.0)
+       ifTrue:
+        #249 Inv:TMP_Text.SetText(target=GetVariable<Object>(name="NamePlate"), sourceText=GetVariable<Object>(name="Name"), arg0=0.0)
+refs: 0=Play System Sound.asset, 1=Play System Sound.asset
+
+=== UI_ButtonTrail
+graphvar Started = false
+graphvar Progress = 0.0
+ON #72 CustomEvent(name="StartTrail")
+  #61 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.3764706})
+  #28 Set:RectTransform.localScale(input={x:1.1,y:1.1,z:1.0})
+  #88 SetVariable<Graph>(name="Started", input=true)
+ON #92 FixedUpdate()
+  #74 If(condition=GetVariable<Graph>(name="Started"))
+   ifTrue:
+    #105 If(condition=Less(b=0.5, a=GetVariable<Graph>(name="Progress")).comparison)
+     ifFalse:
+      #103 SetVariable<Graph>(name="Started", input=false)
+      #25 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.0})
+      #112 SetVariable<Graph>(name="Progress", input=0.0)
+     ifTrue:
+      #23 SetVariable<Graph>(name="Progress", input=Inv:Mathf.Clamp(value=ScalarSum(1=0.025, 0=GetVariable<Graph>(name="Progress")).sum, min=0.0, max=0.5))
+      #109 Set:RectTransform.localScale(input=Inv:Vector3..ctor(x=ScalarSum(1=1.1, 0=ScalarMultiply(b=GetVariable<Object>(name="Multiplier", fallback=0.6), a=GetVariable<Graph>(name="Progress")).product).sum, y=ScalarSum(1=1.1, 0=ScalarMultiply(b=GetVariable<Object>(name="Multiplier", fallback=0.6), a=GetVariable<Graph>(name="Progress")).product).sum, z=1.0))
+      #31 Set:Image.color(input=Inv:Color.Lerp(a={r:1.0,g:1.0,b:1.0,a:0.3764706}, b={r:1.0,g:1.0,b:1.0,a:0.0}, t=ScalarMultiply(b=2.0, a=GetVariable<Graph>(name="Progress")).product))
+      #44 If(condition=IsVariableDefined<Object>(name="Rotation").isDefined)
+       ifTrue:
+        #48 Set:RectTransform.localRotation(input=Inv:Quaternion.Euler(x=0.0, y=0.0, z=ScalarLerp(a=0.0, b=GetVariable<Object>(name="Rotation"), t=ScalarMultiply(b=2.0, a=GetVariable<Graph>(name="Progress")).product).interpolation))
+ON #114 OnEnable()
+  #19 SetVariable<Graph>(name="Started", input=false)
+  #98 Set:Image.color(input={r:1.0,g:1.0,b:1.0,a:0.0})
+  #101 SetVariable<Graph>(name="Progress", input=0.0)
+
+=== UI_FadeIn
+ON #9 Start()
+  #20 Cooldown(duration=0.6, unscaledTime=false)
+   becameReady:
+    #26 ForEach(collection=GetVariable<Object>(name="PlayDelayed"))
+     body:
+      #30 Inv:AudioSource.Play(target=#26.currentItem)
+     exit:
+      #11 Cooldown(duration=0.4, unscaledTime=false)
+       becameReady:
+        #22 SetVariable<Scene>(name="CanPause", input=true)
+       tick:
+        #13 Set:Image.color(input=Inv:Color.Lerp(a={r:0.0,g:0.0,b:0.0,a:0.0}, b={r:0.0,g:0.0,b:0.0,a:1.0}, t=#11.remainingRatio))
+
+=== UI_FadeIn2
+ON #9 Start()
+  #31 If(condition=GetVariable<Application>(name="FadeIn"))
+   ifTrue:
+    #26 Set:Image.color(input={r:0.0,g:0.0,b:0.0,a:1.0})
+    #22 Cooldown(duration=0.2, unscaledTime=false)
+     becameReady:
+      #11 Cooldown(duration=0.4, unscaledTime=false)
+       becameReady:
+        #29 SetVariable<Application>(name="FadeIn", input=false)
+       tick:
+        #13 Set:Image.color(input=Inv:Color.Lerp(a={r:0.0,g:0.0,b:0.0,a:0.0}, b={r:0.0,g:0.0,b:0.0,a:1.0}, t=#11.remainingRatio))
+
+=== UI_Toggler
+ON #9 OnGameKey(key=GetVariable<Object>(name="Key"), action="Down")
+  #15 If(condition=GetVariable<Scene>(name="Paused", fallback=false))
+   ifFalse:
+    #31 Inv:GameObject.SetActive(target=GetVariable<Object>(name="WhatToToggle"), value=SelectUnit(ifFalse=true, ifTrue=false, condition=Get:GameObject.activeSelf(target=GetVariable<Object>(name="WhatToToggle"))).selection)
+    #21 Subgraph(Clip=1, Volume=1.0, Pitch=1.0) [Invoke]
+refs: 0=Play System Sound.asset, 1=01.ogg
+
+=== UnderwaterMute
+ON #9 CustomEvent(target=Get:Camera.main(), name="Submerge")
+  #16 Set:AudioSource.mute(input=Negate(input=GetVariable<Object>(name="Reverse", fallback=false)))
+ON #14 CustomEvent(target=Get:Camera.main(), name="Reemerge")
+  #25 Set:AudioSource.mute(input=GetVariable<Object>(name="Reverse", fallback=false))
+
+=== UnityPauseMenuBugKiller
+graphvar MouseOver = true
+ON #10 Update()
+  #76 If(condition=And(a=Greater(b=GenericSum(0=GenericSum(0=Get:Vector3.x(target=Get:RectTransform.localPosition(target=GetVariable<Object>(name="Button"))), 1=Get:Vector2.x(target=GetVariable<Object>(name="Offset", fallback={x:0.0,y:0.0}))).sum, 1=Get:Rect.xMin(target=Get:RectTransform.rect())).sum, a=Get:Vector3.x(target=Get:RectTransform.localPosition(target=GetVariable<Scene>(name="Cursor")))).comparison, b=And(a=Less(b=GenericSum(0=GenericSum(0=Get:Vector3.x(target=Get:RectTransform.localPosition(target=GetVariable<Object>(name="Button"))), 1=Get:Vector2.x(target=GetVariable<Object>(name="Offset", fallback={x:0.0,y:0.0}))).sum, 1=Get:Rect.xMax(target=Get:RectTransform.rect())).sum, a=Get:Vector3.x(target=Get:RectTransform.localPosition(target=GetVariable<Scene>(name="Cursor")))).comparison, b=And(b=Less(b=GenericSum(1=Get:Rect.yMax(target=Get:RectTransform.rect()), 0=GenericSum(0=Get:Vector3.y(target=Get:RectTransform.localPosition(target=GetVariable<Object>(name="Button"))), 1=Get:Vector2.y(target=GetVariable<Object>(name="Offset", fallback={x:0.0,y:0.0}))).sum).sum, a=Get:Vector3.y(target=Get:RectTransform.localPosition(target=GetVariable<Scene>(name="Cursor")))).comparison, a=Greater(b=GenericSum(0=GenericSum(0=Get:Vector3.y(target=Get:RectTransform.localPosition(target=GetVariable<Object>(name="Button"))), 1=Get:Vector2.y(target=GetVariable<Object>(name="Offset", fallback={x:0.0,y:0.0}))).sum, 1=Get:Rect.yMin(target=Get:RectTransform.rect())).sum, a=Get:Vector3.y(target=Get:RectTransform.localPosition(target=GetVariable<Scene>(name="Cursor")))).comparison))))
+   ifFalse:
+    #109 If(condition=GetVariable<Graph>(name="MouseOver"))
+     ifTrue:
+      #21 SetVariable<Graph>(name="MouseOver", input=false)
+      #114 TriggerCustomEvent(name="MouseExit", target=GetVariable<Object>(name="Button"))
+   ifTrue:
+    #105 If(condition=GetVariable<Graph>(name="MouseOver"))
+     ifFalse:
+      #34 SetVariable<Graph>(name="MouseOver", input=true)
+      #27 TriggerCustomEvent(name="MouseEnter", target=GetVariable<Object>(name="Button"))
+
+=== WaterFlow
+ON #17 OnTriggerStay()
+  #13 Inv:GameObject.CompareTag(target=#17.collider, tag="Player")
+  #11 If(condition=#13.result)
+   ifTrue:
+    #9 If(condition=GreaterOrEqual(b=2.0, a=GetVariable<Object>(name="WaterLevel", object=#17.collider)).comparison)
+     ifTrue:
+      #21 Inv:CharacterController.Move(target=#17.collider, motion=GetVariable<Object>(name="Force"))
+
+=== WaterWake
+ON #9 Start()
+  #73 If(condition=And(a=Greater(b=1.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison, b=Less(b=3.0, a=GetVariable<Object>(name="WaterLevel", object=GetVariable<Object>(name="Host"))).comparison))
+   ifFalse:
+    #32 Cooldown(duration=SelectUnit(ifFalse=Inv:Random.Range(minInclusive=0.9, maxInclusive=1.3), condition=Greater(b=2.0, a=GenericSum(0=ScalarAbsolute(input=Get:Vector3.x(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host")))), 1=ScalarAbsolute(input=Get:Vector3.z(target=Get:CharacterController.velocity(target=GetVariable<Object>(name="Host"))))).sum).comparison, ifTrue=Inv:Random.Range(minInclusive=0.1, maxInclusive=0.3)).selection, unscaledTime=false)
+     becameReady:
+      #26 TriggerCustomEvent(name="Loop")
+   ifTrue:
+    #15 Inv:Physics.Raycast(origin=Vector3Sum(1={x:0.0,y:1.25,z:0.0}, 0=Get:Transform.position(target=GetVariable<Object>(name="Host"))).sum, direction={x:0.0,y:-1.0,z:0.0}, maxDistance=1.25, layerMask={value:16}, queryTriggerInteraction="Collide")
+    #77 If(condition=#15.result)
+     ifFalse:
+      -> goto #32
+     ifTrue:
+      #79 Set:Transform.localPosition(input=Inv:Vector3..ctor(x=0.0, y=ScalarSubtract(minuend=1.25, subtrahend=Get:RaycastHit.distance(target=#15.&hitInfo)).difference, z=0.0))
+      #34 Inv:ParticleSystem.Emit(count=1)
+      -> goto #32
+ON #67 CustomEvent(name="Loop")
+  -> goto #73
+
+=== WhaleSounds
+ON #9 BoltNamedAnimationEvent(name="Gush")
+  #27 Set:AudioSource.pitch(input=0.5)
+  #19 Set:AudioSource.clip(input=0)
+  #11 Inv:AudioSource.Play()
+ON #35 BoltNamedAnimationEvent(name="Splash")
+  #24 Set:AudioSource.pitch(input=0.75)
+  #30 Set:AudioSource.clip(input=1)
+  #15 Inv:AudioSource.Play()
+ON #52 BoltNamedAnimationEvent(name="Dive")
+  #54 Set:AudioSource.pitch(input=0.75)
+  #62 Set:AudioSource.clip(input=4)
+  #48 Inv:AudioSource.Play()
+ON #75 BoltNamedAnimationEvent(name="Flippers")
+  #59 Set:AudioSource.pitch(input=0.4)
+  #45 Set:AudioSource.clip(input=2)
+  #39 Inv:AudioSource.Play()
+ON #77 BoltNamedAnimationEvent(name="Surface")
+  #72 Set:AudioSource.pitch(input=0.75)
+  #65 Set:AudioSource.clip(input=3)
+  #68 Inv:AudioSource.Play()
+refs: 0=WhaleGush.ogg, 1=WhaleSplash.ogg, 2=SwimFast1.ogg, 3=WhaleSurface.ogg, 4=WhaleDive.ogg
+
+=== WindZone
+ON #15 OnTriggerStay()
+  #11 Inv:GameObject.CompareTag(target=#15.collider, tag="Player")
+  #9 If(condition=#11.result)
+   ifTrue:
+    #19 Inv:CharacterController.Move(target=#15.collider, motion=GetVariable<Object>(name="Force"))
+
+=== ZoomSound
+graphvar OnHold = false
+ON #10 OnGameButton(buttonName="Fire3", action="Hold")
+  #18 If(condition=Greater(b=0.0, a=Get:Time.timeScale()).comparison)
+   ifTrue:
+    #12 If(condition=GetVariable<Graph>(name="OnHold"))
+     ifFalse:
+      #27 Cooldown(duration=0.01, unscaledTime=false)
+       becameReady:
+        #14 Inv:AudioSource.Play()
+        #29 SetVariable<Graph>(name="OnHold", input=true)
+ON #33 OnGameButton(buttonName="Fire3", action="Up")
+  #35 SetVariable<Graph>(name="OnHold", input=false)
+ON #37 OnDisable()
+  -> goto #35
