@@ -1,0 +1,5 @@
+{
+    "name": "Wuhu.Legacy",
+    "references": [ "Unity.Cinemachine", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime" ],
+    "autoReferenced": true
+}

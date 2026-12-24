@@ -1,6 +1,6 @@
 {
     "name": "Wuhu.Game.Tests",
-    "references": [ "Wuhu.Game", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+    "references": [ "Wuhu.Game", "Unity.InputSystem", "Unity.VisualScripting.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
     "includePlatforms": [ "Editor" ],
     "overrideReferences": true,
     "precompiledReferences": [ "nunit.framework.dll" ],
