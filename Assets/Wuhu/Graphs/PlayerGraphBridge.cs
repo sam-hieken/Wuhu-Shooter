@@ -1,4 +1,3 @@
-using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,43 +9,19 @@ namespace Wuhu.Graphs
     public sealed class PlayerGraphBridge : MonoBehaviour
     {
         Player player;
-        SunFlare sun;
-        Action<CustomEventArgs> onCustomEvent;
 
-        EventHook Hook => new EventHook(EventHooks.Custom, gameObject);
-
-        void Awake()
-        {
-            player = GetComponent<Player>();
-            onCustomEvent = OnCustomEvent;
-        }
+        void Awake() => player = GetComponent<Player>();
 
         void OnEnable()
         {
             player.Sensed += WriteSurroundings;
             player.Jumped += SendJump;
-            EventBus.Register(Hook, onCustomEvent);
         }
 
         void OnDisable()
         {
             player.Sensed -= WriteSurroundings;
             player.Jumped -= SendJump;
-            EventBus.Unregister(Hook, onCustomEvent);
-        }
-
-        void Start()
-        {
-            Variables.Scene(gameObject).Set("Player", gameObject);
-            sun = FindAnyObjectByType<SunFlare>();
-        }
-
-        void FixedUpdate()
-        {
-            var scene = Variables.Scene(gameObject);
-            if (scene.IsDefined("Paused")) player.Paused = scene.Get<bool>("Paused");
-            if (scene.IsDefined("Gravity")) player.Settings.Gravity = scene.Get<float>("Gravity");
-            if (sun && scene.IsDefined("FirstPerson")) sun.FirstPerson = scene.Get<bool>("FirstPerson");
         }
 
         void WriteSurroundings()
@@ -58,10 +33,5 @@ namespace Wuhu.Graphs
         }
 
         void SendJump() => CustomEvent.Trigger(gameObject, "Jump");
-
-        void OnCustomEvent(CustomEventArgs args)
-        {
-            if (args.name == "Teleport") player.Teleport((Vector3)args.arguments[0]);
-        }
     }
 }

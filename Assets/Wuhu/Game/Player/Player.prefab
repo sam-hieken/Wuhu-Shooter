@@ -15190,8 +15190,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7596415183476190381}
-  - component: {fileID: 3272796476105882560}
-  - component: {fileID: 2465592227621213694}
+  - component: {fileID: 9170786886537406004}
   m_Layer: 0
   m_Name: Eyes
   m_TagString: Untagged
@@ -15214,7 +15213,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4385993801590733527}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &3272796476105882560
+--- !u!114 &9170786886537406004
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15223,29 +15222,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2307412183329084400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: 701ed0400ca012f4e947174c84d10715, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"Host","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 1263151528107365675}
---- !u!114 &2465592227621213694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2307412183329084400}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 64cbdbde65212d44a9eebfe185ee5411, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.FirstPersonBob
+  player: {fileID: 4452823006782236937}
 --- !u!1 &2307784233121887125
 GameObject:
   m_ObjectHideFlags: 0
@@ -25271,8 +25251,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9195935836744893181}
-  - component: {fileID: 3486485108827223214}
-  - component: {fileID: 8212204869579098424}
+  - component: {fileID: 2919032313785241635}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -25295,7 +25274,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 473113544468745427}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &3486485108827223214
+--- !u!114 &2919032313785241635
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25304,30 +25283,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3222422636589616381}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 934851021827843091}
-    - {fileID: 7530438718354099062}
---- !u!114 &8212204869579098424
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3222422636589616381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 934851021827843091}
+  swimsuit: {fileID: 7530438718354099062}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &3282594624555457471
 GameObject:
   m_ObjectHideFlags: 0
@@ -25888,8 +25849,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8025095440772787653}
-  - component: {fileID: 350776647812956781}
-  - component: {fileID: 3012337729684183437}
+  - component: {fileID: 4379051336902814871}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -25912,7 +25872,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7884551567739683853}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &350776647812956781
+--- !u!114 &4379051336902814871
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -25921,30 +25881,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3404171708507525407}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 3188523611495547882}
-    - {fileID: 8730238552407385647}
---- !u!114 &3012337729684183437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3404171708507525407}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 3188523611495547882}
+  swimsuit: {fileID: 8730238552407385647}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &3419436301172787839
 GameObject:
   m_ObjectHideFlags: 0
@@ -35755,8 +35697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2988119366705506373}
-  - component: {fileID: 2356633451516882433}
-  - component: {fileID: 5288159871701002315}
+  - component: {fileID: 8552311648890590249}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -35779,7 +35720,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1849042375429134725}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &2356633451516882433
+--- !u!114 &8552311648890590249
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -35788,30 +35729,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4426334471356166019}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 2716492397412050579}
-    - {fileID: 496427351011265998}
---- !u!114 &5288159871701002315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4426334471356166019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 2716492397412050579}
+  swimsuit: {fileID: 496427351011265998}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &4432379764889477233
 GameObject:
   m_ObjectHideFlags: 0
@@ -36532,8 +36455,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2757774185641516535}
-  - component: {fileID: 8597546071450976740}
-  - component: {fileID: 2486968307077764605}
+  - component: {fileID: 7308988446325226810}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -36556,7 +36478,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 34839936919222885}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &8597546071450976740
+--- !u!114 &7308988446325226810
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -36565,30 +36487,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4670466142445802093}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 5192976242390334621}
-    - {fileID: 1733501935097888526}
---- !u!114 &2486968307077764605
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4670466142445802093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 5192976242390334621}
+  swimsuit: {fileID: 1733501935097888526}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &4679015638968472663
 GameObject:
   m_ObjectHideFlags: 0
@@ -41807,8 +41711,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1390175947399002235}
-  - component: {fileID: 9212758542738371783}
-  - component: {fileID: 1260581704482693013}
+  - component: {fileID: 3727425209872073269}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -41831,7 +41734,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1753089784915017326}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &9212758542738371783
+--- !u!114 &3727425209872073269
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41840,30 +41743,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5837176178405993956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 5299307997156332653}
-    - {fileID: 8921011918257409479}
---- !u!114 &1260581704482693013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5837176178405993956}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 5299307997156332653}
+  swimsuit: {fileID: 8921011918257409479}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &5862438328895518360
 GameObject:
   m_ObjectHideFlags: 0
@@ -46241,8 +46126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1720162204904134141}
-  - component: {fileID: 6657680105730397982}
-  - component: {fileID: 3241612368026640345}
+  - component: {fileID: 439309626303743879}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -46265,7 +46149,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3698553607192192853}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &6657680105730397982
+--- !u!114 &439309626303743879
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -46274,30 +46158,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6492964338803211286}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 1736582387558677664}
-    - {fileID: 9172498514046199538}
---- !u!114 &3241612368026640345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6492964338803211286}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 1736582387558677664}
+  swimsuit: {fileID: 9172498514046199538}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &6493681102785423205
 GameObject:
   m_ObjectHideFlags: 0
@@ -50199,8 +50065,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4004704093554678783}
-  - component: {fileID: 5705236580283136409}
-  - component: {fileID: 353127938430747261}
+  - component: {fileID: 5604349185363152523}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -50223,7 +50088,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2626122382166794262}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &5705236580283136409
+--- !u!114 &5604349185363152523
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -50232,30 +50097,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6981190686945018021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 1676666506226239258}
-    - {fileID: 8197187937794478787}
---- !u!114 &353127938430747261
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6981190686945018021}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 1676666506226239258}
+  swimsuit: {fileID: 8197187937794478787}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &6998345367039996384
 GameObject:
   m_ObjectHideFlags: 0
@@ -54014,8 +53861,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5085239321486379943}
-  - component: {fileID: 8804024008908373714}
-  - component: {fileID: 7568418831188579366}
+  - component: {fileID: 4662852746717932989}
   m_Layer: 0
   m_Name: Dresser
   m_TagString: Untagged
@@ -54038,7 +53884,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6169900102273842917}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &8804024008908373714
+--- !u!114 &4662852746717932989
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -54047,30 +53893,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7316257710222156525}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Script: {fileID: 11500000, guid: b95722e238f450440a706e2523a7c7f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"NormalWear","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Swimsuit","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 7078101255675469067}
-    - {fileID: 8150093743841844286}
---- !u!114 &7568418831188579366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7316257710222156525}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 39914cd55de07114cbc77c69957fff15, type: 2}
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.Outfit
+  normalWear: {fileID: 7078101255675469067}
+  swimsuit: {fileID: 8150093743841844286}
+  changeSound: {fileID: 8300000, guid: 51c90943ef3651b438572471e9e246c7, type: 3}
 --- !u!1 &7324023832368396334
 GameObject:
   m_ObjectHideFlags: 0
@@ -63228,9 +63056,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 753786926715609443}
-  - component: {fileID: 298032943527249285}
-  - component: {fileID: 3996837734699568522}
   - component: {fileID: 5444425475001444998}
+  - component: {fileID: 6981693975350710427}
   m_Layer: 0
   m_Name: CamCenter
   m_TagString: Untagged
@@ -63253,43 +63080,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4385993801590733527}
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &298032943527249285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8454473510744130591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[{"name":"ThirdPerson","value":{"$content":0,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"FirstPerson","value":{"$content":1,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Host","value":{"$content":2,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"Crosshair","value":{"$content":3,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"FirstPersonSound","value":{"$content":4,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"},{"name":"ThirdPersonSound","value":{"$content":5,"$type":"UnityEngine.Object"},"typeHandle":{"Identification":"UnityEngine.AudioClip, UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
-    _objectReferences:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 1263151528107365675}
-    - {fileID: 0}
-    - {fileID: 8300000, guid: ff7ba9c803231354592ae7f95d91dc6c, type: 3}
-    - {fileID: 8300000, guid: 4e1764230a9167541a8a18e4d6fc07d1, type: 3}
---- !u!114 &3996837734699568522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8454473510744130591}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 4374ae7f6f19e7146aebadd28d7dd60d, type: 2}
 --- !u!82 &5444425475001444998
 AudioSource:
   m_ObjectHideFlags: 0
@@ -63387,6 +63177,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6981693975350710427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8454473510744130591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ecec3b84024b784e95c30b98d522d09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.CameraSwitch
+  thirdPersonCamera: {fileID: 0}
+  firstPersonCamera: {fileID: 0}
+  crosshair: {fileID: 0}
+  firstPersonSound: {fileID: 8300000, guid: ff7ba9c803231354592ae7f95d91dc6c, type: 3}
+  thirdPersonSound: {fileID: 8300000, guid: 4e1764230a9167541a8a18e4d6fc07d1, type: 3}
+  pauseMenu: {fileID: 0}
+  sun: {fileID: 0}
 --- !u!1 &8468285821952628657
 GameObject:
   m_ObjectHideFlags: 0

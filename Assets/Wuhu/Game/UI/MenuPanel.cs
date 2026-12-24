@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Wuhu
@@ -14,17 +15,27 @@ namespace Wuhu
 #pragma warning restore 0649
 
         StepClock clock;
-        MenuPanel next;
-        bool movingOut;
+        Action then;
 
-        public bool Moving => movingIn || movingOut;
+        public bool Moving => movingIn || then != null;
 
         public void SlideIn() => movingIn = true;
 
-        public void SlideOut(MenuPanel then)
+        public void SlideOut(MenuPanel next) => SlideOutThen(() =>
         {
-            next = then;
-            movingOut = true;
+            next.gameObject.SetActive(true);
+            next.SlideIn();
+        });
+
+        // Slides out, hides itself and then does this.
+        public void SlideOutThen(Action done) => then = done;
+
+        // Puts it off screen at once, ready to slide in.
+        public void MoveOffscreen()
+        {
+            movingIn = false;
+            then = null;
+            transform.localPosition = PanelMotion.Offscreen(side);
         }
 
         void Update()
@@ -46,11 +57,11 @@ namespace Wuhu
                 movingIn = false;
                 return;
             }
-            movingOut = false;
-            next.gameObject.SetActive(true);
-            next.SlideIn();
+            var done = then;
+            then = null;
             clickBlocker.SetActive(false);
             gameObject.SetActive(false);
+            done();
         }
     }
 }
