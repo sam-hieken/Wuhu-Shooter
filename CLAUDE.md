@@ -46,6 +46,10 @@
 
 # Other Tooling
 - **Test hook**: `.claude/hooks/test-before-commit.mjs` runs the Edit Mode and Play Mode tests before every `git commit`, and blocks the commit if they fail (takes a few minutes)
+- **Scene merges**: `.gitattributes` uses Unity's merge tool. Set it up once per clone (update the path after a Unity upgrade):
+	```
+	git config merge.unityyamlmerge.driver '"C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data/Tools/UnityYAMLMerge.exe" merge -h -p --force %O %B %A %A'
+	```
 - **Decompiling**: `ilspycmd` available for C# decompiling
 - **Wuhu commands**: Custom Unity CLI / MCP commands in `Assets/Wuhu/Commands/` (enabled by the `WUHU_COMMANDS` define)
 	- Check for a built-in Unity command before adding one

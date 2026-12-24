@@ -15,6 +15,7 @@ Finish the modernization while the codebase is small. Five parts, each its own c
 
 ## Open questions
 1. **Install the experimental CoreCLR build module?** (352 MB download, 1.35 GB on disk.) It's the only way to run the game on Unity 7's runtime before upgrading. *Recommended: yes. If unanswered, skip step 5.3 and record it as untested.*
+	- Answer from user: YES, install it
 
 ## Research
 Measured on 2026-12-23 in the open 6000.7.1f1 Editor (GTX 1080, D3D11, High Fidelity). All temporary changes were restored.
