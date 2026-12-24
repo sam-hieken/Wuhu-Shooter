@@ -25,6 +25,7 @@ namespace Wuhu.Tests
 
         readonly List<string> errors = new List<string>();
         Keyboard keyboard;
+        Key[] held = new Key[0];
         Dictionary<string, object> saved, application;
         InputSettings.BackgroundBehavior background;
         InputSettings.EditorInputBehaviorInPlayMode editorInput;
@@ -46,6 +47,9 @@ namespace Wuhu.Tests
                 InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             keyboard = InputSystem.AddDevice<Keyboard>("TestKeyboard");
 
+            held = new Key[0];
+            InputSystem.onBeforeUpdate += SendHeldKeys;
+
             errors.Clear();
             Application.logMessageReceived += Collect;
         }
@@ -54,6 +58,7 @@ namespace Wuhu.Tests
         public void TearDownGame()
         {
             Application.logMessageReceived -= Collect;
+            InputSystem.onBeforeUpdate -= SendHeldKeys;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = background;
             InputSystem.settings.editorInputBehaviorInPlayMode = editorInput;
@@ -92,8 +97,19 @@ namespace Wuhu.Tests
         protected void AssertNoNewErrors() => Assert.That(errors, Is.Empty, "The game logged errors.");
 
         // Holds exactly these keys until the next call.
-        protected void Hold(params Key[] keys) =>
+        protected void Hold(params Key[] keys)
+        {
+            held = keys;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+        }
+
+        // The Input System releases every key of a device like this one when the Editor becomes the
+        // active window, so switching windows during a test would otherwise let go of the held keys.
+        void SendHeldKeys()
+        {
+            if (InputState.currentUpdateType == InputUpdateType.Dynamic)
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(held));
+        }
 
         protected IEnumerator Tap(Key key)
         {
