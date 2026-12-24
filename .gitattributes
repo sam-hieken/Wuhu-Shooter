@@ -1,0 +1,19 @@
+* text=auto
+
+*.cs text diff=csharp
+*.unity text=auto eol=lf merge=unityyamlmerge
+*.prefab text=auto eol=lf merge=unityyamlmerge
+*.asset text=auto eol=lf merge=unityyamlmerge
+*.mat text=auto eol=lf merge=unityyamlmerge
+*.anim text=auto eol=lf merge=unityyamlmerge
+*.controller text=auto eol=lf merge=unityyamlmerge
+*.playable text=auto eol=lf merge=unityyamlmerge
+*.physicMaterial text=auto eol=lf merge=unityyamlmerge
+*.meta text=auto eol=lf
+
+LightingData.asset binary
+*.png binary
+*.ogg binary
+*.otf binary
+*.ttf binary
+*.dll binary
