@@ -23,7 +23,7 @@
 | Island load, 4 loads from Menu | 3.6-4.0 s | 3.4-3.6 s |
 
 - 97 mesh and convex combinations baked. In the built player the player stands on terrain, a temple door, a tugboat, cruisers and yachts. Whales use sphere colliders, so they were never affected; the Liner and Airship teleports didn't find a standing spot.
-- Project Auditor still reports `PAS0007`, the project-wide **Prebake Collision Meshes** setting. Left off: no mesh needs it.
+- Project Auditor still reported `PAS0007`, the project-wide **Prebake Collision Meshes** setting, so it is on too, as the plan says. With it on, the development build is 299,777,856 bytes (3.7 MB more than with per-mesh baking alone) and the island loads in 3.3-3.5 s. The full Mono route and the standing checks passed again with it on. To get the size back, turn the setting off: every mesh in use is already baked.
 
 ## Differences from the plan
 - **Footstep surface table was wrong in the plan.** The pseudocode paired materials with step numbers by listing order. Read from the graph's connections (and confirmed against the recording), it is: Normal `Step_C`, Dirt `Step_A`, Grass `Step_B`, Sand `Step_D`, Wood `Step_F`, Roof `Step_M`, Metal `Step_L`, Girder `Step_J`, Water `Step_E`. Unknown ground starts as Normal. The game now matches the original.
