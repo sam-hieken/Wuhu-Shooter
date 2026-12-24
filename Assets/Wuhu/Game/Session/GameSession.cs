@@ -19,9 +19,15 @@ namespace Wuhu
 
         void Start()
         {
+            Apply();
+            AudioListener.pause = false;
+        }
+
+        // The settings that live in the engine rather than in a scene object.
+        public void Apply()
+        {
             Application.targetFrameRate = Settings.DesiredFps;
             AudioListener.volume = Settings.GameVolume;
-            AudioListener.pause = false;
         }
 
         // Loads a scene and hands its session what it needs, before any Start there runs.
