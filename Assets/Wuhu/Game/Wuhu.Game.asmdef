@@ -1,6 +1,13 @@
 {
     "name": "Wuhu.Game",
     "rootNamespace": "Wuhu",
-    "references": [ "Unity.InputSystem" ],
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.Cinemachine",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Wuhu.Legacy"
+    ],
     "autoReferenced": true
 }
