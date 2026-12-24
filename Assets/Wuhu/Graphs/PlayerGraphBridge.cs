@@ -10,7 +10,7 @@ namespace Wuhu.Graphs
     public sealed class PlayerGraphBridge : MonoBehaviour
     {
         Player player;
-        GameObject character;
+        SunFlare sun;
         Action<CustomEventArgs> onCustomEvent;
 
         EventHook Hook => new EventHook(EventHooks.Custom, gameObject);
@@ -35,21 +35,18 @@ namespace Wuhu.Graphs
             EventBus.Unregister(Hook, onCustomEvent);
         }
 
-        void Start() => Variables.Scene(gameObject).Set("Player", gameObject);
+        void Start()
+        {
+            Variables.Scene(gameObject).Set("Player", gameObject);
+            sun = FindAnyObjectByType<SunFlare>();
+        }
 
         void FixedUpdate()
         {
             var scene = Variables.Scene(gameObject);
             if (scene.IsDefined("Paused")) player.Paused = scene.Get<bool>("Paused");
             if (scene.IsDefined("Gravity")) player.Settings.Gravity = scene.Get<float>("Gravity");
-
-            // CharacterChooser picks the character at start.
-            var variables = Variables.Object(gameObject);
-            if (!variables.IsDefined("Character")) return;
-            var chosen = variables.Get<GameObject>("Character");
-            if (chosen == character) return;
-            character = chosen;
-            player.Character = chosen ? chosen.GetComponent<Animator>() : null;
+            if (sun && scene.IsDefined("FirstPerson")) sun.FirstPerson = scene.Get<bool>("FirstPerson");
         }
 
         void WriteSurroundings()

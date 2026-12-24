@@ -1,7 +1,7 @@
 {
     "name": "Wuhu.PlayMode.Tests",
     "rootNamespace": "Wuhu.Tests",
-    "references": [ "Wuhu.Game", "Wuhu.Legacy", "Unity.InputSystem", "Unity.VisualScripting.Core", "Unity.VisualScripting.Flow", "UnityEngine.UI", "UnityEngine.TestRunner" ],
+    "references": [ "Wuhu.Game", "Wuhu.Legacy", "Unity.InputSystem", "Unity.VisualScripting.Core", "Unity.VisualScripting.Flow", "UnityEngine.UI", "Unity.TextMeshPro", "UnityEngine.TestRunner" ],
     "overrideReferences": true,
     "precompiledReferences": [ "nunit.framework.dll" ],
     "autoReferenced": false,

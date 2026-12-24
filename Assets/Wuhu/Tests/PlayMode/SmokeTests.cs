@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace Wuhu.Tests
 {
-    // The real game, driven through its own UI graphs.
+    // The real game, driven through its own UI.
     public class SmokeTests : GameTest
     {
         const string Island = "Wuhu Island";
@@ -30,8 +30,8 @@ namespace Wuhu.Tests
                 yield return Tap(Key.Space);
             }
 
-            yield return Trigger("Menu/MainMenu/FreeRoamButton/ToggleMenu");
-            yield return Trigger("Menu/FreeRoamMenu/MiiButton1/SelectMiiAndGo");
+            yield return Run("Menu/MainMenu/FreeRoamButton/ToggleMenu");
+            yield return Run("Menu/FreeRoamMenu/MiiButton1/SelectMiiAndGo");
             yield return Until(() => SceneManager.GetActiveScene().name == Island, LoadSeconds, "the island");
             yield return Seconds(2);
 
@@ -125,12 +125,12 @@ namespace Wuhu.Tests
             }
         }
 
-        // What the menu's buttons send when clicked.
-        static IEnumerator Trigger(string path)
+        // What the menu's buttons do when clicked.
+        static IEnumerator Run(string path)
         {
             yield return Until(() => Visible(path), 20, path);
             yield return new WaitForSecondsRealtime(1);
-            CustomEvent.Trigger(Visible(path), "Trigger");
+            Visible(path).GetComponent<MenuAction>().Run();
         }
     }
 }

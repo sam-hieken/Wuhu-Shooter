@@ -6060,9 +6060,9 @@ GameObject:
   - component: {fileID: 4385993801590733527}
   - component: {fileID: 5703642290768974131}
   - component: {fileID: 8560637688587457875}
-  - component: {fileID: 7711026918328316410}
   - component: {fileID: 4452823006782236937}
   - component: {fileID: 5553148231642883676}
+  - component: {fileID: 5075522568315546899}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6158,22 +6158,6 @@ MonoBehaviour:
     - {fileID: 7279446967199426539}
     - {fileID: 3390345235097688449}
     - {fileID: 7139229813513148910}
---- !u!114 &7711026918328316410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1263151528107365675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _data:
-    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
-    _objectReferences:
-    - {fileID: 11400000, guid: 5dcb4dff0ded23e48ab280418f32e0ad, type: 2}
 --- !u!114 &4452823006782236937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6220,6 +6204,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6710578928a0f5448839e140e86ef3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Wuhu.Graphs::Wuhu.Graphs.PlayerGraphBridge
+--- !u!114 &5075522568315546899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1263151528107365675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5785ddf7b6e9ed4989db973c72e5016, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wuhu.Game::Wuhu.CharacterModel
+  session: {fileID: 0}
+  characters:
+  - {fileID: 6724578684802887325}
+  - {fileID: 2398571382773403353}
+  - {fileID: 7747824555114265656}
+  - {fileID: 6715412793259499792}
+  - {fileID: 273369689256117320}
+  - {fileID: 2379053914904734490}
+  - {fileID: 5302161298962883769}
+  - {fileID: 7641592410138074185}
 --- !u!1 &1278828004711384111
 GameObject:
   m_ObjectHideFlags: 0

@@ -29,6 +29,8 @@ namespace Wuhu.Tests
         Dictionary<string, object> saved, application;
         InputSettings.BackgroundBehavior background;
         InputSettings.EditorInputBehaviorInPlayMode editorInput;
+        readonly Dictionary<string, int> intPrefs = new Dictionary<string, int>();
+        float? volume;
         CursorLockMode cursorLock;
         bool cursorVisible;
 
@@ -37,6 +39,7 @@ namespace Wuhu.Tests
         {
             saved = Snapshot(SavedVariables.merged);
             application = Snapshot(ApplicationVariables.runtime);
+            SavePrefs();
             cursorLock = Cursor.lockState;
             cursorVisible = Cursor.visible;
 
@@ -65,10 +68,31 @@ namespace Wuhu.Tests
 
             Restore(SavedVariables.merged, saved);
             Restore(ApplicationVariables.runtime, application);
+            RestorePrefs();
             Time.timeScale = 1;
             AudioListener.pause = false;
             Cursor.lockState = cursorLock;
             Cursor.visible = cursorVisible;
+        }
+
+        static IEnumerable<string> IntPrefs => ((Option[])Enum.GetValues(typeof(Option))).Select(GameSettings.Key)
+            .Append(GameSettings.LanguageKey).Append(GameSettings.DesiredFpsKey);
+
+        // The tests use the real settings, so they are put back afterwards.
+        void SavePrefs()
+        {
+            intPrefs.Clear();
+            foreach (var key in IntPrefs.Where(PlayerPrefs.HasKey)) intPrefs[key] = PlayerPrefs.GetInt(key);
+            volume = PlayerPrefs.HasKey(GameSettings.GameVolumeKey) ? PlayerPrefs.GetFloat(GameSettings.GameVolumeKey) : (float?)null;
+        }
+
+        void RestorePrefs()
+        {
+            foreach (var key in IntPrefs) PlayerPrefs.DeleteKey(key);
+            foreach (var pair in intPrefs) PlayerPrefs.SetInt(pair.Key, pair.Value);
+            PlayerPrefs.DeleteKey(GameSettings.GameVolumeKey);
+            if (volume.HasValue) PlayerPrefs.SetFloat(GameSettings.GameVolumeKey, volume.Value);
+            PlayerPrefs.Save();
         }
 
         static Dictionary<string, object> Snapshot(VariableDeclarations variables) =>
