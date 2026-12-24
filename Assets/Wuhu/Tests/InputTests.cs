@@ -1,11 +1,10 @@
-using System;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine.InputSystem;
 
 namespace Wuhu.Tests
 {
-    public class ExplorerInputTests
+    public class InputTests
     {
         [TestCase("Move", "<Keyboard>/w <Keyboard>/s <Keyboard>/a <Keyboard>/d <Keyboard>/upArrow <Keyboard>/downArrow <Keyboard>/leftArrow <Keyboard>/rightArrow <Gamepad>/leftStick")]
         [TestCase("Look", "<Mouse>/delta <Gamepad>/rightStick")]
@@ -55,20 +54,7 @@ namespace Wuhu.Tests
         [TestCase(-1f, -1f)]
         public void StickDeadZone(float raw, float expected)
         {
-            Assert.That(ExplorerInput.ApplyDeadZone(raw), Is.EqualTo(expected));
-        }
-
-        [Test]
-        public void UnsupportedKeyThrows()
-        {
-            Assert.Throws<ArgumentException>(() => ExplorerInput.GetKeyDown(UnityEngine.KeyCode.Mouse0));
-        }
-
-        [Test]
-        public void UnknownNamesThrow()
-        {
-            Assert.Throws<ArgumentException>(() => ExplorerInput.GetButton("Nope"));
-            Assert.Throws<ArgumentException>(() => ExplorerInput.GetAxis("Nope"));
+            Assert.That(PlayerInputReader.ApplyDeadZone(raw), Is.EqualTo(expected));
         }
     }
 }

@@ -1,6 +1,0 @@
-{
-    "name": "Wuhu.Graphs",
-    "rootNamespace": "Wuhu.Graphs",
-    "references": [ "Wuhu.Game", "Unity.VisualScripting.Core", "Unity.VisualScripting.Flow" ],
-    "autoReferenced": true
-}

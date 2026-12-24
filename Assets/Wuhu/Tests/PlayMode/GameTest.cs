@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -13,20 +12,18 @@ using UnityEngine.TestTools;
 namespace Wuhu.Tests
 {
     // Shared setup for Play Mode tests: a virtual keyboard, and putting back everything the game changes
-    // outside the scene. The graphs write Saved variables to the user's real settings when Play Mode ends.
+    // outside the scene.
     public abstract class GameTest
     {
         // Errors the game already logged before these tests existed.
         static readonly IReadOnlyList<string> KnownErrors = new[]
         {
             "CursorWin",
-            "InvalidCastException",
         };
 
         readonly List<string> errors = new List<string>();
         Keyboard keyboard;
         Key[] held = new Key[0];
-        Dictionary<string, object> saved, application;
         InputSettings.BackgroundBehavior background;
         InputSettings.EditorInputBehaviorInPlayMode editorInput;
         readonly Dictionary<string, int> intPrefs = new Dictionary<string, int>();
@@ -37,8 +34,6 @@ namespace Wuhu.Tests
         [SetUp]
         public void SetUpGame()
         {
-            saved = Snapshot(SavedVariables.merged);
-            application = Snapshot(ApplicationVariables.runtime);
             SavePrefs();
             cursorLock = Cursor.lockState;
             cursorVisible = Cursor.visible;
@@ -66,8 +61,6 @@ namespace Wuhu.Tests
             InputSystem.settings.backgroundBehavior = background;
             InputSystem.settings.editorInputBehaviorInPlayMode = editorInput;
 
-            Restore(SavedVariables.merged, saved);
-            Restore(ApplicationVariables.runtime, application);
             RestorePrefs();
             Time.timeScale = 1;
             AudioListener.pause = false;
@@ -93,14 +86,6 @@ namespace Wuhu.Tests
             PlayerPrefs.DeleteKey(GameSettings.GameVolumeKey);
             if (volume.HasValue) PlayerPrefs.SetFloat(GameSettings.GameVolumeKey, volume.Value);
             PlayerPrefs.Save();
-        }
-
-        static Dictionary<string, object> Snapshot(VariableDeclarations variables) =>
-            variables.ToDictionary(v => v.name, v => v.value);
-
-        static void Restore(VariableDeclarations variables, Dictionary<string, object> values)
-        {
-            foreach (var pair in values) variables.Set(pair.Key, pair.Value);
         }
 
         void Collect(string message, string stackTrace, LogType type)

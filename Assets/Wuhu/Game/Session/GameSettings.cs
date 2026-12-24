@@ -20,6 +20,8 @@ namespace Wuhu
         {
             this.prefix = prefix;
             this.system = system;
+            // Where Visual Scripting kept the settings, before they moved to their own keys.
+            PlayerPrefs.DeleteKey(prefix + "LudiqSavedVariables");
         }
 
         public static string LanguageKey => "Language";

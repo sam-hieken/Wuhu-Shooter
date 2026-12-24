@@ -36,6 +36,16 @@ namespace Wuhu.Tests
         }
 
         [Test]
+        public void RemovesTheOldSettings()
+        {
+            PlayerPrefs.SetString(Prefix + "LudiqSavedVariables", "old");
+
+            new GameSettings(Prefix);
+
+            Assert.That(PlayerPrefs.HasKey(Prefix + "LudiqSavedVariables"), Is.False);
+        }
+
+        [Test]
         public void KeepsChangesAndReportsThem()
         {
             var settings = new GameSettings(Prefix, SystemLanguage.German);
